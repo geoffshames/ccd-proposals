@@ -158,7 +158,7 @@ export const PAID = {
     { k: "Philippines", v: 67 },
     { k: "U.S.", v: 33 },
   ],
-  cpm: { before: 6.5, after: 8.83, label: "Median Meta CPM, Black Friday week 2025 (EUR)", src: "PPC Land" },
+  cpm: { label: "Rise in median Meta CPMs from the fall baseline to Black Friday week 2025", src: "PPC Land" },
   notLikeUs: { label: "\"Not Like Us\" went back to No. 1 when its video landed two months after the song", v: 53.8, src: "Hypebeast" },
   rules: ["Front-load from Dec 1", "Light over the holiday", "No weapons in paid frames"],
 };
