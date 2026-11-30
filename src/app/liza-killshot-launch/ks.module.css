@@ -718,7 +718,7 @@
 .tlTrack { position: relative; height: 3px; background: var(--line2); margin: 92px 0 0; }
 .tlFill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); transform-origin: 0 50%; }
 .tlHold { position: absolute; top: -13px; height: 29px; border: 1px dashed var(--line2); background: repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 6px, transparent 6px 12px); }
-.tlMark { position: absolute; top: -9px; width: 21px; height: 21px; margin-left: -10px; background: var(--red); transform: rotate(45deg); box-shadow: 0 0 0 6px rgba(253,55,55,0.14); }
+.tlMark { position: absolute; top: -9px; width: 21px; height: 21px; margin-left: -10px; background: var(--red); box-shadow: 0 0 0 6px rgba(253,55,55,0.14); }
 .tlMark[data-kind="ghost"] { background: var(--ink2); border: 2px solid var(--muted); box-shadow: none; }
 .tlLab { position: absolute; bottom: 30px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
 .tlLab b { display: block; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.3rem, 2.4vw, 2.2rem); letter-spacing: -0.02em; line-height: 0.95; }
