@@ -520,15 +520,6 @@ function Plan() {
             </div>
           ))}
         </div>
-        <Reveal style={{ marginTop: 22 }}>
-          <div className={s.mix}>
-            {PHASES.map((p, i) => (
-              <span key={p.k} style={{ width: `${p.share}%`, ...(i === 1 ? { background: "rgba(253,55,55,0.45)", color: "var(--paper)" } : {}) }}>
-                {p.k} {p.share}%
-              </span>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );
@@ -537,14 +528,25 @@ function Plan() {
 /* 03 Paid ----------------------------------------------------------------- */
 
 function Mix({ rows }: { rows: { k: string; v: number }[] }) {
+  const tone = (i: number) => (i === 0 ? "var(--red)" : i === rows.length - 1 ? "var(--ink3)" : "rgba(253,55,55,0.45)");
   return (
-    <div className={s.mix}>
-      {rows.map((m, i) => (
-        <span key={m.k} style={{ width: `${m.v}%`, ...(i > 0 && i < rows.length - 1 ? { background: "rgba(253,55,55,0.45)", color: "var(--paper)" } : {}) }}>
-          {m.k} {m.v}%
-        </span>
-      ))}
-    </div>
+    <>
+      <div className={s.mix}>
+        {rows.map((m, i) => (
+          <span key={m.k} style={{ width: `${m.v}%`, background: tone(i), color: i === 0 ? "var(--ink)" : "var(--paper)" }}>
+            {m.v}%
+          </span>
+        ))}
+      </div>
+      <div className={`${s.tgtLeg} ${s.mono}`}>
+        {rows.map((m, i) => (
+          <span key={m.k}>
+            <i style={{ background: tone(i), outline: i === rows.length - 1 ? "1px solid var(--line2)" : undefined }} />
+            {m.k} {m.v}%
+          </span>
+        ))}
+      </div>
+    </>
   );
 }
 
