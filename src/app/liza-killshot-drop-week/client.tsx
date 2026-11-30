@@ -32,7 +32,7 @@ import {
 } from "@/lib/liza-killshot-drop-week/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const MAIL = `mailto:${NEXT.email}?subject=${encodeURIComponent("KILLSHOT drop week")}`;
+const MAIL = `mailto:${NEXT.email}?subject=${encodeURIComponent("KILLSHOT release plan")}`;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const pct = (d: number) => `${(d / TIMELINE.days) * 100}%`;
 
@@ -222,7 +222,7 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
         <div className={s.gateTitle}>KILLSHOT</div>
         <div className={s.gateBar} />
         <p className={s.intro} style={{ marginBottom: 26 }}>
-          Drop week paid plan. Enter the password to continue.
+          Release plan. Enter the password to continue.
         </p>
         <form className={s.gateForm} onSubmit={submit} autoComplete="off">
           <input type="password" placeholder="Password" aria-label="Password" value={v} onChange={(e) => setV(e.target.value)} />
@@ -233,7 +233,7 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
         </div>
       </div>
       <div className={`${s.gateRow} ${s.mono}`}>
-        <span>Drop week / Paid plan</span>
+        <span>Release plan / Jan 8</span>
         <span>Crowd Control Digital</span>
       </div>
     </div>
@@ -383,8 +383,8 @@ function ProofRow({ items }: { items: { v: number; prefix?: string; suffix?: str
 function Week() {
   return (
     <section className={s.section} id="week">
-      <Head n="01" label="The week" title="The Week">
-        Four beats from the tease to the wrap. Paid starts with the cover art and stops before Dec 15.
+      <Head n="01" label="The timeline" title="The Timeline">
+        Free trial reels from this week, quiet over the holidays, then paid from the tease on Jan 5 to the wrap on Jan 18.
       </Head>
       <div className={`${s.sumGrid} ${s.sumGrid4}`}>
         {MOMENTS.map((m, i) => (
@@ -402,7 +402,7 @@ function Week() {
       <Reveal className={s.sub}>
         <div className={s.subHead}>
           <h3 className={s.h3}>The calendar</h3>
-          <span className={`${s.mono} ${s.dim}`}>Premiere: Friday, December 4</span>
+          <span className={`${s.mono} ${s.dim}`}>Release: Friday, January 8</span>
         </div>
         <div className={s.tl}>
           <div className={s.tlTrack}>
@@ -466,7 +466,7 @@ function Plan() {
   return (
     <section className={s.section} id="plan">
       <Head n="02" label="The plan" title="The Plan">
-        Five levers, three phases. Every one of them points at the official video.
+        Six levers, five phases. Trial reels find the hook for free; paid backs what works.
       </Head>
       <Reveal>
         <div className={s.flow} style={{ gridTemplateColumns: `repeat(${LEVERS.length}, minmax(0, 1fr))` }}>
@@ -503,7 +503,7 @@ function Plan() {
               <span className={s.phaseN}>Phase {String(i + 1).padStart(2, "0")}</span>
               <h4>{p.k}</h4>
               <span className={s.phaseWhen}>
-                {p.when} <span className={s.red}>/ {p.share}% of media</span>
+                {p.when} <span className={s.red}>/ {p.share ? `${p.share}% of media` : "$0, organic"}</span>
               </span>
               <ul>
                 {p.items.map((x) => (
@@ -544,7 +544,6 @@ function Mix({ rows }: { rows: { k: string; v: number }[] }) {
 }
 
 function Paid() {
-  const c = PAID.cpm;
   return (
     <section className={s.section} id="paid">
       <Head n="03" label="Where we run" title="Paid Media">
@@ -586,17 +585,15 @@ function Paid() {
       </Reveal>
       <div className={`${s.grid2} ${s.sub}`}>
         <Reveal>
-          <div className={`${s.proofK} ${s.mono}`}>Why we start after Cyber Monday</div>
+          <div className={`${s.proofK} ${s.mono}`}>Why trial reels first</div>
           <div className={s.duel}>
             <div>
-              <span className={s.duelV}>+45%</span>
-              <span className={s.statL}>
-                {c.label}. {c.src}
-              </span>
+              <span className={s.duelV}>$0</span>
+              <span className={s.statL}>Trial Reels show only to non-followers and cost nothing, so five weeks of testing comes before a dollar of paid</span>
             </div>
             <div>
-              <span className={s.duelV}>Dec 1</span>
-              <span className={s.statL}>Our flight starts after Cyber Monday, as prices come back down</span>
+              <span className={s.duelV}>10+</span>
+              <span className={s.statL}>Versions of every video: mirrored, captioned, overlaid and cut to different song timestamps</span>
             </div>
           </div>
         </Reveal>
@@ -674,7 +671,7 @@ function Creative() {
   return (
     <section className={s.section} id="creative">
       <Head n="05" label="Cut from the video" title="The Creative">
-        Every ad comes from the real 35mm footage and Todd&apos;s hand-drawn art. No AI in the ads, so paid tells the same craftsmanship story.
+        Trial reels and every ad come from the real 35mm footage and Todd&apos;s hand-drawn art. No AI in the ads, so paid tells the same craftsmanship story.
       </Head>
       <Reveal>
         <div className={`${s.aud} ${s.aud3}`}>
@@ -729,7 +726,7 @@ function Amplify() {
         <Reveal delay={0.1}>
           <div className={s.cal}>
             {AMPLIFY.rows.map((w, i) => (
-              <div className={s.calRow} key={w.k} data-self={i === 0 ? "" : undefined}>
+              <div className={s.calRow} key={w.k} data-self={i === 1 ? "" : undefined}>
                 <b>{w.when}</b>
                 <div>
                   <h4>{w.k}</h4>
@@ -786,7 +783,7 @@ function Budget() {
   return (
     <section className={s.section} id="budget">
       <Head n="08" label="Set the budget" title="The Budget">
-        Pick the YouTube goal for drop week. Liza brings about 1M on her own; YouTube media covers the rest.
+        Pick the YouTube goal for release week. Liza brings about 1M on her own; YouTube media covers the rest.
       </Head>
       <Reveal className={s.panel}>
         <div className={s.tgtTabs}>
@@ -800,7 +797,7 @@ function Budget() {
           <div>
             <div className={s.tgtV}>{t.v}</div>
             <div className={`${s.mono} ${s.dim}`} style={{ marginTop: 12 }}>
-              YouTube views by Dec 14 / <span className={s.red}>{t.media} YouTube media</span>
+              YouTube views by Jan 18 / <span className={s.red}>{t.media} YouTube media</span>
             </div>
             <div className={s.tgtBar}>
               <span style={{ width: `${t.org}%`, background: "var(--paper)" }} />
@@ -947,7 +944,7 @@ function Next() {
             ))}
           </ol>
           <p className={s.note} style={{ marginTop: 18 }}>
-            Instagram follower count from a third-party tracker, October 2026. The Black Friday CPM figure is vendor data. YouTube media estimates use about $4.7K per 1M blended views and are directional. Example creative was generated with AI and is directional only; live ads use the real footage.
+            Instagram follower count from a third-party tracker, October 2026. YouTube media estimates use about $4.7K per 1M blended views and are directional. Example creative was generated with AI and is directional only; live ads use the real footage.
           </p>
         </details>
       </section>
