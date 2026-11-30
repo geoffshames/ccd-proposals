@@ -1,7 +1,7 @@
 /**
  * Liza Soberano KILLSHOT: chapter 03, the drop-week paid plan (Dec 1 to Dec 14, 2026).
  * Reuses chapter 02's example creative (AI-generated, Higgsfield CDN), labeled as directional.
- * Media estimates use the ~$3K per 1M blended YouTube views figure (2/3 PH, 1/3 U.S.) from the Oct 27 call.
+ * YouTube media priced at ~$4.7K per 1M views: ~$2K PH and ~$10K U.S. per 1M (Oct 27 call), blended 2/3 PH, 1/3 U.S.
  */
 
 import { A as A2 } from "@/lib/liza-killshot-launch/content";
@@ -87,11 +87,6 @@ export const PAID = {
     { k: "Philippines", v: 67 },
     { k: "U.S.", v: 33 },
   ],
-  platforms: [
-    { k: "YouTube", v: 60 },
-    { k: "Meta", v: 25 },
-    { k: "TikTok", v: 15 },
-  ],
   rules: ["Every dollar points at the video", "Money moves daily to what works", "Paid only behind official footage", "No weapons in paid frames", "Wrapped by Dec 14"],
   cpm: { label: "Rise in median Meta CPMs from the fall baseline to Black Friday week 2025", src: "PPC Land" },
   yt: { v: 59.6, label: "Adults YouTube ads reach in the Philippines", src: "DataReportal" },
@@ -159,9 +154,9 @@ export const FILM = {
 };
 
 export const TIERS = [
-  { v: "3M", media: "≈$10K", split: "YouTube $6K / Meta $2.5K / TikTok $1.5K", h: "Proof of concept", org: 33, ph: 45, us: 22, items: ["Philippines-led flight", "One PH reactor round", "Light U.S. test"] },
-  { v: "6M", media: "≈$25K", split: "YouTube $15K / Meta $6.25K / TikTok $3.75K", h: "A statement", org: 17, ph: 55, us: 28, items: ["Full YouTube flight in both markets", "Meta and TikTok behind every working post", "Comic and action audiences in sustain"], rec: true },
-  { v: "10M", media: "≈$45K", split: "YouTube $27K / Meta $11.25K / TikTok $6.75K", h: "An event", org: 10, ph: 60, us: 30, items: ["Heavier U.S. weight", "Paid behind a tier-one reaction", "Every audience, every day"] },
+  { v: "3M", media: "≈$9.4K", h: "Proof of concept", org: 33, ph: 45, us: 22, items: ["Philippines-led flight", "One PH reactor round", "Light U.S. test"] },
+  { v: "6M", media: "≈$23.5K", h: "A statement", org: 17, ph: 55, us: 28, items: ["Full YouTube flight in both markets", "Philippines and U.S. in-stream, in-feed and Shorts", "Comic and action audiences in sustain"], rec: true },
+  { v: "10M", media: "≈$42.3K", h: "An event", org: 10, ph: 60, us: 30, items: ["Heavier U.S. weight", "Longer flight into the sustain", "Every audience, every day"] },
 ];
 
 export const TRACKING = {

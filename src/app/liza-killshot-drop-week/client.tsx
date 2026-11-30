@@ -548,7 +548,7 @@ function Paid() {
   return (
     <section className={s.section} id="paid">
       <Head n="03" label="Where we run" title="Paid Media">
-        YouTube leads. Meta and TikTok send people to it. Paid always runs behind what is already working.
+        YouTube leads and carries the budget. Meta and TikTok are optional support. Paid always runs behind what is already working.
       </Head>
       <Reveal>
         <div className={s.jobs}>
@@ -564,9 +564,11 @@ function Paid() {
       <div className={`${s.grid2} ${s.sub}`}>
         <Reveal>
           <div className={s.subHead}>
-            <h3 className={s.h3}>Platform mix</h3>
+            <h3 className={s.h3}>Where the budget goes</h3>
           </div>
-          <Mix rows={PAID.platforms} />
+          <div className={s.callout}>
+            <strong>The budget below is YouTube only.</strong> Meta and TikTok support is optional, sized on top once the YouTube number is set.
+          </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div className={s.subHead}>
@@ -798,10 +800,7 @@ function Budget() {
           <div>
             <div className={s.tgtV}>{t.v}</div>
             <div className={`${s.mono} ${s.dim}`} style={{ marginTop: 12 }}>
-              YouTube views by Dec 14 / <span className={s.red}>{t.media} total media</span>
-            </div>
-            <div className={`${s.mono} ${s.dim}`} style={{ marginTop: 8 }}>
-              {t.split}
+              YouTube views by Dec 14 / <span className={s.red}>{t.media} YouTube media</span>
             </div>
             <div className={s.tgtBar}>
               <span style={{ width: `${t.org}%`, background: "var(--paper)" }} />
@@ -837,7 +836,7 @@ function Budget() {
       </Reveal>
       <Reveal>
         <p className={s.note} style={{ marginTop: 16 }}>
-          The view goal is bought on YouTube alone, at about $3K per 1M views (two-thirds Philippines, one-third U.S.), on top of about 1M organic. YouTube is 60% of media; Meta and TikTok add 40% to send people to the video and are not counted toward the goal. Media spend only. A proposal for the team to set, not a forecast.
+          YouTube media only, at about $4.7K per 1M views: roughly $2K per 1M in the Philippines and $10K per 1M in the U.S., blended two-thirds Philippines and one-third U.S. On top of about 1M organic views. Meta and TikTok are not included. A proposal for the team to set, not a forecast.
         </p>
       </Reveal>
     </section>
@@ -948,7 +947,7 @@ function Next() {
             ))}
           </ol>
           <p className={s.note} style={{ marginTop: 18 }}>
-            Instagram follower count from a third-party tracker, October 2026. The Black Friday CPM figure is vendor data. Media estimates use about $3K per 1M blended YouTube views and are directional. Example creative was generated with AI and is directional only; live ads use the real footage.
+            Instagram follower count from a third-party tracker, October 2026. The Black Friday CPM figure is vendor data. YouTube media estimates use about $4.7K per 1M blended views and are directional. Example creative was generated with AI and is directional only; live ads use the real footage.
           </p>
         </details>
       </section>
