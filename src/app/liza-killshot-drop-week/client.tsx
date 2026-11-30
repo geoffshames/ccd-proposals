@@ -5,7 +5,6 @@
  * Same CCD system as chapter 02 (shared ks.module.css). Example creative is AI-generated and labeled.
  */
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import s from "../liza-killshot-launch/ks.module.css";
@@ -272,9 +271,6 @@ function TopBar() {
           </a>
         ))}
       </nav>
-      <Link className={s.navCta} href="/liza-killshot-launch">
-        Chapter 02
-      </Link>
     </header>
   );
 }
@@ -313,9 +309,6 @@ function Hero() {
           <Reveal delay={0.35}>
             <div className={s.heroLine}>{HERO.line}</div>
             <p className={s.heroSub}>{HERO.sub}</p>
-            <Link className={`${s.chapLink} ${s.mono}`} href="/liza-killshot-launch">
-              Chapter 02: <b>The launch plan</b> <span aria-hidden="true">→</span>
-            </Link>
           </Reveal>
           <Reveal delay={0.5}>
             <div className={s.heroStats}>
@@ -695,7 +688,7 @@ function Creative() {
       <Reveal className={s.sub}>
         <div className={`${s.aiLabel} ${s.mono}`} style={{ marginBottom: 34 }}>
           <i />
-          Format examples from chapter 02, AI-generated and directional only. Live ads use the real footage.
+          Format examples, AI-generated and directional only. Live ads use the real footage.
         </div>
       </Reveal>
       <div className={s.phones}>
@@ -933,9 +926,6 @@ function Next() {
                 <a className={s.btn} href={MAIL}>
                   Talk To Us <span aria-hidden="true">→</span>
                 </a>
-                <Link className={s.btnGhost} href="/liza-killshot-launch">
-                  Chapter 02
-                </Link>
               </div>
             </Reveal>
           </div>
@@ -955,7 +945,7 @@ function Next() {
             ))}
           </ol>
           <p className={s.note} style={{ marginTop: 18 }}>
-            Instagram follower count from a third-party tracker, October 2026. The Black Friday CPM figure is vendor data. Media estimates use about $3K per 1M blended YouTube views and are directional. Example creative was generated with AI for chapter 02 and is directional only; live ads use the real footage.
+            Instagram follower count from a third-party tracker, October 2026. The Black Friday CPM figure is vendor data. Media estimates use about $3K per 1M blended YouTube views and are directional. Example creative was generated with AI and is directional only; live ads use the real footage.
           </p>
         </details>
       </section>
