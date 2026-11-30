@@ -159,9 +159,9 @@ export const FILM = {
 };
 
 export const TIERS = [
-  { v: "3M", media: "≈$6K", h: "Proof of concept", org: 33, ph: 45, us: 22, items: ["Philippines-led flight", "One PH reactor round", "Light U.S. test"] },
-  { v: "6M", media: "≈$15K", h: "A statement", org: 17, ph: 55, us: 28, items: ["Full YouTube flight in both markets", "Meta and TikTok behind every working post", "Comic and action audiences in sustain"], rec: true },
-  { v: "10M", media: "≈$27K", h: "An event", org: 10, ph: 60, us: 30, items: ["Heavier U.S. weight", "Paid behind a tier-one reaction", "Every audience, every day"] },
+  { v: "3M", media: "≈$10K", split: "YouTube $6K / Meta $2.5K / TikTok $1.5K", h: "Proof of concept", org: 33, ph: 45, us: 22, items: ["Philippines-led flight", "One PH reactor round", "Light U.S. test"] },
+  { v: "6M", media: "≈$25K", split: "YouTube $15K / Meta $6.25K / TikTok $3.75K", h: "A statement", org: 17, ph: 55, us: 28, items: ["Full YouTube flight in both markets", "Meta and TikTok behind every working post", "Comic and action audiences in sustain"], rec: true },
+  { v: "10M", media: "≈$45K", split: "YouTube $27K / Meta $11.25K / TikTok $6.75K", h: "An event", org: 10, ph: 60, us: 30, items: ["Heavier U.S. weight", "Paid behind a tier-one reaction", "Every audience, every day"] },
 ];
 
 export const TRACKING = {

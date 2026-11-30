@@ -784,7 +784,7 @@ function Budget() {
   return (
     <section className={s.section} id="budget">
       <Head n="08" label="Set the budget" title="The Budget">
-        Pick the YouTube goal for drop week. Liza brings about 1M on her own; media covers the rest.
+        Pick the YouTube goal for drop week. Liza brings about 1M on her own; YouTube media covers the rest.
       </Head>
       <Reveal className={s.panel}>
         <div className={s.tgtTabs}>
@@ -798,7 +798,10 @@ function Budget() {
           <div>
             <div className={s.tgtV}>{t.v}</div>
             <div className={`${s.mono} ${s.dim}`} style={{ marginTop: 12 }}>
-              YouTube views by Dec 14 / <span className={s.red}>{t.media} media</span>
+              YouTube views by Dec 14 / <span className={s.red}>{t.media} total media</span>
+            </div>
+            <div className={`${s.mono} ${s.dim}`} style={{ marginTop: 8 }}>
+              {t.split}
             </div>
             <div className={s.tgtBar}>
               <span style={{ width: `${t.org}%`, background: "var(--paper)" }} />
@@ -834,7 +837,7 @@ function Budget() {
       </Reveal>
       <Reveal>
         <p className={s.note} style={{ marginTop: 16 }}>
-          Estimates at about $3K per 1M blended views, two-thirds Philippines and one-third U.S. Media spend only, split 60/25/15 across YouTube, Meta and TikTok. A proposal for the team to set, not a forecast.
+          The view goal is bought on YouTube alone, at about $3K per 1M views (two-thirds Philippines, one-third U.S.), on top of about 1M organic. YouTube is 60% of media; Meta and TikTok add 40% to send people to the video and are not counted toward the goal. Media spend only. A proposal for the team to set, not a forecast.
         </p>
       </Reveal>
     </section>
