@@ -233,7 +233,7 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
         </div>
       </div>
       <div className={`${s.gateRow} ${s.mono}`}>
-        <span>Chapter 03 / Drop week</span>
+        <span>Drop week / Paid plan</span>
         <span>Crowd Control Digital</span>
       </div>
     </div>

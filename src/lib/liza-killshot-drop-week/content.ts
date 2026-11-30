@@ -24,7 +24,7 @@ export const NAV = [
 ];
 
 export const HERO = {
-  kicker: "Chapter 03 / Drop week",
+  kicker: "Drop week / The paid plan",
   title: "KILLSHOT",
   line: "Ten days. One video.",
   sub: "The paid plan for Friday's premiere, from the tease to the last day before the industry goes quiet.",
