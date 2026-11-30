@@ -93,7 +93,7 @@ export const PAID = {
     { k: "TikTok", v: 15 },
   ],
   rules: ["Every dollar points at the video", "Money moves daily to what works", "Paid only behind official footage", "No weapons in paid frames", "Wrapped by Dec 14"],
-  cpm: { before: 6.5, after: 8.83, label: "Median Meta CPM, Black Friday week 2025 (EUR)", src: "PPC Land" },
+  cpm: { label: "Rise in median Meta CPMs from the fall baseline to Black Friday week 2025", src: "PPC Land" },
   yt: { v: 59.6, label: "Adults YouTube ads reach in the Philippines", src: "DataReportal" },
   hrs: { v: 54, label: "Hours a week Filipinos spend on digital media, second in the world", src: "GMA News / DataReportal" },
 };

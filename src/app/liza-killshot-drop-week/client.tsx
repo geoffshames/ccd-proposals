@@ -595,13 +595,13 @@ function Paid() {
           <div className={s.duel}>
             <div>
               <span className={s.duelV}>+45%</span>
-              <span className={s.statL}>{c.label}</span>
+              <span className={s.statL}>
+                {c.label}. {c.src}
+              </span>
             </div>
             <div>
-              <span className={s.duelV}>
-                €{c.before.toFixed(2)} → €{c.after.toFixed(2)}
-              </span>
-              <span className={s.statL}>Fall baseline to Black Friday week. {c.src}</span>
+              <span className={s.duelV}>Dec 1</span>
+              <span className={s.statL}>Our flight starts after Cyber Monday, as prices come back down</span>
             </div>
           </div>
         </Reveal>
