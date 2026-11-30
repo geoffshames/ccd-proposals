@@ -837,3 +837,5 @@
   .tlLab[data-kind="ghost"] { display: none; }
   .tlTicks { margin-top: 70px; }
 }
+/* chapter 03: three-up variant of .aud (falls back to the .aud breakpoints) */
+.aud3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
