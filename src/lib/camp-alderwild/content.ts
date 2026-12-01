@@ -298,7 +298,7 @@ export const WHY = {
   points: [
     { h: "Festivals and tours are the core", b: "Event campaigns with a hard date and a field to fill, from on-sale bursts to camping sell-through." },
     { h: "List-first funnels", b: "Laylo drops, SMS and DM signups, built so presales sell to people who already raised their hand." },
-    { h: "The bass and electronic world", b: "We run tour ads for acts like ATLiens, Habstrakt and bbno$, and we know how this audience finds a weekend." },
+    { h: "Festivals and big stages", b: "We work with promoters including Live Nation, AEG, Insomniac Events and Brooklyn Mirage, and with artists like Dillon Francis, Miguel and FIFTY FIFTY." },
     { h: "Creative from data", b: "Video AI, social listening and competitor teardowns decide what we make before we make it." },
   ],
   services: [
@@ -311,7 +311,26 @@ export const WHY = {
     "Release, tour and event marketing",
   ],
   events: ["Live Nation", "AEG", "Insomniac Events", "Vibra Urbana", "Brooklyn Mirage", "Avant Gardner"],
-  artists: ["ATLiens", "Habstrakt", "bbno$", "Dillon Francis", "Emotional Oranges", "Miguel"],
+  artists: ["Dillon Francis", "Miguel", "Liza Soberano", "FIFTY FIFTY", "82MAJOR", "Emotional Oranges"],
+};
+
+export const AI_NOTE = "AI-generated visual for this audit";
+
+export const HERO_IMG = `${IMG}/bands/band-ranch.webp`;
+
+export const BANDS = {
+  drive: { img: `${IMG}/bands/band-drive.webp`, line: "Two hours from Denver.", sub: "The new map, in one line" },
+  camp: { img: `${IMG}/bands/band-camp.webp`, line: "Three days. One camp.", sub: "What the third day has to sell" },
+  night: { img: `${IMG}/bands/band-night.webp`, line: "Sell the music before the names.", sub: "Creative for a lineup that isn't out yet" },
+};
+
+export const TELLURIDE = {
+  head: "The Telluride past campers remember",
+  photos: [
+    { src: `${IMG}/ig/DcpI7DRFl6s.webp`, alt: "Crowd in front of the Town Park stage in Telluride", cap: "Town Park, 2026" },
+    { src: `${IMG}/ig/DcmpHVlljQ4.webp`, alt: "Two campers at a waterfall near Telluride", cap: "Around camp, 2026" },
+  ],
+  credit: "From @campalderwild on Instagram",
 };
 
 export const NEXT = {

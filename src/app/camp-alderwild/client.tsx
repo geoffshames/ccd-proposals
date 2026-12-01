@@ -33,6 +33,10 @@ import {
   WHY,
   NEXT,
   SOURCES,
+  AI_NOTE,
+  HERO_IMG,
+  BANDS,
+  TELLURIDE,
 } from "@/lib/camp-alderwild/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -328,11 +332,37 @@ function CoMap({ labels = true, animated = true }: { labels?: boolean; animated?
  * Hero
  * ------------------------------------------------------------------------- */
 
+function Band({ b }: { b: (typeof BANDS)[keyof typeof BANDS] }) {
+  return (
+    <div className={s.imgBand}>
+      <img src={b.img} alt="" loading="lazy" />
+      <div className={s.imgBandShade} />
+      <div className={s.imgBandInner}>
+        <Reveal>
+          <span className={`${s.mono} ${s.imgBandSub}`}>{b.sub}</span>
+          <div className={s.imgBandLine}>{b.line}</div>
+        </Reveal>
+      </div>
+      <span className={`${s.mono} ${s.aiNote}`}>{AI_NOTE}</span>
+    </div>
+  );
+}
+
 function Hero() {
   const reduce = useReduced();
   const words = HERO.title.split(" ");
   return (
-    <section className={`${s.hero} ${s.heroPlain}`} id="top">
+    <section className={s.hero} id="top">
+      <motion.div
+        className={s.heroMedia}
+        initial={reduce ? false : { scale: 1.08, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: EASE }}
+      >
+        <img src={HERO_IMG} alt="" />
+      </motion.div>
+      <div className={s.heroShade} />
+      <span className={`${s.mono} ${s.aiNote} ${s.aiNoteHero}`}>{AI_NOTE}</span>
       <div className={s.heroInner}>
         <Reveal>
           <div className={`${s.heroKicker} ${s.mono}`}>{HERO.kicker}</div>
@@ -499,6 +529,25 @@ function Move() {
           ))}
         </div>
       </Reveal>
+
+      <div className={s.sub}>
+        <Reveal>
+          <div className={s.subHead}>
+            <h3 className={s.h3}>{TELLURIDE.head}</h3>
+            <span className={`${s.mono} ${s.dim}`}>{TELLURIDE.credit}</span>
+          </div>
+        </Reveal>
+        <div className={s.ttGrid}>
+          {TELLURIDE.photos.map((ph, i) => (
+            <Reveal key={ph.src} delay={i * 0.1}>
+              <figure className={s.ttFig}>
+                <img src={ph.src} alt={ph.alt} loading="lazy" />
+                <figcaption className={s.mono}>{ph.cap}</figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
 
       <Reveal className={s.sub}>
         <div className={s.pts}>
@@ -923,6 +972,7 @@ function Creative() {
 function Next() {
   return (
     <>
+      <div className={s.light}>
       <section className={s.section} id="why">
         <Head n="08" label="Crowd Control" title="Why Crowd Control">
           {WHY.intro}
@@ -975,8 +1025,8 @@ function Next() {
           </Reveal>
         </div>
       </section>
+      </div>
 
-      <div className={s.rule} />
       <section className={s.section} id="next">
         <Reveal>
           <Label n="09">Next steps</Label>
@@ -1075,18 +1125,21 @@ export default function CampAlderwildClient() {
       <TopBar />
       <Hero />
       <Marquee />
-      <Summary />
-      <div className={s.rule} />
+      <div className={s.light}>
+        <Summary />
+      </div>
+      <Band b={BANDS.drive} />
       <Move />
       <div className={s.rule} />
       <Website />
       <div className={s.rule} />
       <Social />
-      <div className={s.rule} />
-      <Paid />
-      <div className={s.rule} />
+      <div className={s.light}>
+        <Paid />
+      </div>
+      <Band b={BANDS.camp} />
       <Plan />
-      <div className={s.rule} />
+      <Band b={BANDS.night} />
       <Creative />
       <div className={s.rule} />
       <Next />
