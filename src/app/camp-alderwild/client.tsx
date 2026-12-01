@@ -37,6 +37,7 @@ import {
   HERO_IMG,
   BANDS,
   TELLURIDE,
+  STRIP,
 } from "@/lib/camp-alderwild/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -343,6 +344,20 @@ function Band({ b }: { b: (typeof BANDS)[keyof typeof BANDS] }) {
           <div className={s.imgBandLine}>{b.line}</div>
         </Reveal>
       </div>
+      <span className={`${s.mono} ${s.aiNote}`}>{AI_NOTE}</span>
+    </div>
+  );
+}
+
+function Strip() {
+  return (
+    <div className={s.strip}>
+      {STRIP.map((p) => (
+        <figure key={p.img} className={s.stripFig}>
+          <img src={p.img} alt={p.alt} loading="lazy" />
+          <figcaption className={s.mono}>{p.cap}</figcaption>
+        </figure>
+      ))}
       <span className={`${s.mono} ${s.aiNote}`}>{AI_NOTE}</span>
     </div>
   );
@@ -972,7 +987,6 @@ function Creative() {
 function Next() {
   return (
     <>
-      <div className={s.light}>
       <section className={s.section} id="why">
         <Head n="08" label="Crowd Control" title="Why Crowd Control">
           {WHY.intro}
@@ -1025,7 +1039,8 @@ function Next() {
           </Reveal>
         </div>
       </section>
-      </div>
+
+      <Band b={BANDS.golden} />
 
       <section className={s.section} id="next">
         <Reveal>
@@ -1080,7 +1095,7 @@ function Next() {
             ))}
           </ol>
           <p className={s.note} style={{ marginTop: 18 }}>
-            Figures pulled December 1, 2026. Engagement rate is likes plus comments over current followers, using the median of the last 12 posts. Instagram shares, saves and reach are not public. Example creative in section 07 was generated with AI for this audit and is directional only; no Camp Alderwild photography or marks are used.
+            Figures pulled December 1, 2026. Engagement rate is likes plus comments over current followers, using the median of the last 12 posts. Instagram shares, saves and reach are not public. Example creative in section 07 was generated with AI for this audit and is directional only; the two Telluride photos in section 02 are from @campalderwild on Instagram, and no Camp Alderwild marks are used.
           </p>
         </details>
       </section>
@@ -1125,23 +1140,19 @@ export default function CampAlderwildClient() {
       <TopBar />
       <Hero />
       <Marquee />
-      <div className={s.light}>
-        <Summary />
-      </div>
+      <Summary />
       <Band b={BANDS.drive} />
       <Move />
       <div className={s.rule} />
       <Website />
-      <div className={s.rule} />
+      <Band b={BANDS.day} />
       <Social />
-      <div className={s.light}>
-        <Paid />
-      </div>
+      <Strip />
+      <Paid />
       <Band b={BANDS.camp} />
       <Plan />
       <Band b={BANDS.night} />
       <Creative />
-      <div className={s.rule} />
       <Next />
     </main>
   );

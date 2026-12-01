@@ -849,3 +849,12 @@
   .aiNoteHero { top: 72px; }
   .heroShade { background: linear-gradient(0deg, rgba(10,10,10,0.96) 0%, rgba(10,10,10,0.72) 45%, rgba(10,10,10,0.55) 100%); }
 }
+.strip { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #0a0a0a; }
+.stripFig { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; }
+.stripFig img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.stripFig:hover img { transform: scale(1.03); }
+.stripFig figcaption { position: absolute; left: 16px; bottom: 14px; color: #fafafa; text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
+@media (max-width: 700px) {
+  .strip { grid-template-columns: 1fr 1fr; }
+  .stripFig:last-of-type { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+}

@@ -322,8 +322,15 @@ export const BANDS = {
   drive: { img: `${IMG}/bands/band-drive.webp`, line: "Two hours from Denver.", sub: "The new map, in one line" },
   camp: { img: `${IMG}/bands/band-camp.webp`, line: "Three days. One camp.", sub: "What the third day has to sell" },
   night: { img: `${IMG}/bands/band-night.webp`, line: "Sell the music before the names.", sub: "Creative for a lineup that isn't out yet" },
+  day: { img: `${IMG}/bands/band-day.webp`, line: "Room to roam.", sub: "The ranch in daylight" },
+  golden: { img: `${IMG}/bands/band-golden.webp`, line: "See you at the ranch.", sub: "Year three, August 20 to 22" },
 };
 
+export const STRIP = [
+  { img: `${IMG}/bands/strip-morning.webp`, alt: "Morning movement workshop on a meadow", cap: "Mornings on the meadow" },
+  { img: `${IMG}/bands/strip-hammock.webp`, alt: "Friends in a hammock between pines", cap: "Afternoons in the pines" },
+  { img: `${IMG}/bands/strip-dance.webp`, alt: "A dancer backlit by the evening sun", cap: "Sunset at the stage" },
+];
 export const TELLURIDE = {
   head: "The Telluride past campers remember",
   photos: [
