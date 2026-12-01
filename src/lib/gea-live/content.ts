@@ -18,6 +18,28 @@ export const MEDIA = {
   korraHallVideo: `${CDN}/0fcf78e6-d821-4666-ac21-4d8fcbfe038d.mp4`,
   mhaBandVideo: `${CDN}/ecb100d2-2888-4bc1-80fd-e0eb807b74c6.mp4`,
 };
+/* Full-width photo breaks between sections. All AI examples made for this audit. */
+export const BREAKS = {
+  fans: {
+    img: `${CDN}/203fa2e1-ebae-47ba-b67f-c27999f02546.webp`,
+    line: "They come dressed for it.",
+    sub: "Korra and MHA nights are events, not just concerts. Fans plan outfits, bring friends and film everything. The ads should feel like that night, not like a poster.",
+    alt: "A group of fans in element-inspired outfits taking a selfie in an ornate theater lobby",
+  },
+  lights: {
+    img: `${CDN}/09243d85-a314-4a54-8451-8e37749ad177.webp`,
+    line: "They already bought a ticket once.",
+    sub: "26 Korra cities hosted MHA in Concert this fall. Those buyers are the fastest way to fill the room.",
+    alt: "A packed theater audience holding up phone lights as an orchestra plays under a giant screen",
+  },
+  ovation: {
+    img: `${CDN}/38e14397-4604-42d4-971c-d0e4d76d706e.webp`,
+    line: "Every city should end like this.",
+    sub: "Then the footage from that night sells the next city.",
+    alt: "An audience on its feet cheering at the end of an orchestra concert",
+  },
+};
+
 export const PASSWORD = "ENCORE";
 
 export const NAV = [

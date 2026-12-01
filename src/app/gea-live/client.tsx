@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSPro
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import s from "./gea.module.css";
 import { KORRA_ROUTE, KORRA_NA, type KorraDate } from "@/lib/korra-tour/route";
+import { MAP_VIEWBOX, MAP_NATION, MAP_STATES, MAP_CITY_XY } from "@/lib/gea-live/usmap";
 import {
   MEDIA,
   PASSWORD,
@@ -29,6 +30,7 @@ import {
   WHY,
   NEXT,
   SOURCES,
+  BREAKS,
 } from "@/lib/gea-live/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -314,7 +316,10 @@ function Hero() {
           </Reveal>
         </div>
         <div className={`${s.heroMeta} ${s.mono}`}>
-          <span>{HERO.date}</span>
+          <span className={s.heroMetaL}>
+            <span>{HERO.date}</span>
+            <Countdown />
+          </span>
           <span className={s.aiCredit}>Image: AI example made for this audit</span>
         </div>
       </div>
@@ -419,6 +424,162 @@ function WeekStrip() {
   );
 }
 
+/* ----------------------------------------------------------------------------
+ * Route map: the 42 North American nights drawn in date order
+ * ------------------------------------------------------------------------- */
+
+const MAP_STOPS = KORRA_NA.filter((d) => MAP_CITY_XY[d.city]).map((d) => ({ d, xy: MAP_CITY_XY[d.city] }));
+const MAP_D = MAP_STOPS.map((p, i) => `${i ? "L" : "M"}${p.xy[0]} ${p.xy[1]}`).join(" ");
+const MAP_STATES_N = new Set(KORRA_NA.map((d) => d.st)).size;
+
+function RouteMap() {
+  const reduce = useReduced();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const prog = useMotionValue(0);
+  const [step, setStep] = useState(-1);
+  const [hover, setHover] = useState<number | null>(null);
+  const [runs, setRuns] = useState(0);
+  const last = MAP_STOPS.length - 1;
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) {
+      prog.set(1);
+      setStep(last);
+      return;
+    }
+    prog.set(0);
+    setStep(0);
+    const ctl = animate(prog, 1, {
+      duration: 9,
+      ease: "linear",
+      onUpdate: (v) => setStep(Math.min(last, Math.floor(v * last + 0.001))),
+    });
+    return () => ctl.stop();
+  }, [inView, reduce, runs, prog, last]);
+
+  const cur = MAP_STOPS[Math.max(0, hover ?? step)];
+  const done = step >= last;
+  return (
+    <div className={s.map} ref={ref}>
+      <div className={s.mapHead}>
+        <div>
+          <h3 className={s.h3}>{MAP_STOPS.length} nights, one route</h3>
+          <p className={s.mapSub}>
+            {MAP_STATES_N} states in {daysBetween(KORRA_NA[0].date, KORRA_NA[KORRA_NA.length - 1].date) + 1} days. Red dots are cities MHA in Concert played this fall.
+          </p>
+        </div>
+        <div className={`${s.mapNow} ${s.mono}`} aria-live="polite">
+          <span className={s.mapNowN}>
+            {String(Math.max(0, hover ?? step) + 1).padStart(2, "0")}
+            <em>/{MAP_STOPS.length}</em>
+          </span>
+          <span>
+            {dow(cur.d.date)} {short(cur.d.date)}
+          </span>
+          <b>
+            {cur.d.city}, {cur.d.st}
+          </b>
+          <span className={s.dim}>{cur.d.venue}</span>
+        </div>
+      </div>
+      <div className={s.mapStage}>
+        <svg viewBox={MAP_VIEWBOX} className={s.mapSvg} role="img" aria-label="Map of the Legend of Korra in Concert North American route, January 10 to March 7, 2027">
+          <path d={MAP_NATION} className={s.mapNation} />
+          <path d={MAP_STATES} className={s.mapStates} />
+          <motion.path d={MAP_D} className={s.mapLine} style={{ pathLength: prog }} />
+          {MAP_STOPS.map((p, i) => {
+            const mode = mhaMode(p.d);
+            const on = i <= step;
+            return (
+              <g
+                key={p.d.date + p.d.city}
+                className={s.mapDot}
+                data-on={on ? "" : undefined}
+                data-mode={mode}
+                data-cur={i === (hover ?? step) && (hover !== null || !done) ? "" : undefined}
+                transform={`translate(${p.xy[0]} ${p.xy[1]})`}
+                onMouseEnter={() => setHover(i)}
+                onMouseLeave={() => setHover(null)}
+                onClick={() => setHover(i)}
+              >
+                <circle r="16" className={s.mapHit} />
+                <circle r="13" className={s.mapPulse} />
+                <circle r={mode ? 6 : 4.5} className={s.mapPin} />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      <div className={`${s.mapFoot} ${s.mono}`}>
+        <div className={s.legend}>
+          <span>
+            <i style={{ background: "var(--red)" }} />
+            MHA played the same building
+          </span>
+          <span>
+            <i style={{ background: "#8a2424" }} />
+            Same metro
+          </span>
+          <span>
+            <i style={{ border: "1px solid #fafafa" }} />
+            New to GEA
+          </span>
+        </div>
+        <button type="button" className={s.mapReplay} onClick={() => setRuns((r) => r + 1)} disabled={!done}>
+          Replay the route
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Photo breaks between sections
+ * ------------------------------------------------------------------------- */
+
+function Interlude({ img, line, sub, alt }: { img: string; line: string; sub: string; alt: string }) {
+  const reduce = useReduced();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "8%"]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1.12, 1.12, 1.12] : [1.2, 1.12, 1.2]);
+  return (
+    <section className={s.break} ref={ref}>
+      <motion.div className={s.breakMedia} style={{ y, scale }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={s.fillImg} src={img} alt={alt} loading="lazy" />
+      </motion.div>
+      <div className={s.breakShade} />
+      <div className={s.breakInner}>
+        <Reveal>
+          <p className={s.breakLine}>{line}</p>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <p className={s.breakSub}>{sub}</p>
+        </Reveal>
+      </div>
+      <span className={`${s.breakCredit} ${s.mono}`}>AI example made for this audit</span>
+    </section>
+  );
+}
+
+function Countdown() {
+  const days = useSyncExternalStore(
+    noopSub,
+    () => Math.max(0, Math.ceil((parse(KORRA_NA[0].date).getTime() + 20 * 3600000 - Date.now()) / 86400000)),
+    () => -1,
+  );
+  if (days < 0) return <span />;
+  return (
+    <span className={s.countdown}>
+      <i />
+      {days === 0 ? `${KORRA_NA[0].city} opens tonight` : `${KORRA_NA[0].city} opens in ${days} days`}
+    </span>
+  );
+}
+
 function Route() {
   const [region, setRegion] = useState<Region>("All North America");
   const rows = useMemo(() => {
@@ -445,6 +606,8 @@ function Route() {
           ))}
         </div>
       </Reveal>
+
+      <RouteMap />
 
       <Reveal>
         <div className={s.subHead}>
@@ -1100,11 +1263,11 @@ export default function GeaLiveClient() {
       <Hero />
       <Marquee />
       <Summary />
-      <div className={s.rule} />
+      <Interlude {...BREAKS.fans} />
       <Route />
       <div className={s.rule} />
       <Overlap />
-      <div className={s.rule} />
+      <Interlude {...BREAKS.lights} />
       <Paid />
       <div className={s.rule} />
       <Owned />
@@ -1114,7 +1277,7 @@ export default function GeaLiveClient() {
       <Plan />
       <div className={s.rule} />
       <Creative />
-      <div className={s.rule} />
+      <Interlude {...BREAKS.ovation} />
       <Next />
     </main>
   );
