@@ -847,4 +847,5 @@
   .ttGrid { grid-template-columns: 1fr; }
   .imgBand { height: clamp(300px, 52vh, 460px); }
   .aiNoteHero { top: 72px; }
+  .heroShade { background: linear-gradient(0deg, rgba(10,10,10,0.96) 0%, rgba(10,10,10,0.72) 45%, rgba(10,10,10,0.55) 100%); }
 }

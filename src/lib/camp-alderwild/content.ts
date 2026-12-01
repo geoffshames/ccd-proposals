@@ -298,7 +298,7 @@ export const WHY = {
   points: [
     { h: "Festivals and tours are the core", b: "Event campaigns with a hard date and a field to fill, from on-sale bursts to camping sell-through." },
     { h: "List-first funnels", b: "Laylo drops, SMS and DM signups, built so presales sell to people who already raised their hand." },
-    { h: "Festivals and big stages", b: "We work with promoters including Live Nation, AEG, Insomniac Events and Brooklyn Mirage, and with artists like Dillon Francis, Miguel and FIFTY FIFTY." },
+    { h: "Promoters and headliners", b: "We work with promoters including Live Nation, AEG, Insomniac Events and Brooklyn Mirage, and with artists like Dillon Francis, Miguel and FIFTY FIFTY." },
     { h: "Creative from data", b: "Video AI, social listening and competitor teardowns decide what we make before we make it." },
   ],
   services: [
