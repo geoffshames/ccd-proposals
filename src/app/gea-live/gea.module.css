@@ -793,7 +793,7 @@
 .rmapNowN { grid-row: 1 / span 3; font-family: var(--display); font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--red); }
 .rmapNowN em { font-style: normal; font-size: 0.38em; color: var(--dim); margin-left: 2px; }
 .rmapStage { padding: clamp(8px, 2vw, 24px) clamp(8px, 3vw, 36px); }
-.rmapSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.rmapSvg { display: block; width: 100%; max-width: 1060px; margin: 0 auto; height: auto; overflow: visible; }
 .rmapNation { fill: #141414; stroke: #2c2c2c; stroke-width: 1; }
 .rmapStates { fill: none; stroke: #232323; stroke-width: 0.8; }
 .rmapLine { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
@@ -802,10 +802,10 @@
 .rmapPin { fill: #0d0d0d; stroke: #fafafa; stroke-width: 1.5; opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; transition: opacity 0.35s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .rmapDot[data-mode="venue"] .rmapPin { fill: var(--red); stroke: var(--red); }
 .rmapDot[data-mode="metro"] .rmapPin { fill: #8a2424; stroke: #8a2424; }
-.rmapDot[data-on] .rmapPin { opacity: 1; transform: scale(1); }
+.rmapDot[data-on] .rmapPin { opacity: 1; transform: scale(var(--pin, 1)); }
 .rmapPulse { fill: none; stroke: var(--red); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .rmapDot[data-cur] .rmapPulse { animation: rmapPulse 1.4s ease-out infinite; }
-.rmapDot[data-cur] .rmapPin { transform: scale(1.35); }
+.rmapDot[data-cur] .rmapPin { transform: scale(calc(var(--pin, 1) * 1.35)); }
 @keyframes rmapPulse { 0% { opacity: 0.9; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.6); } }
 .rmapFoot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 0 clamp(20px, 3vw, 36px) clamp(20px, 3vw, 30px); }
 .rmapFoot .legend { margin: 0; }
@@ -829,6 +829,8 @@
 @keyframes livePing { 0% { box-shadow: 0 0 0 0 rgba(253,55,55,0.6); } 100% { box-shadow: 0 0 0 10px rgba(253,55,55,0); } }
 
 @media (max-width: 760px) {
+  .rmapSvg { --pin: 1.9; }
+  .rmapLine { stroke-width: 2.6; }
   .rmapHead { grid-template-columns: 1fr; }
   .rmapNow { text-align: left; min-width: 0; justify-content: start; }
   .breakCredit { right: auto; left: var(--gut); top: 18px; bottom: auto; }
