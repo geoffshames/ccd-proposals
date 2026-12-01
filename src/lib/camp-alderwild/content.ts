@@ -236,6 +236,7 @@ export const MEASURE = [
   "Tickets and revenue by tier: GA, VIP, camping",
   "Sales by market: Front Range, southern Colorado and New Mexico, fly-in",
   "Creative performance: hook rate, cost per signup and cost per purchase by concept",
+  "Site and ticket page conversion, from first visit to purchase",
 ];
 
 /* ---------------------------------------------------------------- creative */

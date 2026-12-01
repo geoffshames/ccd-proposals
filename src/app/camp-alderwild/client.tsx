@@ -333,10 +333,6 @@ function Hero() {
   const words = HERO.title.split(" ");
   return (
     <section className={`${s.hero} ${s.heroPlain}`} id="top">
-      <div className={s.heroMap} aria-hidden="true">
-        <CoMap labels={false} />
-      </div>
-      <div className={s.heroFade} />
       <div className={s.heroInner}>
         <Reveal>
           <div className={`${s.heroKicker} ${s.mono}`}>{HERO.kicker}</div>
@@ -840,11 +836,6 @@ function Phone({ ad }: { ad: (typeof CREATIVE.ads)[number] }) {
           <div className={s.feedCta}>
             <span>{ad.cta}</span>
             <span aria-hidden="true">›</span>
-          </div>
-          <div className={s.feedIcons}>
-            <i />
-            <i />
-            <i />
           </div>
           <p className={s.feedCopy}>
             <b>campalderwild</b> Three days at Hummingbird Ranch. August 20 to 22, 2027.
