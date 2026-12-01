@@ -319,24 +319,27 @@ function Marquee() {
 type BandData = { img?: string; video?: string; poster?: string; kicker: string; line: string; alt: string };
 
 function Words({ text, className }: { text: string; className?: string }) {
+  // The parent watches the viewport (the clipped words never intersect on their own) and staggers the children.
   const reduce = useReduced();
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text}>
+    <motion.span
+      className={className}
+      aria-label={text}
+      style={{ display: className ? undefined : "inline" }}
+      initial={reduce ? "show" : "hide"}
+      whileInView="show"
+      viewport={{ once: true, margin: "-8% 0px" }}
+      variants={{ hide: {}, show: { transition: { staggerChildren: 0.06 } } }}
+    >
       {words.map((w, i) => (
         <span className={s.wWrap} key={`${w}-${i}`} aria-hidden="true">
-          <motion.span
-            className={s.wIn}
-            initial={reduce ? false : { y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 0.9, ease: EASE, delay: i * 0.06 }}
-          >
+          <motion.span className={s.wIn} variants={{ hide: { y: "110%" }, show: { y: "0%", transition: { duration: 0.9, ease: EASE } } }}>
             {w}
           </motion.span>{" "}
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
 
