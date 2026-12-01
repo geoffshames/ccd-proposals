@@ -125,7 +125,7 @@ function Head({ n, label, title, children }: { n: string; label: string; title: 
 function Stats({ items }: { items: { v: number; label: string; prefix?: string; suffix?: string; decimals?: number; text?: string }[] }) {
   return (
     <div className={s.stats}>
-      {items.xMap((st) => (
+      {items.map((st) => (
         <div key={st.label}>
           <span className={s.statV}>{st.text ?? <Counter value={st.v} prefix={st.prefix} suffix={st.suffix} decimals={st.decimals} />}</span>
           <span className={s.statL}>{st.label}</span>
@@ -266,7 +266,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.5}>
             <div className={s.heroStats}>
-              {HERO.stats.xMap((st) => (
+              {HERO.stats.map((st) => (
                 <div key={st.label}>
                   <span className={s.heroStat}>
                     <Counter value={st.value} suffix={st.suffix} />
@@ -323,7 +323,7 @@ function Words({ text, className }: { text: string; className?: string }) {
   const words = text.split(" ");
   return (
     <span className={className} aria-label={text}>
-      {words.xMap((w, i) => (
+      {words.map((w, i) => (
         <span className={s.wWrap} key={`${w}-${i}`} aria-hidden="true">
           <motion.span
             className={s.wIn}
@@ -368,9 +368,9 @@ function Band({ b }: { b: BandData }) {
   );
 }
 
-function VideoHead({ n, label, title, intro, video, poster }: { n: string; label: string; title: string; intro: string; video: string; poster: string }) {
+function VideoHead({ id, n, label, title, intro, video, poster }: { id: string; n: string; label: string; title: string; intro: string; video: string; poster: string }) {
   return (
-    <div className={s.vhead}>
+    <div className={s.vhead} id={id}>
       <div className={s.vheadMedia}>
         <AutoVideo src={video} poster={poster} />
       </div>
@@ -420,7 +420,7 @@ function Summary() {
         {SUMMARY.intro}
       </Head>
       <div className={s.sumGrid}>
-        {SUMMARY.items.xMap((it, i) => (
+        {SUMMARY.items.map((it, i) => (
           <Reveal key={it.n} delay={(i % 3) * 0.08} style={{ display: "flex" }}>
             <a className={s.sumCard} href={`#${it.to}`} style={{ width: "100%" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -488,7 +488,7 @@ function RouteStrip({ route }: { route: KorraDate[] }) {
         })}
       </div>
       <div className={`${s.stripMonths} ${s.mono}`}>
-        {months.xMap((m) => (
+        {months.map((m) => (
           <span key={m.label} style={{ left: `${m.left}%` }}>
             {m.label}
           </span>
@@ -527,7 +527,7 @@ function USMap() {
   const inView = useInView(wrap, { once: true, margin: "-15% 0px" });
   const na = useMemo(() => KORRA_ROUTE.filter((d) => d.region !== "UK" && d.region !== "Europe" && CITY_XY[d.city]), []);
   const pts = na.map((d) => CITY_XY[d.city]);
-  const pathD = pts.xMap((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
+  const pathD = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
   const DUR = 7;
   const [idx, setIdx] = useState(reduce ? na.length - 1 : 0);
   const [run, setRun] = useState(0);
@@ -625,8 +625,8 @@ function Korra() {
   }, []);
   return (
     <>
-      <VideoHead n="02" label="The Legend of Korra in Concert" title="The Korra Tour" intro={KORRA.intro} video={A.strings} poster={A.stringsPoster} />
-      <section className={s.section} id="korra" style={{ paddingTop: 48 }}>
+      <VideoHead id="korra" n="02" label="The Legend of Korra in Concert" title="The Korra Tour" intro={KORRA.intro} video={A.strings} poster={A.stringsPoster} />
+      <section className={s.section} style={{ paddingTop: 48 }}>
         <Reveal>
           <Stats
             items={[
@@ -681,7 +681,7 @@ function Korra() {
             ))}
           </div>
           <div className={s.routeList}>
-            {rows.xMap((r, i) => {
+            {rows.map((r, i) => {
               const ad = KORRA.adsSeen[r.city];
               return (
                 <div className={s.routeRow} key={`${r.date}-${r.city}-${i}`} data-ad={ad ? "" : undefined}>
@@ -724,8 +724,8 @@ function Korra() {
 function Sonic() {
   return (
     <>
-      <VideoHead n="03" label="Senbla's own tour" title={SONIC.title} intro={SONIC.intro} video={A.rings} poster={A.ringsPoster} />
-      <section className={s.section} id="sonic" style={{ paddingTop: 48 }}>
+      <VideoHead id="sonic" n="03" label="Senbla's own tour" title={SONIC.title} intro={SONIC.intro} video={A.rings} poster={A.ringsPoster} />
+      <section className={s.section} style={{ paddingTop: 48 }}>
         <Reveal>
           <Stats items={SONIC.stats} />
         </Reveal>
@@ -754,7 +754,7 @@ function Sonic() {
           </div>
         </Reveal>
         <div className={s.leaks}>
-          {SONIC.leaks.xMap((g, i) => (
+          {SONIC.leaks.map((g, i) => (
             <Reveal key={g.k} delay={i * 0.07}>
               <div className={s.leak}>
                 <span className={s.leakN}>{String(i + 1).padStart(2, "0")}</span>
@@ -777,7 +777,7 @@ function Sonic() {
  * ------------------------------------------------------------------------- */
 
 function Ads() {
-  const max = Math.max(...ADS.bars.xMap((b) => b.v));
+  const max = Math.max(...ADS.bars.map((b) => b.v));
   return (
     <section className={s.section} id="ads">
       <Head n="04" label="Meta Ad Library" title="Paid Media">
@@ -785,7 +785,7 @@ function Ads() {
       </Head>
       <Reveal>
         <div className={s.duelBars}>
-          {ADS.bars.xMap((b, i) => (
+          {ADS.bars.map((b, i) => (
             <div className={s.duelRow} key={b.k}>
               <span className={s.duelK}>{b.k}</span>
               <Bar pct={b.v ? (b.v / max) * 100 : 0} delay={i * 0.2} red={!!b.v} />
@@ -817,7 +817,7 @@ function Ads() {
           </div>
         </Reveal>
         <div className={s.adList}>
-          {ADS.us.xMap((a, i) => (
+          {ADS.us.map((a, i) => (
             <Reveal key={`${a.who}-${i}`} delay={(i % 3) * 0.06}>
               <a className={s.adCard} href={a.href} target="_blank" rel="noreferrer">
                 <span className={`${s.mono} ${s.dim}`}>{a.who}</span>
@@ -841,7 +841,7 @@ function Ads() {
  * ------------------------------------------------------------------------- */
 
 function Social() {
-  const max = Math.max(...SOCIAL.bars.xMap((b) => b.v));
+  const max = Math.max(...SOCIAL.bars.map((b) => b.v));
   return (
     <section className={s.section} id="social">
       <Head n="05" label="Social audit" title="Social Channels">
@@ -849,7 +849,7 @@ function Social() {
       </Head>
       <Reveal>
         <div className={s.socBars}>
-          {SOCIAL.bars.xMap((b, i) => (
+          {SOCIAL.bars.map((b, i) => (
             <div className={s.socRow} key={`${b.k}-${b.h}`} data-self={b.self ? "" : undefined}>
               <span className={s.socK}>
                 <b>{b.k}</b>
@@ -863,7 +863,7 @@ function Social() {
       </Reveal>
       <Reveal className={s.sub}>
         <div className={s.obs}>
-          {SOCIAL.obs.xMap((o) => (
+          {SOCIAL.obs.map((o) => (
             <div key={o.h}>
               <h4>{o.h}</h4>
               <p>{o.b}</p>
@@ -926,7 +926,7 @@ function Web() {
           </div>
         </Reveal>
         <ol className={s.xChecks}>
-          {WEB.checks.xMap((c, i) => (
+          {WEB.checks.map((c, i) => (
             <Reveal key={c.k} delay={i * 0.04}>
               <li className={s.xCheck} data-ok={c.ok ? "" : undefined}>
                 <span className={s.xCheckMark} aria-label={c.ok ? "Working" : "Fix"} />
@@ -1017,7 +1017,7 @@ function Countdown() {
       </div>
       <div className={s.clockTrack}>
         <div className={s.clockFill} style={{ width: `${pct}%` }} />
-        {PLAN.phases.xMap((p) => {
+        {PLAN.phases.map((p) => {
           const left = ((35 - p.days) / 35) * 100;
           return (
             <span key={p.k} className={s.clockMark} data-on={d <= p.days ? "" : undefined} style={{ left: `${left}%` }}>
@@ -1052,7 +1052,7 @@ function Plan() {
       </Head>
       <Reveal>
         <div className={s.flow}>
-          {PLAN.layers.xMap((n, i) => (
+          {PLAN.layers.map((n, i) => (
             <div className={s.flowNode} key={n.k}>
               <div className={s.flowHead}>
                 <span className={s.flowDot} />
@@ -1060,7 +1060,7 @@ function Plan() {
               </div>
               <h4>{n.k}</h4>
               <ul>
-                {n.items.xMap((x) => (
+                {n.items.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
@@ -1077,13 +1077,13 @@ function Plan() {
           <Countdown />
         </Reveal>
         <div className={s.phases} ref={phasesRef} style={{ marginTop: 28 }}>
-          {PLAN.phases.xMap((p, i) => (
+          {PLAN.phases.map((p, i) => (
             <div className={s.phase} key={p.k} data-on={on >= i ? "" : undefined}>
               <span className={s.phaseN}>Phase {i + 1}</span>
               <h4>{p.k}</h4>
               <span className={s.phaseWhen}>{p.when}</span>
               <ul>
-                {p.items.xMap((x) => (
+                {p.items.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
@@ -1096,7 +1096,7 @@ function Plan() {
           <h3 className={s.h3}>Audiences</h3>
         </div>
         <div className={s.aud}>
-          {PLAN.audiences.xMap((a) => (
+          {PLAN.audiences.map((a) => (
             <div key={a.k}>
               <h4>{a.k}</h4>
               <p>{a.b}</p>
@@ -1171,7 +1171,7 @@ function Creative() {
         </div>
       </Reveal>
       <div className={s.phones} data-n={CREATIVE.ads.length}>
-        {CREATIVE.ads.xMap((ad, i) => (
+        {CREATIVE.ads.map((ad, i) => (
           <Reveal key={ad.k} delay={i * 0.08}>
             <div className={s.phoneWrap}>
               <Phone ad={ad} />
@@ -1185,7 +1185,7 @@ function Creative() {
         ))}
       </div>
       <div className={`${s.stills} ${s.sub}`} data-n={CREATIVE.stills.length}>
-        {CREATIVE.stills.xMap((st, i) => (
+        {CREATIVE.stills.map((st, i) => (
           <Reveal key={st.img} delay={(i % 2) * 0.08}>
             <div className={s.still}>
               <div className={s.stillMedia}>
@@ -1222,7 +1222,7 @@ function Next() {
         </Head>
         <Reveal>
           <div className={s.why}>
-            {WHY.points.xMap((p) => (
+            {WHY.points.map((p) => (
               <div key={p.h}>
                 <h4>{p.h}</h4>
                 <p>{p.b}</p>
@@ -1235,7 +1235,7 @@ function Next() {
             What we do
           </div>
           <div className={s.services}>
-            {WHY.services.xMap((c) => (
+            {WHY.services.map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>
@@ -1245,7 +1245,7 @@ function Next() {
             Events and promoters
           </div>
           <div className={s.clients}>
-            {WHY.events.xMap((c) => (
+            {WHY.events.map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>
@@ -1255,7 +1255,7 @@ function Next() {
             Select clients
           </div>
           <div className={s.clients}>
-            {WHY.clients.xMap((c) => (
+            {WHY.clients.map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>
@@ -1274,7 +1274,7 @@ function Next() {
           </Reveal>
           <Reveal className={s.sub} style={{ marginTop: 44 }}>
             <div className={s.steps}>
-              {NEXT.steps.xMap((st, i) => (
+              {NEXT.steps.map((st, i) => (
                 <div key={st.h}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <h4>{st.h}</h4>
