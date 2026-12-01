@@ -298,7 +298,7 @@ export const WHY = {
   points: [
     { h: "Festivals and tours are the core", b: "Event campaigns with a hard date and a field to fill, from on-sale bursts to camping sell-through." },
     { h: "List-first funnels", b: "Laylo drops, SMS and DM signups, built so presales sell to people who already raised their hand." },
-    { h: "Promoters and headliners", b: "We work with promoters including Live Nation, AEG, Insomniac Events and Brooklyn Mirage, and with artists like Marshmello, Illenium, Excision and Dillon Francis." },
+    { h: "Promoters and headliners", b: "We work with promoters including Live Nation, AEG and Insomniac Events, sold 150,000+ tickets on Illenium's Ascend Tour, and have worked with bass artists from Excision to Subtronics." },
     { h: "Creative from data", b: "Video AI, social listening and competitor teardowns decide what we make before we make it." },
   ],
   services: [
@@ -311,7 +311,7 @@ export const WHY = {
     "Release, tour and event marketing",
   ],
   events: ["Live Nation", "AEG", "Insomniac Events", "Vibra Urbana", "Brooklyn Mirage", "Avant Gardner"],
-  artists: ["Marshmello", "Illenium", "Excision", "Dillon Francis", "Miguel", "FIFTY FIFTY"],
+  artists: ["Illenium", "Marshmello", "Excision", "Subtronics", "Liquid Stranger", "Slander", "NGHTMRE", "Knife Party"],
 };
 
 export const AI_NOTE = "AI-generated visual for this audit";
