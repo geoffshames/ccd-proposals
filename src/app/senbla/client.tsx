@@ -1258,6 +1258,16 @@ function Next() {
         </Reveal>
         <Reveal className={s.sub}>
           <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
+            Labels and agencies
+          </div>
+          <div className={s.clients}>
+            {WHY.labels.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal className={s.sub}>
+          <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
             Select clients
           </div>
           <div className={s.clients}>

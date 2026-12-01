@@ -280,7 +280,7 @@ export const WHY = {
   intro:
     "A full-service agency for music, live events and entertainment. We market tours city by city, with the creative, pages and reporting to match.",
   points: [
-    { h: "City-by-city tours", b: "We run a tour as a set of local launches: one plan, one look, weekly numbers for every market." },
+    { h: "City-by-city tours", b: "We run tours as local launches, Illenium's Ascend Tour among them: one plan, one look, weekly numbers per market." },
     { h: "Fan communities", b: "Anime, gaming and K-pop fan bases are core to our music work. We know where those fans gather and how they talk." },
     { h: "Creative at tour speed", b: "AI-assisted production means a cut for every city and every audience, not one ad for the whole tour." },
     { h: "Tour Control", b: "Our media flight dashboard shows spend, pace and cost per ticket for each city, every week." },
@@ -298,26 +298,10 @@ export const WHY = {
     "Tour and event marketing",
     "Analytics and reporting",
   ],
-  events: ["Live Nation", "AEG", "Insomniac Events", "Vibra Urbana", "Brooklyn Mirage", "Avant Gardner"],
-  artists: ["Marshmello", "Illenium", "Excision"],
-  clients: [
-    "Edition Hotels",
-    "Foot Locker",
-    "Golden State Warriors",
-    "NBA",
-    "Malbon Golf",
-    "Monster Energy",
-    "Porsche",
-    "Polymarket",
-    "Barker Wellness",
-    "Warner Bros",
-    "Weedmaps",
-    "Amazon",
-    "Apple",
-    "Beats By Dre",
-    "Aplós",
-    "Prima",
-  ],
+  events: ["Live Nation", "AEG Presents", "Eventim", "Insomniac Events", "Brooklyn Mirage", "Avant Gardner", "Vibra Urbana"],
+  artists: ["Travis Scott", "Imagine Dragons", "Snoop Dogg", "Marshmello", "Kygo", "Chainsmokers", "Illenium", "Excision", "AESPA"],
+  labels: ["Sony Music", "Universal Music Group", "Warner Music Group", "CAA", "United Talent Agency", "Wasserman"],
+  clients: ["Capcom", "Warner Bros.", "Amazon", "Apple", "NFL", "NBA", "Formula 1", "Porsche", "Monster Energy", "Beats By Dre", "Foot Locker", "Golden State Warriors"],
 };
 
 export const NEXT = {
