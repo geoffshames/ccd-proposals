@@ -299,7 +299,7 @@ export const WHY = {
     "Analytics and reporting",
   ],
   events: ["Live Nation", "AEG", "Insomniac Events", "Vibra Urbana", "Brooklyn Mirage", "Avant Gardner"],
-  artists: ["Marshmello", "Illenium", "Excision", "Dillon Francis", "Miguel", "FIFTY FIFTY"],
+  artists: ["Marshmello", "Illenium", "Excision"],
   clients: [
     "Edition Hotels",
     "Foot Locker",
