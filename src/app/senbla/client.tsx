@@ -30,7 +30,9 @@ import {
   NEXT,
   SOURCES,
   PULLED,
+  BANDS,
 } from "@/lib/senbla/content";
+import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -261,7 +263,6 @@ function Hero() {
           <Reveal delay={0.35}>
             <div className={s.heroLine}>{HERO.line}</div>
             <p className={s.heroSub}>{HERO.sub}</p>
-            <p className={s.heroBody}>{HERO.body}</p>
           </Reveal>
           <Reveal delay={0.5}>
             <div className={s.heroStats}>
@@ -312,6 +313,103 @@ function Marquee() {
 }
 
 /* ----------------------------------------------------------------------------
+ * Shared visual pieces
+ * ------------------------------------------------------------------------- */
+
+type BandData = { img?: string; video?: string; poster?: string; kicker: string; line: string; alt: string };
+
+function Words({ text, className }: { text: string; className?: string }) {
+  const reduce = useReduced();
+  const words = text.split(" ");
+  return (
+    <span className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <span className={s.wWrap} key={`${w}-${i}`} aria-hidden="true">
+          <motion.span
+            className={s.wIn}
+            initial={reduce ? false : { y: "110%" }}
+            whileInView={{ y: "0%" }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 0.9, ease: EASE, delay: i * 0.06 }}
+          >
+            {w}
+          </motion.span>{" "}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Band({ b }: { b: BandData }) {
+  const reduce = useReduced();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-10%", "10%"]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1.1, 1.1, 1.1] : [1.22, 1.1, 1.18]);
+  return (
+    <section className={s.band} ref={ref} aria-label={b.line}>
+      <motion.div className={s.bandMedia} style={{ y, scale }}>
+        {b.video ? (
+          <AutoVideo src={b.video} poster={b.poster} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={b.img} alt={b.alt} loading="lazy" />
+        )}
+      </motion.div>
+      <div className={s.bandShade} />
+      <div className={s.bandInner}>
+        <Reveal>
+          <div className={`${s.mono} ${s.bandKicker}`}>{b.kicker}</div>
+        </Reveal>
+        <Words text={b.line} className={s.bandLine} />
+      </div>
+      <span className={`${s.mono} ${s.bandAi}`}>{b.video ? "AI video" : "AI image"}</span>
+    </section>
+  );
+}
+
+function VideoHead({ n, label, title, intro, video, poster }: { n: string; label: string; title: string; intro: string; video: string; poster: string }) {
+  return (
+    <div className={s.vhead}>
+      <div className={s.vheadMedia}>
+        <AutoVideo src={video} poster={poster} />
+      </div>
+      <div className={s.vheadShade} />
+      <div className={s.vheadInner}>
+        <div>
+          <Reveal>
+            <Label n={n}>{label}</Label>
+          </Reveal>
+          <h2 className={s.h2}>
+            <Words text={title} />
+          </h2>
+        </div>
+        <Reveal delay={0.15}>
+          <p className={s.intro}>{intro}</p>
+        </Reveal>
+      </div>
+      <span className={`${s.mono} ${s.bandAi}`}>AI video</span>
+    </div>
+  );
+}
+
+function Bar({ pct, delay = 0, red }: { pct: number; delay?: number; red?: boolean }) {
+  const reduce = useReduced();
+  return (
+    <div className={s.barTrack}>
+      <motion.div
+        className={s.barFill}
+        data-red={red ? "" : undefined}
+        initial={reduce ? { width: `${pct}%` } : { width: "0%" }}
+        whileInView={{ width: `${pct}%` }}
+        viewport={{ once: true, margin: "-10% 0px" }}
+        transition={{ duration: 1.4, ease: EASE, delay }}
+      />
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------------------------
  * 01 Summary
  * ------------------------------------------------------------------------- */
 
@@ -325,10 +423,18 @@ function Summary() {
         {SUMMARY.items.map((it, i) => (
           <Reveal key={it.n} delay={(i % 3) * 0.08} style={{ display: "flex" }}>
             <a className={s.sumCard} href={`#${it.to}`} style={{ width: "100%" }}>
-              <span className={s.sumN}>{it.n}</span>
-              <h3>{it.head}</h3>
-              <p>{it.body}</p>
-              <span className={`${s.sumGo} ${s.mono}`}>See the data</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={s.sumImg} src={A[it.img]} alt="" loading="lazy" />
+              <span className={s.sumShade} />
+              <span className={s.sumTop}>
+                <span className={`${s.mono} ${s.red}`}>{it.n}</span>
+                <span className={s.sumBig}>{it.big}</span>
+              </span>
+              <span className={s.sumText}>
+                <h3>{it.head}</h3>
+                <p>{it.body}</p>
+                <span className={`${s.sumGo} ${s.mono}`}>See the data</span>
+              </span>
             </a>
           </Reveal>
         ))}
@@ -345,10 +451,10 @@ const REGIONS = ["All", "West", "Southwest", "Central", "South", "East", "UK", "
 type Region = (typeof REGIONS)[number];
 
 function RouteStrip({ route }: { route: KorraDate[] }) {
-  // One tick per show across the run, Jan 10 to the last date. Red = city-specific paid social seen.
   const first = parse(route[0].date).getTime();
   const last = parse(route[route.length - 1].date).getTime();
   const span = Math.max(1, last - first);
+  const reduce = useReduced();
   const months = useMemo(() => {
     const out: { label: string; left: number }[] = [];
     const d = new Date(first);
@@ -366,7 +472,19 @@ function RouteStrip({ route }: { route: KorraDate[] }) {
         {route.map((r, i) => {
           const left = ((parse(r.date).getTime() - first) / span) * 100;
           const lane = r.region === "UK" || r.region === "Europe" ? 1 : 0;
-          return <span key={`${r.date}-${r.city}-${i}`} className={s.stripTick} data-lane={lane} data-ad={KORRA.adsSeen[r.city] ? "" : undefined} style={{ left: `${left}%` }} />;
+          return (
+            <motion.span
+              key={`${r.date}-${r.city}-${i}`}
+              className={s.stripTick}
+              data-lane={lane}
+              data-ad={KORRA.adsSeen[r.city] ? "" : undefined}
+              style={{ left: `${left}%` }}
+              initial={reduce ? false : { scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, ease: EASE, delay: 0.2 + (left / 100) * 1.6 }}
+            />
+          );
         })}
       </div>
       <div className={`${s.stripMonths} ${s.mono}`}>
@@ -387,7 +505,105 @@ function RouteStrip({ route }: { route: KorraDate[] }) {
         </span>
         <span>
           <i data-k="ad" />
-          City-specific paid social seen
+          City ad seen
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function interp(pts: [number, number][], v: number): [number, number] {
+  const f = v * (pts.length - 1);
+  const i = Math.max(0, Math.min(pts.length - 2, Math.floor(f)));
+  const t = f - i;
+  const a = pts[i];
+  const b = pts[i + 1];
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+function USMap() {
+  const reduce = useReduced();
+  const wrap = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrap, { once: true, margin: "-15% 0px" });
+  const na = useMemo(() => KORRA_ROUTE.filter((d) => d.region !== "UK" && d.region !== "Europe" && CITY_XY[d.city]), []);
+  const pts = na.map((d) => CITY_XY[d.city]);
+  const pathD = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
+  const DUR = 7;
+  const [idx, setIdx] = useState(reduce ? na.length - 1 : 0);
+  const [run, setRun] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
+  const prog = useMotionValue(reduce ? 1 : 0);
+  const tx = useTransform(prog, (v) => interp(pts, v)[0]);
+  const ty = useTransform(prog, (v) => interp(pts, v)[1]);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    prog.set(0);
+    const c = animate(prog, 1, {
+      duration: DUR,
+      ease: "linear",
+      onUpdate: (v) => setIdx(Math.round(v * (na.length - 1))),
+    });
+    return () => c.stop();
+  }, [inView, reduce, run, na.length, prog]);
+  const show = hover ?? idx;
+  const cur = na[show];
+  const ad = KORRA.adsSeen[cur.city];
+  return (
+    <div className={s.map} ref={wrap}>
+      <div className={s.mapHud}>
+        <span className={`${s.mono} ${s.dim}`}>{hover === null ? "On the road" : "City"}</span>
+        <b className={s.mapCity}>{cur.city}</b>
+        <span className={s.mono}>
+          {dow(cur.date)} {short(cur.date)} / {cur.venue}
+        </span>
+        <span className={`${s.mono} ${ad ? s.red : s.dim}`}>{ad ? `Ad seen: ${ad}` : "No city ad seen"}</span>
+        {KORRA.sonicOverlap.includes(cur.city) && <span className={s.mono}>Sonic plays here this spring too</span>}
+        <span className={`${s.mono} ${s.mapCount}`}>
+          Show {show + 1} of {na.length}
+        </span>
+        <button type="button" className={`${s.mono} ${s.mapReplay}`} onClick={() => setRun((r) => r + 1)}>
+          Replay route
+        </button>
+      </div>
+      <svg className={s.mapSvg} viewBox="0 0 975 610" role="img" aria-label={`Map of ${na.length} Korra US tour stops in date order, with city ads in ${Object.keys(KORRA.adsSeen).length} cities`}>
+        <path d={US_NATION} className={s.mapNation} />
+        <path d={US_STATES} className={s.mapStates} />
+        <motion.path
+          key={`route-${run}`}
+          d={pathD}
+          className={s.mapRoute}
+          initial={reduce ? false : { pathLength: 0 }}
+          animate={inView ? { pathLength: 1 } : undefined}
+          transition={{ duration: DUR, ease: "linear" }}
+        />
+        {na.map((d, i) => {
+          const [x, y] = CITY_XY[d.city];
+          const isAd = !!KORRA.adsSeen[d.city];
+          const isSonic = KORRA.sonicOverlap.includes(d.city);
+          const reached = i <= idx;
+          return (
+            <g key={`${d.city}-${i}`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }}>
+              <circle cx={x} cy={y} r={12} fill="transparent" />
+              {isSonic && reached && <circle cx={x} cy={y} r={9} className={s.mapSonic} />}
+              {isAd && reached && <circle cx={x} cy={y} r={6} className={s.mapPulse} />}
+              <circle cx={x} cy={y} r={isAd ? 5 : 3.6} className={s.mapDot} data-ad={isAd ? "" : undefined} data-on={reached ? "" : undefined} data-hover={hover === i ? "" : undefined} />
+            </g>
+          );
+        })}
+        {!reduce && <motion.circle r={7} className={s.mapBus} cx={tx} cy={ty} />}
+      </svg>
+      <div className={`${s.mapLegend} ${s.mono}`}>
+        <span>
+          <i data-k="dot" />
+          Korra date
+        </span>
+        <span>
+          <i data-k="ad" />
+          City ad seen
+        </span>
+        <span>
+          <i data-k="sonic" />
+          Sonic also plays
         </span>
       </div>
     </div>
@@ -396,41 +612,67 @@ function RouteStrip({ route }: { route: KorraDate[] }) {
 
 function Korra() {
   const [region, setRegion] = useState<Region>("All");
+  const [all, setAll] = useState(false);
   const na = KORRA_ROUTE.filter((d) => d.region !== "UK" && d.region !== "Europe");
   const intl = KORRA_ROUTE.length - na.length;
   const adCities = na.filter((d) => KORRA.adsSeen[d.city]).length;
-  const rows = region === "All" ? KORRA_ROUTE : KORRA_ROUTE.filter((d) => d.region === region);
+  const filtered = region === "All" ? KORRA_ROUTE : KORRA_ROUTE.filter((d) => d.region === region);
+  const rows = all ? filtered : filtered.slice(0, 8);
   const counts = useMemo(() => {
     const c: Record<string, number> = { All: KORRA_ROUTE.length };
     KORRA_ROUTE.forEach((d) => (c[d.region] = (c[d.region] ?? 0) + 1));
     return c;
   }, []);
   return (
-    <section className={s.section} id="korra">
-      <Head n="02" label="The Legend of Korra in Concert" title="The Korra Tour">
-        {KORRA.intro}
-      </Head>
-      <Reveal>
-        <Stats
-          items={[
-            { v: na.length, label: `North American dates, ${short(na[0].date)} to ${short(na[na.length - 1].date)}, 2027` },
-            { v: intl, label: "UK and European dates in the same window" },
-            { v: adCities, label: "North American cities with city-specific Korra ads in the Meta Ad Library" },
-            { v: KORRA.daysToOpen, label: `days from this audit to the first show, ${KORRA_FACTS.start}` },
-          ]}
-        />
-      </Reveal>
-
-      <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>The route</h3>
-          <span className={`${s.mono} ${s.dim}`}>{KORRA_ROUTE.length} shows across 10 weeks</span>
-        </div>
-        <RouteStrip route={KORRA_ROUTE} />
-      </Reveal>
-
-      <div className={s.sub}>
+    <>
+      <VideoHead n="02" label="The Legend of Korra in Concert" title="The Korra Tour" intro={KORRA.intro} video={A.strings} poster={A.stringsPoster} />
+      <section className={s.section} id="korra" style={{ paddingTop: 48 }}>
         <Reveal>
+          <Stats
+            items={[
+              { v: na.length, label: `US dates, ${short(na[0].date)} to ${short(na[na.length - 1].date)}` },
+              { v: intl, label: "UK and Europe dates, same window" },
+              { v: adCities, label: "US cities with a city-specific ad" },
+              { v: KORRA.daysToOpen, label: `days to the first show, ${KORRA_FACTS.start}` },
+            ]}
+          />
+        </Reveal>
+
+        <Reveal className={s.sub}>
+          <div className={s.subHead}>
+            <h3 className={s.h3}>The route, in order</h3>
+            <span className={`${s.mono} ${s.dim}`}>Hover a city</span>
+          </div>
+          <USMap />
+        </Reveal>
+
+        <div className={`${s.seeGrid} ${s.sub}`}>
+          <Reveal className={s.seeMedia}>
+            <span className={s.aiBadge}>AI image</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={A.phones} alt="A theater audience films a glowing screen above an orchestra on their phones" loading="lazy" />
+          </Reveal>
+          <div className={s.seeTiles}>
+            {KORRA.see.map((x, i) => (
+              <Reveal key={x.big} delay={i * 0.08}>
+                <div className={s.seeTile}>
+                  <span className={s.seeBig}>{x.big}</span>
+                  <p>{x.b}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <Reveal className={s.sub}>
+          <div className={s.subHead}>
+            <h3 className={s.h3}>Every date</h3>
+            <span className={`${s.mono} ${s.dim}`}>{KORRA_ROUTE.length} shows across 10 weeks</span>
+          </div>
+          <RouteStrip route={KORRA_ROUTE} />
+        </Reveal>
+
+        <div className={s.sub} style={{ marginTop: 36 }}>
           <div className={s.chips} role="tablist" aria-label="Filter by region">
             {REGIONS.filter((r) => counts[r]).map((r) => (
               <button key={r} type="button" role="tab" aria-selected={region === r} className={s.chip} data-on={region === r ? "" : undefined} onClick={() => setRegion(r)}>
@@ -438,66 +680,40 @@ function Korra() {
               </button>
             ))}
           </div>
-        </Reveal>
-        <div className={s.routeList}>
-          {rows.map((r, i) => {
-            const ad = KORRA.adsSeen[r.city];
-            const warm = r.mha ? `MHA in Concert played here ${r.mha}` : r.mhaMetro ? `MHA played nearby: ${r.mhaMetro}` : "";
-            return (
-              <div className={s.routeRow} key={`${r.date}-${r.city}-${i}`} data-ad={ad ? "" : undefined}>
-                <span className={s.routeDate}>
-                  <b>{short(r.date)}</b>
-                  <small className={s.mono}>{dow(r.date)}</small>
-                </span>
-                <span className={s.routeCity}>
-                  <b>{r.city}</b>
-                  <small>
-                    {r.venue}, {r.st}
-                  </small>
-                </span>
-                <span className={s.routeNote}>
-                  {ad ? <em className={s.mono}>Ad seen: {ad}</em> : <em className={s.mono} data-none="">No city ad seen</em>}
-                  {warm && <small>{warm}</small>}
-                  {r.soon && <small>Tickets not on sale yet</small>}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-        <p className={s.note} style={{ marginTop: 16 }}>
-          {KORRA.routeNote}
-        </p>
-      </div>
-
-      <div className={`${s.grid2} ${s.sub}`}>
-        <Reveal>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            What we see
-          </h3>
-          <ul className={s.proof}>
-            {KORRA.see.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            One market at a time
-          </h3>
-          <ol className={s.fixes}>
-            {KORRA.play.map((p) => (
-              <li className={s.fix} key={p.k}>
-                <b>{p.k}</b>
-                <span>{p.when}</span>
-              </li>
-            ))}
-          </ol>
+          <div className={s.routeList}>
+            {rows.map((r, i) => {
+              const ad = KORRA.adsSeen[r.city];
+              return (
+                <div className={s.routeRow} key={`${r.date}-${r.city}-${i}`} data-ad={ad ? "" : undefined}>
+                  <span className={s.routeDate}>
+                    <b>{short(r.date)}</b>
+                    <small className={s.mono}>{dow(r.date)}</small>
+                  </span>
+                  <span className={s.routeCity}>
+                    <b>{r.city}</b>
+                    <small>
+                      {r.venue}, {r.st}
+                    </small>
+                  </span>
+                  <span className={s.routeNote}>
+                    {ad ? <em className={s.mono}>Ad seen</em> : <em className={s.mono} data-none="">No city ad</em>}
+                    {r.soon && <small>Not on sale yet</small>}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          {filtered.length > 8 && (
+            <button type="button" className={`${s.mono} ${s.moreBtn}`} onClick={() => setAll((v) => !v)}>
+              {all ? "Show fewer" : `Show all ${filtered.length} dates`}
+            </button>
+          )}
           <p className={s.note} style={{ marginTop: 16 }}>
-            {KORRA.playNote}
+            {KORRA.routeNote}
           </p>
-        </Reveal>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -507,44 +723,52 @@ function Korra() {
 
 function Sonic() {
   return (
-    <section className={s.section} id="sonic">
-      <Head n="03" label="Senbla's own tour" title={SONIC.title}>
-        {SONIC.intro}
-      </Head>
-      <Reveal>
-        <Stats items={SONIC.stats} />
-      </Reveal>
-      <div className={`${s.grid2} ${s.sub}`}>
+    <>
+      <VideoHead n="03" label="Senbla's own tour" title={SONIC.title} intro={SONIC.intro} video={A.rings} poster={A.ringsPoster} />
+      <section className={s.section} id="sonic" style={{ paddingTop: 48 }}>
         <Reveal>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            What worked
-          </h3>
-          <ul className={s.proof}>
-            {SONIC.worked.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
+          <Stats items={SONIC.stats} />
         </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            Where the US run leaks
-          </h3>
-          <div className={s.gaps}>
-            {SONIC.leaks.map((g) => (
-              <div className={s.gap} key={g.k}>
+        <div className={`${s.seeGrid} ${s.sub}`} data-flip="">
+          <div>
+            <Reveal>
+              <h3 className={s.h3} style={{ marginBottom: 18 }}>
+                What&apos;s working
+              </h3>
+              <ul className={s.proof}>
+                {SONIC.worked.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+          <Reveal className={s.seeMedia}>
+            <span className={s.aiBadge}>AI image</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={A.sonicHall} alt="A band under blue light and golden ring-shaped light rigs with a cheering crowd" loading="lazy" />
+          </Reveal>
+        </div>
+        <Reveal className={s.sub}>
+          <div className={s.subHead}>
+            <h3 className={s.h3}>Where the US run leaks</h3>
+          </div>
+        </Reveal>
+        <div className={s.leaks}>
+          {SONIC.leaks.map((g, i) => (
+            <Reveal key={g.k} delay={i * 0.07}>
+              <div className={s.leak}>
+                <span className={s.leakN}>{String(i + 1).padStart(2, "0")}</span>
                 <b>{g.k}</b>
                 <span>{g.b}</span>
               </div>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-      {SONIC.next && (
+            </Reveal>
+          ))}
+        </div>
         <Reveal className={s.sub}>
           <div className={s.callout}>{SONIC.next}</div>
         </Reveal>
-      )}
-    </section>
+      </section>
+    </>
   );
 }
 
@@ -553,16 +777,31 @@ function Sonic() {
  * ------------------------------------------------------------------------- */
 
 function Ads() {
+  const max = Math.max(...ADS.bars.map((b) => b.v));
   return (
     <section className={s.section} id="ads">
       <Head n="04" label="Meta Ad Library" title="Paid Media">
         {ADS.intro}
       </Head>
       <Reveal>
-        <div className={s.duel}>
+        <div className={s.duelBars}>
+          {ADS.bars.map((b, i) => (
+            <div className={s.duelRow} key={b.k}>
+              <span className={s.duelK}>{b.k}</span>
+              <Bar pct={b.v ? (b.v / max) * 100 : 0} delay={i * 0.2} red={!!b.v} />
+              <span className={s.duelV} data-zero={b.v ? undefined : ""}>
+                <Counter value={b.v} />
+              </span>
+              <span className={s.duelB}>{b.b}</span>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+      <Reveal className={s.sub} style={{ marginTop: 40 }}>
+        <div className={s.stats} data-n="3">
           {ADS.duel.map((d) => (
             <div key={d.label}>
-              <span className={s.duelV}>
+              <span className={s.statV}>
                 <Counter value={d.v} />
               </span>
               <span className={s.statL}>{d.label}</span>
@@ -574,7 +813,7 @@ function Ads() {
         <Reveal>
           <div className={s.subHead}>
             <h3 className={s.h3}>Who is selling the US shows</h3>
-            <span className={`${s.mono} ${s.dim}`}>Ad headlines as they run</span>
+            <span className={`${s.mono} ${s.dim}`}>Headlines as they run</span>
           </div>
         </Reveal>
         <div className={s.adList}>
@@ -602,39 +841,24 @@ function Ads() {
  * ------------------------------------------------------------------------- */
 
 function Social() {
+  const max = Math.max(...SOCIAL.bars.map((b) => b.v));
   return (
     <section className={s.section} id="social">
       <Head n="05" label="Social audit" title="Social Channels">
         {SOCIAL.intro}
       </Head>
       <Reveal>
-        <div className={s.tableWrap}>
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <th>Account</th>
-                <th>Channel</th>
-                <th>Followers</th>
-                <th>What it posts</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SOCIAL.rows.map((c) => (
-                <tr key={`${c.account}-${c.channel}`} data-self={c.self ? "" : undefined}>
-                  <td>{c.account}</td>
-                  <td className={s.muted} data-l="Channel">
-                    {c.channel}
-                  </td>
-                  <td data-l="Followers">
-                    <span className={s.tableNum}>{c.followers}</span>
-                  </td>
-                  <td className={s.muted} data-l="Posts">
-                    {c.note}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className={s.socBars}>
+          {SOCIAL.bars.map((b, i) => (
+            <div className={s.socRow} key={`${b.k}-${b.h}`} data-self={b.self ? "" : undefined}>
+              <span className={s.socK}>
+                <b>{b.k}</b>
+                <small className={s.mono}>{b.h}</small>
+              </span>
+              <Bar pct={b.v ? Math.max(0.6, (b.v / max) * 100) : 0} delay={i * 0.12} red={b.self} />
+              <span className={s.socV}>{b.label}</span>
+            </div>
+          ))}
         </div>
       </Reveal>
       <Reveal className={s.sub}>
@@ -655,26 +879,65 @@ function Social() {
  * 06 Websites and ticket path
  * ------------------------------------------------------------------------- */
 
+function Ring({ ok, total }: { ok: number; total: number }) {
+  const reduce = useReduced();
+  const R = 80;
+  const C = 2 * Math.PI * R;
+  return (
+    <div className={s.ring}>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r={R} className={s.ringBg} />
+        <motion.circle
+          cx="100"
+          cy="100"
+          r={R}
+          className={s.ringFg}
+          strokeDasharray={C}
+          initial={reduce ? { strokeDashoffset: C * (1 - ok / total) } : { strokeDashoffset: C }}
+          whileInView={{ strokeDashoffset: C * (1 - ok / total) }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
+        />
+      </svg>
+      <div className={s.ringIn}>
+        <b>
+          {ok}/{total}
+        </b>
+        <span className={s.mono}>checks pass</span>
+      </div>
+    </div>
+  );
+}
+
 function Web() {
+  const ok = WEB.checks.filter((c) => c.ok).length;
   return (
     <section className={s.section} id="web">
       <Head n="06" label="Websites" title="Ticket Path">
         {WEB.intro}
       </Head>
-      <div className={s.fixesWrap}>
-        <Reveal>
-          <ol className={s.fixes}>
-            {WEB.checks.map((c) => (
-              <li className={s.fix} key={c.k}>
-                <span className={s.fixBody}>
+      <div className={s.webGrid}>
+        <Reveal className={s.webSide}>
+          <div className={s.webMedia}>
+            <span className={s.aiBadge}>AI image</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={A.scan} alt="A fan's phone held to an usher's ticket scanner at a theater door" loading="lazy" />
+            <Ring ok={ok} total={WEB.checks.length} />
+          </div>
+        </Reveal>
+        <ol className={s.checks}>
+          {WEB.checks.map((c, i) => (
+            <Reveal key={c.k} delay={i * 0.04}>
+              <li className={s.check} data-ok={c.ok ? "" : undefined}>
+                <span className={s.checkMark} aria-label={c.ok ? "Working" : "Fix"} />
+                <span>
                   <b>{c.k}</b>
                   <small>{c.b}</small>
                 </span>
-                <span data-ok={c.ok ? "" : undefined}>{c.ok ? "Working" : "Fix"}</span>
               </li>
-            ))}
-          </ol>
-        </Reveal>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -685,15 +948,33 @@ function Web() {
  * ------------------------------------------------------------------------- */
 
 function Fans() {
+  const reduce = useReduced();
+  const x = useMotionValue(0);
+  const track = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  useAnimationFrame((_, delta) => {
+    if (reduce || paused || !track.current) return;
+    const half = track.current.scrollWidth / 2;
+    let next = x.get() - delta * 0.04;
+    if (-next >= half) next += half;
+    x.set(next);
+  });
+  const row = [...FANS.quotes, ...FANS.quotes];
   return (
-    <section className={s.section} id="fans">
-      <Head n="07" label="Fan sentiment" title="What Fans Say">
-        {FANS.intro}
-      </Head>
-      <Reveal>
-        <div className={s.quotes}>
-          {FANS.quotes.map((q) => (
-            <a className={s.quote} key={q.q} data-tone={q.tone} href={q.href} target="_blank" rel="noreferrer">
+    <section className={s.fansWrap} id="fans">
+      <div className={s.fansBg}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={A.fans} alt="" loading="lazy" />
+      </div>
+      <div className={s.section} style={{ paddingBottom: 40 }}>
+        <Head n="07" label="Fan sentiment" title="What Fans Say">
+          {FANS.intro}
+        </Head>
+      </div>
+      <div className={s.qMarquee} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <motion.div className={s.qTrack} ref={track} style={{ x }}>
+          {row.map((q, i) => (
+            <a className={s.quote} key={`${q.q}-${i}`} data-tone={q.tone} href={q.href} target="_blank" rel="noreferrer" tabIndex={i >= FANS.quotes.length ? -1 : undefined} aria-hidden={i >= FANS.quotes.length ? true : undefined}>
               <blockquote>{q.q}</blockquote>
               <footer className={s.mono}>
                 <span>{q.src}</span>
@@ -701,13 +982,14 @@ function Fans() {
               </footer>
             </a>
           ))}
-        </div>
-      </Reveal>
-      {FANS.take && (
-        <Reveal className={s.sub}>
+        </motion.div>
+      </div>
+      <div className={s.section} style={{ paddingTop: 40 }}>
+        <Reveal>
           <div className={s.callout}>{FANS.take}</div>
         </Reveal>
-      )}
+      </div>
+      <span className={`${s.mono} ${s.bandAi}`}>AI image</span>
     </section>
   );
 }
@@ -715,6 +997,39 @@ function Fans() {
 /* ----------------------------------------------------------------------------
  * 08 Plan
  * ------------------------------------------------------------------------- */
+
+function Countdown() {
+  const reduce = useReduced();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const [d, setD] = useState(reduce ? 0 : 35);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const c = animate(35, 0, { duration: 3.2, ease: "easeInOut", onUpdate: (v) => setD(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, reduce]);
+  const pct = ((35 - d) / 35) * 100;
+  return (
+    <div className={s.clock} ref={ref}>
+      <div className={s.clockNum}>
+        <b>{d}</b>
+        <span className={s.mono}>{d === 0 ? "Show night" : "days to show"}</span>
+      </div>
+      <div className={s.clockTrack}>
+        <div className={s.clockFill} style={{ width: `${pct}%` }} />
+        {PLAN.phases.map((p) => {
+          const left = ((35 - p.days) / 35) * 100;
+          return (
+            <span key={p.k} className={s.clockMark} data-on={d <= p.days ? "" : undefined} style={{ left: `${left}%` }}>
+              <i />
+              <small className={s.mono}>{p.k}</small>
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 function Plan() {
   const phasesRef = useRef<HTMLDivElement>(null);
@@ -727,7 +1042,7 @@ function Plan() {
       i += 1;
       setOn(i);
       if (i >= PLAN.phases.length - 1) clearInterval(t);
-    }, 260);
+    }, 600);
     return () => clearInterval(t);
   }, [inView]);
   return (
@@ -737,10 +1052,11 @@ function Plan() {
       </Head>
       <Reveal>
         <div className={s.flow}>
-          {PLAN.layers.map((n) => (
+          {PLAN.layers.map((n, i) => (
             <div className={s.flowNode} key={n.k}>
               <div className={s.flowHead}>
                 <span className={s.flowDot} />
+                <span className={`${s.mono} ${s.dim}`}>{String(i + 1).padStart(2, "0")}</span>
               </div>
               <h4>{n.k}</h4>
               <ul>
@@ -752,27 +1068,15 @@ function Plan() {
           ))}
         </div>
       </Reveal>
-      <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>Audiences</h3>
-        </div>
-        <div className={s.aud}>
-          {PLAN.audiences.map((a) => (
-            <div key={a.k}>
-              <h4>{a.k}</h4>
-              <p>{a.b}</p>
-            </div>
-          ))}
-        </div>
-      </Reveal>
       <div className={s.sub}>
         <Reveal>
           <div className={s.subHead}>
             <h3 className={s.h3}>Every city, same clock</h3>
             <span className={`${s.mono} ${s.dim}`}>Counted back from each show date</span>
           </div>
+          <Countdown />
         </Reveal>
-        <div className={s.phases} ref={phasesRef}>
+        <div className={s.phases} ref={phasesRef} style={{ marginTop: 28 }}>
           {PLAN.phases.map((p, i) => (
             <div className={s.phase} key={p.k} data-on={on >= i ? "" : undefined}>
               <span className={s.phaseN}>Phase {i + 1}</span>
@@ -787,6 +1091,19 @@ function Plan() {
           ))}
         </div>
       </div>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>Audiences</h3>
+        </div>
+        <div className={s.aud}>
+          {PLAN.audiences.map((a) => (
+            <div key={a.k}>
+              <h4>{a.k}</h4>
+              <p>{a.b}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
       <Reveal className={s.sub}>
         <div className={s.subHead}>
           <h3 className={s.h3}>What we report, weekly, per city</h3>
@@ -1052,23 +1369,22 @@ export default function SenblaClient() {
       <Hero />
       <Marquee />
       <Summary />
-      <div className={s.rule} />
+      <Band b={BANDS.marquee} />
       <Korra />
       <div className={s.rule} />
       <Sonic />
-      <div className={s.rule} />
+      <Band b={BANDS.convoy} />
       <Ads />
       <div className={s.rule} />
       <Social />
       <div className={s.rule} />
       <Web />
-      <div className={s.rule} />
       <Fans />
-      <div className={s.rule} />
+      <Band b={BANDS.aerial} />
       <Plan />
       <div className={s.rule} />
       <Creative />
-      <div className={s.rule} />
+      <Band b={BANDS.conductor} />
       <Next />
     </main>
   );
