@@ -462,16 +462,16 @@ function RouteMap() {
   const cur = MAP_STOPS[Math.max(0, hover ?? step)];
   const done = step >= last;
   return (
-    <div className={s.map} ref={ref}>
-      <div className={s.mapHead}>
+    <div className={s.rmap} ref={ref}>
+      <div className={s.rmapHead}>
         <div>
           <h3 className={s.h3}>{MAP_STOPS.length} nights, one route</h3>
-          <p className={s.mapSub}>
+          <p className={s.rmapSub}>
             {MAP_STATES_N} states in {daysBetween(KORRA_NA[0].date, KORRA_NA[KORRA_NA.length - 1].date) + 1} days. Red dots are cities MHA in Concert played this fall.
           </p>
         </div>
-        <div className={`${s.mapNow} ${s.mono}`} aria-live="polite">
-          <span className={s.mapNowN}>
+        <div className={`${s.rmapNow} ${s.mono}`} aria-live="polite">
+          <span className={s.rmapNowN}>
             {String(Math.max(0, hover ?? step) + 1).padStart(2, "0")}
             <em>/{MAP_STOPS.length}</em>
           </span>
@@ -484,18 +484,18 @@ function RouteMap() {
           <span className={s.dim}>{cur.d.venue}</span>
         </div>
       </div>
-      <div className={s.mapStage}>
-        <svg viewBox={MAP_VIEWBOX} className={s.mapSvg} role="img" aria-label="Map of the Legend of Korra in Concert North American route, January 10 to March 7, 2027">
-          <path d={MAP_NATION} className={s.mapNation} />
-          <path d={MAP_STATES} className={s.mapStates} />
-          <motion.path d={MAP_D} className={s.mapLine} style={{ pathLength: prog }} />
+      <div className={s.rmapStage}>
+        <svg viewBox={MAP_VIEWBOX} className={s.rmapSvg} role="img" aria-label="Map of the Legend of Korra in Concert North American route, January 10 to March 7, 2027">
+          <path d={MAP_NATION} className={s.rmapNation} />
+          <path d={MAP_STATES} className={s.rmapStates} />
+          <motion.path d={MAP_D} className={s.rmapLine} style={{ pathLength: prog }} />
           {MAP_STOPS.map((p, i) => {
             const mode = mhaMode(p.d);
             const on = i <= step;
             return (
               <g
                 key={p.d.date + p.d.city}
-                className={s.mapDot}
+                className={s.rmapDot}
                 data-on={on ? "" : undefined}
                 data-mode={mode}
                 data-cur={i === (hover ?? step) && (hover !== null || !done) ? "" : undefined}
@@ -504,15 +504,15 @@ function RouteMap() {
                 onMouseLeave={() => setHover(null)}
                 onClick={() => setHover(i)}
               >
-                <circle r="16" className={s.mapHit} />
-                <circle r="13" className={s.mapPulse} />
-                <circle r={mode ? 6 : 4.5} className={s.mapPin} />
+                <circle r="16" className={s.rmapHit} />
+                <circle r="13" className={s.rmapPulse} />
+                <circle r={mode ? 6 : 4.5} className={s.rmapPin} />
               </g>
             );
           })}
         </svg>
       </div>
-      <div className={`${s.mapFoot} ${s.mono}`}>
+      <div className={`${s.rmapFoot} ${s.mono}`}>
         <div className={s.legend}>
           <span>
             <i style={{ background: "var(--red)" }} />
@@ -527,7 +527,7 @@ function RouteMap() {
             New to GEA
           </span>
         </div>
-        <button type="button" className={s.mapReplay} onClick={() => setRuns((r) => r + 1)} disabled={!done}>
+        <button type="button" className={s.rmapReplay} onClick={() => setRuns((r) => r + 1)} disabled={!done}>
           Replay the route
         </button>
       </div>
