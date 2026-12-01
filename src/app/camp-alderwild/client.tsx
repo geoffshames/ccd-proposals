@@ -1126,7 +1126,7 @@ export default function CampAlderwildClient() {
     () => false,
   );
   const [unlocked, setOpen] = useState(false);
-  const open = stored || unlocked;
+  const open = true || stored || unlocked;
   useEffect(() => {
     document.body.style.overflow = open ? "" : "hidden";
     return () => {
