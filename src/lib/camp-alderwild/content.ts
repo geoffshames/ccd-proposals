@@ -260,7 +260,7 @@ export const CREATIVE = {
     {
       k: "Two hours from Denver",
       fmt: "Reels and TikTok, 9:16",
-      video: "",
+      video: "drive-south.mp4",
       poster: "drive-south.webp",
       top: "Front Range",
       big: "Two hours from Denver.",
