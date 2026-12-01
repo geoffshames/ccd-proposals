@@ -7,7 +7,7 @@
  * All imagery on this page is AI-generated and labeled; no show key art is reproduced.
  */
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import s from "./sb.module.css";
 import { KORRA_ROUTE, KORRA_FACTS, type KorraDate } from "@/lib/korra-tour/route";
@@ -333,11 +333,14 @@ function Words({ text, className }: { text: string; className?: string }) {
       variants={{ hide: {}, show: { transition: { staggerChildren: 0.06 } } }}
     >
       {words.map((w, i) => (
-        <span className={s.wWrap} key={`${w}-${i}`} aria-hidden="true">
-          <motion.span className={s.wIn} variants={{ hide: { y: "110%" }, show: { y: "0%", transition: { duration: 0.9, ease: EASE } } }}>
-            {w}
-          </motion.span>{" "}
-        </span>
+        <Fragment key={`${w}-${i}`}>
+          <span className={s.wWrap} aria-hidden="true">
+            <motion.span className={s.wIn} variants={{ hide: { y: "110%" }, show: { y: "0%", transition: { duration: 0.9, ease: EASE } } }}>
+              {w}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </motion.span>
   );
