@@ -822,7 +822,7 @@ function Phone({ ad }: { ad: (typeof CREATIVE.ads)[number] }) {
             {media}
             <span className={s.aiBadge}>AI example</span>
             <div className={s.ov}>
-              <span className={s.ovTop}>{ad.top}</span>
+              <span />
               <div>
                 <div className={s.ovBig}>{ad.big}</div>
                 <div className={s.ovSmall}>
