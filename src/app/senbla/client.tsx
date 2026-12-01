@@ -1238,16 +1238,6 @@ function Next() {
         </Reveal>
         <Reveal className={s.sub}>
           <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
-            What we do
-          </div>
-          <div className={s.services}>
-            {WHY.services.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal className={s.sub}>
-          <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
             Events and promoters
           </div>
           <div className={s.clients}>
@@ -1272,6 +1262,16 @@ function Next() {
           </div>
           <div className={s.clients}>
             {WHY.clients.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal className={s.sub}>
+          <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
+            What we do
+          </div>
+          <div className={s.services}>
+            {WHY.services.map((c) => (
               <span key={c}>{c}</span>
             ))}
           </div>
