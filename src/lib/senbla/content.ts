@@ -32,8 +32,8 @@ export const A = {
   stringsPoster: `${CDN}/2140e7e3-109d-4623-a97d-a0bb1ff0b52a.webp`,
   rings: `${CDN}/d2431ec7-0b61-46db-b534-6e7f081228d0.mp4`,
   ringsPoster: `${CDN}/3f5dcc5d-bd08-431f-83c0-ea7b87f0449e.webp`,
-  aerial: `${CDN}/1be61026-580c-4833-9d64-8a045a46f9c6.mp4`,
-  aerialPoster: `${CDN}/6e377912-e898-47d0-af44-2f975af43483.webp`,
+  aerial: `${CDN}/7f78197f-4790-4450-a781-ad8278ac380e.mp4`,
+  aerialPoster: `${CDN}/fa386c8c-7f59-4716-af6c-f8caffba87b4.webp`,
 };
 
 export const NAV = [
