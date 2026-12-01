@@ -456,7 +456,7 @@ function Korra() {
                   </small>
                 </span>
                 <span className={s.routeNote}>
-                  {ad ? <em className={s.mono}>Ad seen: {ad}</em> : <em className={`${s.mono} ${s.dim}`}>No city ad seen</em>}
+                  {ad ? <em className={s.mono}>Ad seen: {ad}</em> : <em className={s.mono} data-none="">No city ad seen</em>}
                   {warm && <small>{warm}</small>}
                   {r.soon && <small>Tickets not on sale yet</small>}
                 </span>

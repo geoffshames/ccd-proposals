@@ -789,3 +789,14 @@
 @media (max-width: 700px) {
   .page .flow, .page .aud, .page .phases { grid-template-columns: 1fr; }
 }
+.routeNote em[data-none] { color: var(--dim); }
+.page .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page .phones[data-n="2"] { justify-content: center; }
+@media (max-width: 1000px) { .page .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .page .steps { grid-template-columns: 1fr; } }
+@media (min-width: 701px) {
+  .page .heroStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .heroStats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .page .heroStats > div:nth-child(n + 3) { border-top: 1px solid var(--line2); }
+}
+.page .heroKicker::before { border-radius: 0; }
