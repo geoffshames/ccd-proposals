@@ -975,7 +975,7 @@
   .socRow .barTrack { grid-area: bar; height: 12px; }
   .clock { grid-template-columns: 1fr; padding-bottom: 56px; }
   .clockMark small { display: none; }
-  .clockMark:first-of-type small, .clockMark:last-of-type small { display: block; }
+  .clock { padding-bottom: 36px; }
   .page .sumCard { min-height: 280px; }
 }
 @media (prefers-reduced-motion: reduce) {
