@@ -858,3 +858,6 @@
   .strip { grid-template-columns: 1fr 1fr; }
   .stripFig:last-of-type { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
 }
+.strip .aiNote { top: 14px; bottom: auto; text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+.stripFig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 28%; background: linear-gradient(0deg, rgba(10,10,10,0.7), rgba(10,10,10,0)); pointer-events: none; }
+.stripFig figcaption { z-index: 1; }
