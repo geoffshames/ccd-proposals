@@ -73,7 +73,7 @@ export const LEVERS = [
 ];
 
 export const PHASES = [
-  { k: "Build", when: "Dec 1 to 14", share: 0, items: ["Kimmy chops existing footage into 10+ versions each", "Mirror, captions, overlay text, different song timestamps", "Every version posted as a free Trial Reel", "Track which hooks win"] },
+  { k: "Build", when: "Dec 1 to 14", share: 0, items: ["Kimi chops existing footage into 10+ versions each", "Mirror, captions, overlay text, different song timestamps", "Every version posted as a free Trial Reel", "Track which hooks win"] },
   { k: "Holiday", when: "Dec 15 to Jan 4", share: 0, items: ["Trial reels keep running while the industry is out", "Pick the winning cuts", "Ad accounts, premiere page and tracking set", "No paid"] },
   { k: "Tease", when: "Jan 5 to 7", share: 15, items: ["Cover art reveal", "Image deal news and the Jan 7 Golden Globe event", "Winning trial-reel cuts as teasers", "Every teaser view goes into a retargeting pool"] },
   { k: "Release", when: "Jan 8 to 11", share: 50, items: ["YouTube flight live the minute the video is", "Hope's in-person DSP rounds", "Friends' and creators' posts boosted as they land", "Daily read on cost per view and retention"] },
@@ -174,13 +174,13 @@ export const TRACKING = {
 
 export const NEXT = {
   steps: [
-    { h: "Start trial reels", b: "Kimmy chops existing footage into 10+ versions each and posts from this week." },
+    { h: "Start trial reels", b: "Kimi chops existing footage into 10+ versions each and posts from this week." },
     { h: "Pick the tier", b: "Agree the view goal and who's paying before the holiday quiet. By Mon Dec 14." },
     { h: "Go", b: "Tease from Jan 5, full YouTube flight Friday Jan 8." },
   ],
   need: [
     "Existing footage and video selects for trial reels: Team Liza, this week",
-    "Trial reels posting plan: Kimmy, Fri Dec 4",
+    "Trial reels posting plan: Kimi, Fri Dec 4",
     "Tier and who's paying: Team Liza, Mon Dec 14",
     "YouTube channel and Google Ads access: Gamma, Mon Dec 14",
     "Meta and Instagram partner access: Team Liza, Mon Dec 14",
