@@ -981,3 +981,5 @@
 @media (prefers-reduced-motion: reduce) {
   .xMapPulse, .duelRow .duelV[data-zero] { animation: none; }
 }
+.xBandKicker, .xBandLine { text-shadow: 0 2px 18px rgba(0,0,0,0.75); }
+.xBandKicker { display: inline-block; background: rgba(10,10,10,0.7); padding: 4px 8px; }
