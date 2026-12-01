@@ -906,7 +906,7 @@ function Creative() {
           {CREATIVE.label}
         </div>
       </Reveal>
-      <div className={`${s.phones} ${s.phones2}`}>
+      <div className={s.creativeRow}>
         {CREATIVE.ads.map((ad, i) => (
           <Reveal key={ad.k} delay={i * 0.08}>
             <div className={s.phoneWrap}>
@@ -919,8 +919,6 @@ function Creative() {
             </div>
           </Reveal>
         ))}
-      </div>
-      <div className={`${s.stills} ${s.stills2} ${s.sub}`}>
         {CREATIVE.stills.map((st, i) => (
           <Reveal key={st.img} delay={i * 0.08}>
             <div className={s.still}>

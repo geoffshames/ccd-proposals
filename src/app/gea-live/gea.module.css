@@ -764,3 +764,21 @@
 @media (max-width: 480px) {
   .phones2 { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
 }
+
+/* ---------- GEA layout fixes ---------- */
+.phases { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.creativeRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; }
+@media (max-width: 1320px) {
+  .phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .phases > .phase:last-child { grid-column: span 2; }
+}
+@media (max-width: 1000px) {
+  .creativeRow { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+}
+@media (max-width: 700px) {
+  .phases { grid-template-columns: 1fr; }
+  .phases > .phase:last-child { grid-column: auto; }
+}
+@media (max-width: 480px) {
+  .creativeRow { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+}
