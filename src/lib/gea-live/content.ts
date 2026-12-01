@@ -279,6 +279,7 @@ export const WHY = {
     { h: "Creative from data", b: "Ad Library teardowns, video AI and social listening decide what we make before we make it." },
   ],
   events: ["Live Nation", "AEG", "Insomniac Events", "Vibra Urbana", "Brooklyn Mirage", "Avant Gardner"],
+  artists: ["Illenium", "Marshmello", "Excision", "Kygo", "The Chainsmokers", "Imagine Dragons", "Travis Scott", "Snoop Dogg", "Joji", "88rising", "aespa", "RIIZE"],
   clients: ["Warner Bros", "NBA", "Golden State Warriors", "Apple", "Amazon", "Beats By Dre", "Porsche", "Monster Energy", "Foot Locker", "Edition Hotels", "Malbon Golf", "Polymarket"],
 };
 

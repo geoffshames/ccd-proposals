@@ -1166,7 +1166,15 @@ function Next() {
             ))}
           </div>
           <div className={`${s.mono} ${s.dim}`} style={{ margin: "34px 0 16px" }}>
-            Select clients
+            Artists
+          </div>
+          <div className={s.clients}>
+            {WHY.artists.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+          <div className={`${s.mono} ${s.dim}`} style={{ margin: "34px 0 16px" }}>
+            Brands
           </div>
           <div className={s.clients}>
             {WHY.clients.map((c) => (
