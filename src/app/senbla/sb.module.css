@@ -808,14 +808,14 @@
 .wIn { display: inline-block; will-change: transform; }
 
 /* full-bleed parallax bands */
-.band { position: relative; height: clamp(420px, 78vh, 820px); overflow: hidden; display: flex; align-items: flex-end; isolation: isolate; }
-.bandMedia { position: absolute; inset: -12% 0; z-index: -2; will-change: transform; }
-.bandMedia img, .bandMedia video { width: 100%; height: 100%; object-fit: cover; max-width: none; }
-.bandShade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--ink) 0%, rgba(10,10,10,0.15) 22%, rgba(10,10,10,0.2) 55%, rgba(10,10,10,0.92) 100%); }
-.bandInner { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 var(--gut) clamp(48px, 9vh, 96px); }
-.bandKicker { color: var(--red); margin-bottom: 18px; }
-.bandLine { display: block; font-family: var(--display); text-transform: uppercase; font-size: clamp(2.3rem, 6.4vw, 6.6rem); letter-spacing: -0.04em; line-height: 0.9; max-width: 15ch; }
-.bandAi { position: absolute; right: var(--gut); bottom: 18px; color: var(--dim); font-size: 9px; }
+.xBand { position: relative; height: clamp(420px, 78vh, 820px); overflow: hidden; display: flex; align-items: flex-end; isolation: isolate; }
+.xBandMedia { position: absolute; inset: -12% 0; z-index: -2; will-change: transform; }
+.xBandMedia img, .xBandMedia video { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.xBandShade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--ink) 0%, rgba(10,10,10,0.15) 22%, rgba(10,10,10,0.2) 55%, rgba(10,10,10,0.92) 100%); }
+.xBandInner { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 var(--gut) clamp(48px, 9vh, 96px); }
+.xBandKicker { color: var(--red); margin-bottom: 18px; }
+.xBandLine { display: block; font-family: var(--display); text-transform: uppercase; font-size: clamp(2.3rem, 6.4vw, 6.6rem); letter-spacing: -0.04em; line-height: 0.9; max-width: 15ch; }
+.xBandAi { position: absolute; right: var(--gut); bottom: 18px; color: var(--dim); font-size: 9px; }
 
 /* video section heads */
 .vhead { position: relative; min-height: clamp(460px, 74vh, 760px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; scroll-margin-top: 64px; }
@@ -837,29 +837,29 @@
 .page .sumCard p { flex: 0; color: var(--text2); }
 
 /* map */
-.map { position: relative; display: grid; grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); border: 1px solid var(--line); background: radial-gradient(ellipse at 60% 40%, #161616 0%, var(--ink) 70%); padding: clamp(16px, 2.4vw, 32px); }
-.mapHud { display: flex; flex-direction: column; gap: 8px; align-self: center; min-height: 230px; }
-.mapCity { font-family: var(--display); text-transform: uppercase; font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -0.03em; line-height: 0.92; }
-.mapCount { color: var(--muted); margin-top: 6px; }
-.mapReplay { align-self: flex-start; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line2); font-size: 10px; transition: background 0.25s, border-color 0.25s; }
-.mapReplay:hover { background: var(--red); border-color: var(--red); }
-.mapSvg { width: 100%; height: auto; overflow: visible; }
-.mapNation { fill: #141414; stroke: #3a3a3a; stroke-width: 1; }
-.mapStates { fill: none; stroke: #262626; stroke-width: 0.6; }
-.mapRoute { fill: none; stroke: var(--paper); stroke-width: 1.2; stroke-opacity: 0.55; stroke-dasharray: 2 0; }
-.mapDot { fill: #555; transition: fill 0.3s, r 0.3s; }
-.mapDot[data-on] { fill: var(--paper); }
-.mapDot[data-ad][data-on] { fill: var(--red); }
-.mapDot[data-hover] { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
-.mapSonic { fill: none; stroke: var(--paper); stroke-width: 1.4; stroke-dasharray: 3 2.5; }
-.mapPulse { fill: none; stroke: var(--red); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: sbPulse 1.8s ease-out infinite; }
-.mapBus { fill: var(--red); stroke: var(--paper); stroke-width: 2.5; filter: drop-shadow(0 0 8px rgba(253,55,55,0.9)); }
+.xMap { position: relative; display: grid; grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); border: 1px solid var(--line); background: radial-gradient(ellipse at 60% 40%, #161616 0%, var(--ink) 70%); padding: clamp(16px, 2.4vw, 32px); }
+.xMapHud { display: flex; flex-direction: column; gap: 8px; align-self: center; min-height: 230px; }
+.xMapCity { font-family: var(--display); text-transform: uppercase; font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -0.03em; line-height: 0.92; }
+.xMapCount { color: var(--muted); margin-top: 6px; }
+.xMapReplay { align-self: flex-start; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line2); font-size: 10px; transition: background 0.25s, border-color 0.25s; }
+.xMapReplay:hover { background: var(--red); border-color: var(--red); }
+.xMapSvg { width: 100%; height: auto; overflow: visible; }
+.xMapNation { fill: #141414; stroke: #3a3a3a; stroke-width: 1; }
+.xMapStates { fill: none; stroke: #262626; stroke-width: 0.6; }
+.xMapRoute { fill: none; stroke: var(--paper); stroke-width: 1.2; stroke-opacity: 0.55; stroke-dasharray: 2 0; }
+.xMapDot { fill: #555; transition: fill 0.3s, r 0.3s; }
+.xMapDot[data-on] { fill: var(--paper); }
+.xMapDot[data-ad][data-on] { fill: var(--red); }
+.xMapDot[data-hover] { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
+.xMapSonic { fill: none; stroke: var(--paper); stroke-width: 1.4; stroke-dasharray: 3 2.5; }
+.xMapPulse { fill: none; stroke: var(--red); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: sbPulse 1.8s ease-out infinite; }
+.xMapBus { fill: var(--red); stroke: var(--paper); stroke-width: 2.5; filter: drop-shadow(0 0 8px rgba(253,55,55,0.9)); }
 @keyframes sbPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3.2); opacity: 0; } }
-.mapLegend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); }
-.mapLegend span { display: inline-flex; align-items: center; gap: 8px; }
-.mapLegend i { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); display: inline-block; }
-.mapLegend i[data-k="ad"] { background: var(--red); }
-.mapLegend i[data-k="sonic"] { background: transparent; border: 1.5px dashed var(--paper); width: 13px; height: 13px; }
+.xMapLegend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); }
+.xMapLegend span { display: inline-flex; align-items: center; gap: 8px; }
+.xMapLegend i { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); display: inline-block; }
+.xMapLegend i[data-k="ad"] { background: var(--red); }
+.xMapLegend i[data-k="sonic"] { background: transparent; border: 1.5px dashed var(--paper); width: 13px; height: 13px; }
 
 /* image + big-number tiles */
 .seeGrid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: stretch; }
@@ -908,24 +908,24 @@
 .webSide { position: sticky; top: 90px; }
 .webMedia { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--line); }
 .webMedia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; opacity: 0.75; }
-.ring { position: absolute; right: 18px; bottom: 18px; width: 46%; max-width: 220px; aspect-ratio: 1; background: rgba(10,10,10,0.82); border-radius: 50%; backdrop-filter: blur(6px); }
-.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ringBg { fill: none; stroke: #2a2a2a; stroke-width: 12; }
-.ringFg { fill: none; stroke: var(--red); stroke-width: 12; stroke-linecap: butt; }
-.ringIn { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.ringIn b { font-family: var(--display); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; }
-.ringIn span { color: var(--muted); font-size: 9px; }
-.checks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.check b { display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.05rem; letter-spacing: -0.01em; font-weight: 700; }
-.check small { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
-.checkMark { width: 22px; height: 22px; margin-top: 2px; border: 2px solid var(--red); position: relative; }
-.checkMark::before, .checkMark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--red); }
-.checkMark::before { transform: translate(-50%, -50%) rotate(45deg); }
-.checkMark::after { transform: translate(-50%, -50%) rotate(-45deg); }
-.check[data-ok] .checkMark { border-color: var(--paper); background: var(--paper); }
-.check[data-ok] .checkMark::before { width: 6px; background: var(--ink); transform: translate(-90%, 10%) rotate(45deg); }
-.check[data-ok] .checkMark::after { width: 11px; background: var(--ink); transform: translate(-30%, -20%) rotate(-50deg); }
+.xRing { position: absolute; right: 18px; bottom: 18px; width: 46%; max-width: 220px; aspect-ratio: 1; background: rgba(10,10,10,0.82); border-radius: 50%; backdrop-filter: blur(6px); }
+.xRing svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.xRingBg { fill: none; stroke: #2a2a2a; stroke-width: 12; }
+.xRingFg { fill: none; stroke: var(--red); stroke-width: 12; stroke-linecap: butt; }
+.xRingIn { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.xRingIn b { font-family: var(--display); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; }
+.xRingIn span { color: var(--muted); font-size: 9px; }
+.xChecks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.xCheck { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.xCheck b { display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.05rem; letter-spacing: -0.01em; font-weight: 700; }
+.xCheck small { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
+.xCheckMark { width: 22px; height: 22px; margin-top: 2px; border: 2px solid var(--red); position: relative; }
+.xCheckMark::before, .xCheckMark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--red); }
+.xCheckMark::before { transform: translate(-50%, -50%) rotate(45deg); }
+.xCheckMark::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.xCheck[data-ok] .xCheckMark { border-color: var(--paper); background: var(--paper); }
+.xCheck[data-ok] .xCheckMark::before { width: 6px; background: var(--ink); transform: translate(-90%, 10%) rotate(45deg); }
+.xCheck[data-ok] .xCheckMark::after { width: 11px; background: var(--ink); transform: translate(-30%, -20%) rotate(-50deg); }
 
 /* fans */
 .fansWrap { position: relative; overflow: hidden; isolation: isolate; scroll-margin-top: 64px; }
@@ -951,8 +951,8 @@
 
 @media (max-width: 1100px) {
   .leaks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map { grid-template-columns: 1fr; }
-  .mapHud { min-height: 0; }
+  .xMap { grid-template-columns: 1fr; }
+  .xMapHud { min-height: 0; }
 }
 @media (max-width: 900px) {
   .vheadInner, .seeGrid, .seeGrid[data-flip], .webGrid { grid-template-columns: 1fr; }
@@ -962,8 +962,8 @@
   .page .stats[data-n="3"] > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 700px) {
-  .band { height: 72svh; min-height: 420px; }
-  .bandLine { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+  .xBand { height: 72svh; min-height: 420px; }
+  .xBandLine { font-size: clamp(2.2rem, 11vw, 3.4rem); }
   .vhead { min-height: 78svh; }
   .seeTile { grid-template-columns: 1fr; gap: 8px; }
   .leaks { grid-template-columns: 1fr; }
@@ -979,5 +979,5 @@
   .page .sumCard { min-height: 280px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mapPulse, .duelRow .duelV[data-zero] { animation: none; }
+  .xMapPulse, .duelRow .duelV[data-zero] { animation: none; }
 }
