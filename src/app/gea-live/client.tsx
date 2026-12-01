@@ -906,7 +906,7 @@ function Creative() {
           {CREATIVE.label}
         </div>
       </Reveal>
-      <div className={s.phones} style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", maxWidth: 820 }}>
+      <div className={`${s.phones} ${s.phones2}`}>
         {CREATIVE.ads.map((ad, i) => (
           <Reveal key={ad.k} delay={i * 0.08}>
             <div className={s.phoneWrap}>
@@ -920,7 +920,7 @@ function Creative() {
           </Reveal>
         ))}
       </div>
-      <div className={`${s.stills} ${s.sub}`} style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", maxWidth: 980 }}>
+      <div className={`${s.stills} ${s.stills2} ${s.sub}`}>
         {CREATIVE.stills.map((st, i) => (
           <Reveal key={st.img} delay={i * 0.08}>
             <div className={s.still}>
@@ -965,7 +965,7 @@ function Next() {
             </ul>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className={s.why} style={{ gridTemplateColumns: "1fr 1fr" }}>
+            <div className={`${s.why} ${s.why2}`}>
               {WHY.points.map((p) => (
                 <div key={p.h}>
                   <h4>{p.h}</h4>
