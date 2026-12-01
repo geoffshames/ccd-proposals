@@ -81,7 +81,7 @@ export const SUMMARY = {
 /* ---------- route ---------- */
 
 export const ROUTE = {
-  intro: `The official site lists ${COUNTS.total} dates. ${COUNTS.na} are in North America across ${new Set(KORRA_NA.map((d) => d.st)).size} states, most of them one night only. Filter by region. Red marks a city MHA in Concert played this fall.`,
+  intro: `Presented by Paramount, GEA Live and Senbla, with RoadCo Entertainment on the US tour. The official site lists ${COUNTS.total} dates. ${COUNTS.na} are in North America across ${new Set(KORRA_NA.map((d) => d.st)).size} states, most of them one night only. Filter by region. Red marks a city MHA in Concert played this fall.`,
   changes: [
     { k: "Added since July", v: `${COUNTS.na - 23}`, n: "North American dates not in the July 16 announcement, including Chicago, Atlanta, Philadelphia, Minneapolis and San Diego" },
     { k: "Moved", v: "2", n: "Akron (January 18 to February 18) and New Orleans (March 9 to February 28)" },

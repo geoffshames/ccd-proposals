@@ -2,7 +2,7 @@
  * The Legend of Korra in Concert: 2027 route.
  * Shared by the GEA Live and Senbla audit pages so the two match.
  * Source: official tour site legendofkorrainconcert.com (all date pages), read December 1, 2026.
- * Partner logos on the official site: GEA Live, RoadCo Entertainment, Avatar Studios, Paramount Skydance.
+ * Partner logos on the official site: GEA Live, RoadCo Entertainment, Senbla, Avatar Studios, Paramount Skydance.
  * The July 15 to 16, 2026 announcement (Cartoon Brew, Consequence) names Paramount, GEA Live and Senbla.
  *
  * `mha` = My Hero Academia in Concert (Toho, GEA Live, RoadCo) played the SAME venue in fall 2026; value is its date.
