@@ -387,38 +387,85 @@ const REGIONS = ["All North America", "West", "Southwest", "Central", "South", "
 type Region = (typeof REGIONS)[number];
 
 /** Dates per week, January 4 to March 21, 2027 (weeks start Monday). */
-function WeekStrip() {
-  const start = parse("2027-01-04").getTime();
-  const weeks = Array.from({ length: 11 }, () => [] as KorraDate[]);
-  KORRA_ROUTE.forEach((d) => {
-    const w = Math.floor((parse(d.date).getTime() - start) / (7 * 86400000));
-    if (w >= 0 && w < weeks.length) weeks[w].push(d);
+const WEEK0 = parse("2027-01-04").getTime();
+const NA_WEEKS = (() => {
+  const w: KorraDate[][] = [];
+  KORRA_NA.forEach((d) => {
+    const i = Math.floor((parse(d.date).getTime() - WEEK0) / (7 * 86400000));
+    (w[i] = w[i] || []).push(d);
   });
-  const shown = weeks.slice(0, 10);
-  // fold the last week (Berlin etc.) into week 10 so the strip stays 10 columns
-  shown[9] = [...shown[9], ...weeks[10]];
+  return w.filter(Boolean);
+})();
+// Most shows inside a three-week window, and the day it happens
+const PUSH_PEAK = (() => {
+  let best = { n: 0, day: KORRA_NA[0].date };
+  const t0 = parse("2026-12-01").getTime();
+  const t1 = parse(KORRA_NA[KORRA_NA.length - 1].date).getTime();
+  for (let t = t0; t <= t1; t += 86400000) {
+    const n = KORRA_NA.filter((d) => {
+      const x = parse(d.date).getTime();
+      return x >= t && x <= t + 21 * 86400000;
+    }).length;
+    if (n > best.n) best = { n, day: new Date(t).toISOString().slice(0, 10) };
+  }
+  return best;
+})();
+
+function WeekCal() {
   return (
-    <div>
-      <div className={s.weeks}>
-        {shown.map((w, i) => (
-          <div className={s.weekCol} key={i}>
-            {w.map((d) => (
-              <span
-                key={d.date + d.city}
-                className={s.weekDot}
-                data-m={mhaMode(d)}
-                data-r={d.region === "UK" ? "uk" : d.region === "Europe" ? "eu" : undefined}
-                title={`${short(d.date)}, ${d.city}`}
-              />
-            ))}
-          </div>
-        ))}
+    <div className={s.wk}>
+      <div className={s.wkTop}>
+        <div>
+          <h3 className={s.h3}>A new city almost every night</h3>
+          <p className={s.wkLede}>
+            {NA_WEEKS.length} weeks, {KORRA_NA.length} cities, four to six openings a week. The route never sits still, so no single national push can carry it.
+          </p>
+        </div>
+        <div className={s.wkStat}>
+          <b>
+            <Counter value={PUSH_PEAK.n} />
+          </b>
+          <p>
+            cities are inside their final three weeks at the same time on {short(PUSH_PEAK.day)}. Each one needs its own ads, budget and countdown.
+          </p>
+        </div>
       </div>
-      <div className={s.weekLabels}>
-        {shown.map((_, i) => {
-          const dt = new Date(start + i * 7 * 86400000);
-          return <span key={i}>{`${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`}</span>;
-        })}
+      <div className={`${s.legend} ${s.mono}`}>
+        <span>
+          <i style={{ background: "var(--red)" }} />
+          MHA played the same building
+        </span>
+        <span>
+          <i style={{ background: "#8a2424" }} />
+          MHA played the same metro
+        </span>
+        <span>
+          <i style={{ border: "1px solid #fafafa" }} />
+          New to GEA
+        </span>
+      </div>
+      <div className={s.wkGrid}>
+        {NA_WEEKS.map((w, i) => (
+          <Reveal key={i} delay={(i % 3) * 0.06} className={s.wkCard}>
+            <div className={s.wkHead}>
+              <span className={`${s.mono} ${s.dim}`}>Week {i + 1}</span>
+              <span className={s.mono}>{short(w[0].date)} to {short(w[w.length - 1].date)}</span>
+            </div>
+            <div className={s.wkCount}>
+              {w.length}
+              <em>{w.length === 1 ? "city" : "cities"}</em>
+            </div>
+            <ul>
+              {w.map((d) => (
+                <li key={d.date + d.city} data-m={mhaMode(d)}>
+                  <i />
+                  <span className={s.mono}>{dow(d.date)} {parse(d.date).getUTCDate()}</span>
+                  <b>{d.city}</b>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
       </div>
     </div>
   );
@@ -609,34 +656,7 @@ function Route() {
 
       <RouteMap />
 
-      <Reveal>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>Dates by week</h3>
-          <span className={`${s.mono} ${s.dim}`}>January 4 to March 21, 2027</span>
-        </div>
-        <div className={`${s.legend} ${s.mono}`}>
-          <span>
-            <i style={{ background: "var(--red)" }} />
-            MHA played the same building
-          </span>
-          <span>
-            <i style={{ background: "#8a2424" }} />
-            MHA played the same metro
-          </span>
-          <span>
-            <i style={{ background: "#3a3a40" }} />
-            New to GEA this season
-          </span>
-          <span>
-            <i style={{ border: "1px solid var(--line2)" }} />
-            UK and Europe
-          </span>
-        </div>
-        <WeekStrip />
-        <p className={s.note} style={{ marginTop: 16, maxWidth: "70ch" }}>
-          {ROUTE.pace}
-        </p>
-      </Reveal>
+      <WeekCal />
 
       <div className={s.sub}>
         <Reveal>

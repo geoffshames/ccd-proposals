@@ -838,3 +838,31 @@
 @media (prefers-reduced-motion: reduce) {
   .rmapDot[data-cur] .rmapPulse, .countdown i { animation: none; }
 }
+
+/* ---------- week calendar ---------- */
+.wk { margin-top: clamp(80px, 12vh, 140px); }
+.wkTop { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(32px, 5vh, 48px); }
+.wkLede { color: var(--muted); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; margin-top: 14px; max-width: 560px; }
+.wkStat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; border-left: 2px solid var(--red); padding-left: clamp(18px, 2vw, 28px); }
+.wkStat b { font-family: var(--display); font-size: clamp(4rem, 7vw, 6.4rem); line-height: 0.85; letter-spacing: -0.04em; color: var(--red); }
+.wkStat p { color: var(--text2); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.5; }
+.wkGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 22px; }
+.wkCard { background: var(--ink); padding: clamp(20px, 2.2vw, 30px); min-width: 0; }
+.wkHead { display: flex; justify-content: space-between; gap: 12px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.wkCount { font-family: var(--display); font-size: clamp(2.4rem, 3.4vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; margin: 16px 0 18px; }
+.wkCount em { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-left: 10px; vertical-align: middle; }
+.wkCard ul { list-style: none; display: grid; gap: 0; }
+.wkCard li { display: grid; grid-template-columns: 10px 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.wkCard li i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--paper); box-sizing: border-box; }
+.wkCard li[data-m="venue"] i { background: var(--red); border-color: var(--red); }
+.wkCard li[data-m="metro"] i { background: #8a2424; border-color: #8a2424; }
+.wkCard li span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.wkCard li b { font-weight: 500; font-size: 15px; color: var(--paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1000px) {
+  .wkTop { grid-template-columns: 1fr; align-items: start; }
+  .wkGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .wkGrid { grid-template-columns: 1fr; }
+  .wkStat { grid-template-columns: 1fr; gap: 10px; }
+}
