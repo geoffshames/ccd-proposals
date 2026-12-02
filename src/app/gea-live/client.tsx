@@ -1264,28 +1264,8 @@ function Next() {
  * ------------------------------------------------------------------------- */
 
 export default function GeaLiveClient() {
-  const stored = useSyncExternalStore(
-    noopSub,
-    () => {
-      try {
-        return sessionStorage.getItem(GATE_KEY) === "1";
-      } catch {
-        return false;
-      }
-    },
-    () => false,
-  );
-  const [unlocked, setOpen] = useState(false);
-  const open = stored || unlocked;
-  useEffect(() => {
-    document.body.style.overflow = open ? "" : "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
   return (
     <main className={s.page}>
-      <Gate open={open} onOpen={() => setOpen(true)} />
       <Progress />
       <TopBar />
       <Hero />
