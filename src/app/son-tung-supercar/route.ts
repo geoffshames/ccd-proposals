@@ -413,12 +413,12 @@ const html = `<!DOCTYPE html>
       <h1 class="cover-title">SON TUNG <span style="white-space:nowrap">M-TP</span><span class="sm">SUPERCAR DARK ADS VS UGC TEST</span></h1>
       <div class="cover-subwrap">
         <div class="bar"></div>
-        <p class="cover-sub">One week to learn which works better in the US, Australia and Canada: ads from music pages, or real creators posting the song. Week two puts the money behind the winner.</p>
+        <p class="cover-sub">One week and $5,000 to learn which works better in the US, Australia and Canada: ads from music pages, or real creators posting the song. Then we scale whatever wins.</p>
       </div>
     </div>
     <div class="cover-foot">
       <div><div class="mono dim">Release</div><div class="cv">Thursday, December 3</div></div>
-      <div><div class="mono dim">Test</div><div class="cv">December 7 to December 20</div></div>
+      <div><div class="mono dim">Test</div><div class="cv">December 7 to December 13</div></div>
     </div>
   </section>
   <div class="navbar">
@@ -433,9 +433,9 @@ const html = `<!DOCTYPE html>
     <p class="lead">SUPERCAR already has the demand: <b>1M YouTube views in 47 minutes</b>, more than 4M inside the first day, and a spot on YouTube's US trending list on release day. The job for paid is to turn that attention into <b>new listeners in the US, Australia and Canada</b>, and to find out which kind of ad does it cheaper before the real money goes in.</p>
     <div class="react-momentum" style="margin-top:8px">
       <div class="rm"><div class="rn">$5,000</div><span class="rl">Paid media across Meta and TikTok</span></div>
-      <div class="rm"><div class="rn">4 CELLS</div><span class="rl">Dark and UGC on each platform, $500 each in week one</span></div>
+      <div class="rm"><div class="rn">4 CELLS</div><span class="rl">Dark and UGC on each platform, $1,250 each</span></div>
       <div class="rm"><div class="rn">#16</div><span class="rl">Peak on YouTube trending in the US, release day</span></div>
-      <div class="rm"><div class="rn">14 DAYS</div><span class="rl">One week to test, one week behind the winner</span></div>
+      <div class="rm"><div class="rn">7 DAYS</div><span class="rl">One week to test, then scale the winner</span></div>
     </div>
     <p class="rule-line"><b>The rule for the test:</b> same markets, same audiences, same budget, same week. The only thing that changes is who the ad comes from. <a class="accent" href="https://www.youtube.com/watch?v=KIvToUOc2Tc" target="_blank" rel="noopener">Watch the video</a></p>
   </section>
@@ -476,11 +476,11 @@ const html = `<!DOCTYPE html>
       <table class="cal">
         <thead><tr><th>Cell</th><th>Platform</th><th>What runs</th><th class="n">Week one</th></tr></thead>
         <tbody>
-          <tr><td><b>Meta Dark</b></td><td>Instagram and Facebook</td><td>CCD cuts from the three genre pages</td><td class="n">$500</td></tr>
-          <tr><td><b>Meta UGC</b></td><td>Instagram</td><td>Top creator posts as Partnership Ads</td><td class="n">$500</td></tr>
-          <tr><td><b>TikTok Dark</b></td><td>TikTok</td><td>CCD cuts from the three genre pages</td><td class="n">$500</td></tr>
-          <tr><td><b>TikTok UGC</b></td><td>TikTok</td><td>Top creator posts as Spark Ads</td><td class="n">$500</td></tr>
-          <tr class="tot"><td>Total</td><td></td><td>US, Australia, Canada in every cell</td><td class="n">$2,000</td></tr>
+          <tr><td><b>Meta Dark</b></td><td>Instagram and Facebook</td><td>CCD cuts from the three genre pages</td><td class="n">$1,250</td></tr>
+          <tr><td><b>Meta UGC</b></td><td>Instagram</td><td>Top creator posts as Partnership Ads</td><td class="n">$1,250</td></tr>
+          <tr><td><b>TikTok Dark</b></td><td>TikTok</td><td>CCD cuts from the three genre pages</td><td class="n">$1,250</td></tr>
+          <tr><td><b>TikTok UGC</b></td><td>TikTok</td><td>Top creator posts as Spark Ads</td><td class="n">$1,250</td></tr>
+          <tr class="tot"><td>Total</td><td></td><td>US, Australia, Canada in every cell</td><td class="n">$5,000</td></tr>
         </tbody>
       </table>
     </div>
@@ -533,20 +533,19 @@ const html = `<!DOCTYPE html>
         <tbody>
           <tr><td class="d">Fri Dec 4</td><td><b>Plan approved</b>, invoice paid, access and asset requests out</td><td><span class="ch">ISO</span><span class="ch r">CCD</span></td></tr>
           <tr><td class="d">Sat Dec 5 to Sun Dec 6</td><td><b>Creators start posting.</b> Genre pages go live with organic posts. Dark ad cuts and smart link built</td><td><span class="ch">Peyton</span><span class="ch r">CCD</span></td></tr>
-          <tr class="key"><td class="d">Mon Dec 7</td><td><b>Week one live.</b> Four cells at $500 each across the US, Australia and Canada</td><td><span class="ch r">CCD</span></td></tr>
+          <tr class="key"><td class="d">Mon Dec 7</td><td><b>Test live.</b> Four cells at $1,250 each across the US, Australia and Canada</td><td><span class="ch r">CCD</span></td></tr>
           <tr><td class="d">Thu Dec 10</td><td><b>72-hour check.</b> Best creator posts added to the UGC cells, weak cuts start to come out</td><td><span class="ch r">CCD</span></td></tr>
-          <tr class="key"><td class="d">Mon Dec 14</td><td><b>Week one read</b> sent with the winner and the week two split. Week two goes live the same day</td><td><span class="ch r">CCD</span></td></tr>
-          <tr><td class="d">Dec 14 to Dec 20</td><td><b>Week two.</b> $3,000 behind what won, new creator posts added as they land</td><td><span class="ch r">CCD</span><span class="ch">Peyton</span></td></tr>
-          <tr class="key"><td class="d">Mon Dec 21</td><td><b>Final read</b> and a scaling plan for after Christmas</td><td><span class="ch r">CCD</span></td></tr>
+          <tr class="key"><td class="d">Mon Dec 14</td><td><b>Week one read</b> sent with the winner and a scaling recommendation</td><td><span class="ch r">CCD</span></td></tr>
+          <tr><td class="d">From Dec 14</td><td><b>Scaling</b> behind what won once approved, new creator posts added as they land</td><td><span class="ch r">CCD</span><span class="ch">Peyton</span></td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 class="sub-h">The week one read</h3>
     <div class="gates">
-      <div class="gt"><span class="k">Clear winner</span><h4>One arm wins on both platforms</h4><p>It is <b>20% or more cheaper</b> on both Meta and TikTok. Week two goes 70% to that arm and 30% to the best cuts from the other.</p></div>
-      <div class="gt"><span class="k">Split</span><h4>Each platform has its own winner</h4><p>Each platform puts week two behind the arm that won there. Common outcome: UGC wins on TikTok, dark ads hold up on Meta.</p></div>
-      <div class="gt"><span class="k">Too close</span><h4>Under 20% apart</h4><p>Keep both arms, cut the bottom half of the ads, and put week two behind the best 3 to 5 ads on each platform.</p></div>
+      <div class="gt"><span class="k">Clear winner</span><h4>One arm wins on both platforms</h4><p>It is <b>20% or more cheaper</b> on both Meta and TikTok. Scaling goes 70% to that arm and 30% to the best cuts from the other.</p></div>
+      <div class="gt"><span class="k">Split</span><h4>Each platform has its own winner</h4><p>Each platform scales the arm that won there. Common outcome: UGC wins on TikTok, dark ads hold up on Meta.</p></div>
+      <div class="gt"><span class="k">Too close</span><h4>Under 20% apart</h4><p>Keep both arms, cut the bottom half of the ads, and scale the best 3 to 5 ads on each platform.</p></div>
     </div>
   </section>
 
@@ -554,15 +553,13 @@ const html = `<!DOCTYPE html>
     <div class="sec-head">
       <div class="row"><span class="num">05</span><span class="ln"></span></div>
       <h2>Budget</h2>
-      <p class="desc">$2,500 on Meta and $2,500 on TikTok across two weeks.</p>
+      <p class="desc">$2,500 on Meta and $2,500 on TikTok, all in the test week.</p>
     </div>
     <div class="tablewrap">
       <table class="cal">
         <thead><tr><th>Line</th><th>Detail</th><th class="n">Amount</th></tr></thead>
         <tbody>
-          <tr><td><b>Week one test</b><span class="why">December 7 to 13</span></td><td>Four cells at $500 each</td><td class="n">$2,000</td></tr>
-          <tr><td><b>Week two</b><span class="why">December 14 to 20</span></td><td>Moved to the winners per the week one read</td><td class="n">$3,000</td></tr>
-          <tr><td><b>Paid media</b></td><td>$2,500 Meta, $2,500 TikTok</td><td class="n">$5,000</td></tr>
+          <tr><td><b>Paid media</b><span class="why">December 7 to 13</span></td><td>Four cells at $1,250 each: $2,500 Meta, $2,500 TikTok</td><td class="n">$5,000</td></tr>
           <tr><td><b>Crowd Control fee</b></td><td>15% of media. Covers the genre pages, dark ad cuts, smart link, campaign management and reporting</td><td class="n">$750</td></tr>
           <tr class="tot"><td>Total</td><td>Invoiced up front, before spend starts</td><td class="n">$5,750</td></tr>
         </tbody>
@@ -583,13 +580,13 @@ const html = `<!DOCTYPE html>
       <div class="cb pk"><div class="amt accent">$20,000</div><div class="col" style="height:100%"></div></div>
     </div>
     <div class="curve-l" style="grid-template-columns:repeat(3,1fr)">
-      <div><b>Dec 7 to 20</b>This test</div>
-      <div><b>Dec 26 to Jan 10</b>Scale the winner</div>
+      <div><b>Dec 7 to 13</b>This test</div>
+      <div><b>Dec 14 to Jan 10</b>Scale the winner</div>
       <div><b>January</b>Sustain and expand</div>
     </div>
     <div class="ladder">
       <div class="rung"><div class="t">Step 1</div><div class="g"><b>This test.</b> Find the winning arm, the winning page and the best 3 to 5 ads in each market.</div></div>
-      <div class="rung"><div class="t">Step 2</div><div class="g"><b>$10,000 after Christmas.</b> Ad prices usually fall once holiday retail spend leaves the platforms, so the same money buys more. All of it behind what won.</div></div>
+      <div class="rung"><div class="t">Step 2</div><div class="g"><b>$10,000 behind what won, from December 14.</b> Most of it runs after Christmas, when ad prices usually fall as holiday retail spend leaves the platforms.</div></div>
       <div class="rung"><div class="t">Step 3</div><div class="g"><b>$20,000 through January.</b> Ongoing creator posting, retargeting everyone who watched or clicked, and the Japan, Taiwan and South Korea test below.</div></div>
     </div>
   </section>
