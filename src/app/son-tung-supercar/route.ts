@@ -430,11 +430,11 @@ const html = `<!DOCTYPE html>
 
   <section class="ctx wrap">
     <h2>The plan at a glance</h2>
-    <p class="lead">SUPERCAR already has the demand: <b>1M YouTube views in 47 minutes</b>, more than 4M inside the first day, and a spot on YouTube's US trending list on release day. The job for paid is to turn that attention into <b>new listeners in the US, Australia and Canada</b>, and to find out which kind of ad does it cheaper before the real money goes in.</p>
+    <p class="lead">SUPERCAR already has the demand: <b>more than 4M YouTube views in its first 24 hours</b>. The job for paid is to turn that attention into <b>new listeners in the US, Australia and Canada</b>, and to find out which kind of ad does it cheaper before the real money goes in.</p>
     <div class="react-momentum" style="margin-top:8px">
       <div class="rm"><div class="rn">$5,000</div><span class="rl">Paid media across Meta and TikTok</span></div>
       <div class="rm"><div class="rn">4 CELLS</div><span class="rl">Dark and UGC on each platform, $1,250 each</span></div>
-      <div class="rm"><div class="rn">#16</div><span class="rl">Peak on YouTube trending in the US, release day</span></div>
+      <div class="rm"><div class="rn">4M+</div><span class="rl">YouTube views in the first 24 hours</span></div>
       <div class="rm"><div class="rn">7 DAYS</div><span class="rl">One week to test, then scale the winner</span></div>
     </div>
     <p class="rule-line"><b>The rule for the test:</b> same markets, same audiences, same budget, same week. The only thing that changes is who the ad comes from. <a class="accent" href="https://www.youtube.com/watch?v=KIvToUOc2Tc" target="_blank" rel="noopener">Watch the video</a></p>
@@ -652,7 +652,7 @@ const html = `<!DOCTYPE html>
       <div><a class="btn" href="mailto:hello@crowdcontroldigital.com?subject=SUPERCAR%20Dark%20vs%20UGC%20Test">Email Crowd Control</a><span class="mail">hello@crowdcontroldigital.com</span></div>
     </div>
   </section>
-  <footer class="wrap"><p class="fn">Prepared for ISO Entertainment by Crowd Control Digital, December 2026. View figures from release-day reporting and YouTube trending data.</p></footer>
+  <footer class="wrap"><p class="fn">Prepared for ISO Entertainment by Crowd Control Digital, December 2026. View figures from ISO Entertainment.</p></footer>
 </div>
 <script>
 (function(){
