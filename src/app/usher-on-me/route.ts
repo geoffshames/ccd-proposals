@@ -728,7 +728,7 @@ const html = `<!DOCTYPE html>
       <p class="desc">Short vertical cuts that send people to <b>gamma-usher.lnk.to/OnMe</b> and on to Spotify and Apple Music. Two buckets per platform, Core and Growth, so each ad set has enough spend to learn.</p></div>
     <div class="grid">
       <div class="pc feat"><span class="mono accent">Meta: $500</span><h3>Reels and Stories to the smart link</h3><p>9:16 cuts from the video and the ON ME 001 visual, run as partnership ads from Usher's Instagram where approved, optimized for landing page views on the smart link with the Meta pixel on it.</p>
-        <ul><li>Core: US, UK, Canada, Australia, $300</li><li>Growth: Philippines, Brazil, South Africa, Nigeria, Mexico, Malaysia, $200</li><li>Retarget everyone who watched 50% of a YouTube or Meta ad</li></ul>
+        <ul><li>Core: US, UK, Canada, Australia, $300</li><li>Growth: Philippines, Brazil, South Africa, Nigeria, Mexico, Malaysia, $200</li><li>Retarget everyone who watched 50% of a Meta ad or visited the smart link</li></ul>
         <div class="foot">Judged on cost per visit to Spotify or Apple Music</div></div>
       <div class="pc feat"><span class="mono accent">TikTok: $500</span><h3>Spark Ads on Usher's own posts</h3><p>His On Me TikToks run as Spark Ads from his account (7.06M followers), so the likes, follows and comments land on his posts. The best fan and creator videos using the sound join as they appear.</p>
         <ul><li>Core: US, UK, Canada, Australia, $300</li><li>Growth: Philippines, South Africa, Brazil, Nigeria, Malaysia, Indonesia, $200</li><li>Traffic to the smart link, with sound uses tracked daily</li></ul>
@@ -763,7 +763,7 @@ const html = `<!DOCTYPE html>
     <div class="ladder">
       <div class="rung"><div class="t">Release week</div><div class="g"><b>Every campaign live by December 12.</b> First read at 72 hours: weak cuts and lanes come out, budget moves to the cheapest views and visits in each region.</div></div>
       <div class="rung"><div class="t">Holiday week</div><div class="g"><b>Core English held to a floor</b> while Q4 retail prices peak. Southeast Asia, Latin America and Africa keep running, where holiday prices barely move.</div></div>
-      <div class="rung"><div class="t">Post-holiday</div><div class="g"><b>Core English back to full spend</b> as ad prices drop after Christmas, plus retargeting of everyone who watched or clicked in December.</div></div>
+      <div class="rung"><div class="t">Post-holiday</div><div class="g"><b>Core English back to full spend</b> as ad prices drop after Christmas, plus retargeting, on each platform, of everyone who watched or clicked in December.</div></div>
     </div>
   </section>
 
