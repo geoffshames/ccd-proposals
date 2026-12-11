@@ -224,7 +224,7 @@ function Hero() {
               {HERO.stats.map((st) => (
                 <div key={st.label}>
                   <span className={s.heroStat}>
-                    <Counter value={st.value} prefix={st.prefix} suffix={st.suffix} />
+                    {"text" in st && st.text ? st.text : <Counter value={st.value} prefix={st.prefix} suffix={st.suffix} />}
                   </span>
                   <span className={s.heroStatLabel}>{st.label}</span>
                 </div>
@@ -376,6 +376,18 @@ function Audience() {
         {AUDIENCE.intro}
       </Head>
       <Reveal>
+        <div className={`${s.mono} ${s.red}`} style={{ marginBottom: 14 }}>
+          @FKDUPUniversity
+        </div>
+        <Stats items={AUDIENCE.brand} />
+        <p className={s.note} style={{ marginTop: 14 }}>
+          {AUDIENCE.brandNote}
+        </p>
+      </Reveal>
+      <Reveal className={s.sub}>
+        <div className={`${s.mono} ${s.red}`} style={{ marginBottom: 14 }}>
+          Dope As Yola&apos;s new comedy page
+        </div>
         <Stats items={AUDIENCE.stats} />
         <p className={s.note} style={{ marginTop: 14 }}>
           {AUDIENCE.note}

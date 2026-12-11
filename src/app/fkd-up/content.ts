@@ -35,13 +35,13 @@ export const HERO = {
   line: "A finished hard-R comedy. A turnkey launch. One sign-off.",
   sub: "The film is done, the audience is already gathering online, and the launch is planned market by market. Here's the whole thing on one page.",
   stats: [
+    { value: 0, prefix: "", suffix: "", text: "2–3M", label: "free monthly impressions on @FKDUPUniversity, and climbing" },
     { value: 50, prefix: "", suffix: "", label: "college markets on day one" },
     { value: 350, prefix: "$", suffix: "K", label: "launch budget, all in" },
-    { value: 630, prefix: "", suffix: "K", label: "views in two weeks on the star's new comedy page" },
   ],
 };
 
-export const MARQUEE = ["Laff Mobb Presents", "FKD UP!", "Hard R", "College Markets", "Lobby Takeovers", "Campus Ambassadors", "Dope As Yola", "The Improv", "Opening Weekend", "Rinse and Repeat"];
+export const MARQUEE = ["Laff Mobb Presents", "FKD UP!", "Hard R", "College Markets", "Lobby Takeovers", "Campus Ambassadors", "Dope As Yola", "The Improv", "Opening Weekend", "@FKDUPUniversity", "Rinse and Repeat"];
 
 export const FILM = {
   intro:
@@ -54,7 +54,7 @@ export const FILM = {
   facts: [
     { k: "The film", v: "Laff Mobb Presents FKD UP!, a 17+ R-rated comedy. Finished and ready to screen." },
     { k: "The face", v: "Dope As Yola, comedian and one of the biggest names in cannabis culture, is the Dean of FKD UP University." },
-    { k: "The brand", v: "FKD UP University has been live since July 2026: a college party meme brand built before the movie is ever revealed." },
+    { k: "The brand", v: "@FKDUPUniversity, live since July 2026: a college party meme brand doing 2–3M impressions a month for free, built before the movie is ever revealed." },
     { k: "On campus", v: "About 100 campus ambassadors recruited so far, with more joining through Greek life and student orgs." },
     { k: "Comedy partner", v: "The Improv comedy chain backs the film with email, on-site screens, social and comedians from its stages." },
     { k: "The window", v: "Spring break (March), July or back to school (September) 2027. AMC's calendar picks." },
@@ -68,7 +68,14 @@ export const BANDS = {
 
 export const AUDIENCE = {
   intro:
-    "The audience is already showing up for Dope As Yola. His new comedy page went live about two weeks ago, and almost all of the people watching had never followed him before.",
+    "The audience is already here, and we haven't spent a dollar to reach it. @FKDUPUniversity pulls 2–3M impressions a month for free and is growing fast. Dope As Yola's new comedy page is moving the same way.",
+  brand: [
+    { v: 0, text: "2–3M", label: "Monthly impressions on @FKDUPUniversity, all organic" },
+    { v: 0, text: "$0", label: "Paid media behind it so far" },
+    { v: 100, prefix: "~", label: "Campus ambassadors recruited" },
+    { v: 0, text: "Jul 2026", label: "Live since, and growing fast" },
+  ],
+  brandNote: "@FKDUPUniversity figures as of December 2026. Dope As Yola's page below.",
   stats: [
     { v: 630, suffix: "K", label: "Views in about two weeks" },
     { v: 91, suffix: "%", label: "From people who don't follow him yet" },
@@ -105,7 +112,7 @@ export const PLAN = {
       b: "Dress the lobby for opening weekend: a confession booth, a photo wall, branded games and a local comic working the room. The top cities from Yola's audience are all here.",
       list: ["Confession booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"],
       price: 7500,
-      markets: ["Phoenix / Tempe", "San Antonio", "Fresno", "Dallas", "Atlanta", "Miami", "San Diego"],
+      markets: ["Phoenix / Tempe", "San Antonio", "Detroit", "Dallas", "Atlanta", "Miami", "San Diego"],
     },
     {
       key: "kit",
@@ -126,7 +133,7 @@ export const PLAN = {
     { k: "Opening weekend", v: "Lobbies taken over in every market", key: true },
     { k: "Week two", v: "Recut the best moments, push the winners", key: false },
   ],
-  note: "Proposed by Crowd Control. Tiers, prices and markets can shift once AMC's release calendar and theater list are set.",
+  note: "Proposed by Crowd Control. Every market is on AMC's theater list as of December 11, 2026. Tiers, prices and markets can shift once AMC's release calendar is set.",
 };
 
 export const BUDGET = {
@@ -139,60 +146,60 @@ export const BUDGET = {
   ],
   extras: [
     "The Improv's email lists, screens and social, in kind",
-    "FKD UP University's ambassadors and daily content",
+    "@FKDUPUniversity: 2–3M free impressions a month, ambassadors and daily content",
     "Brand partners to take pieces of the stunt costs",
   ],
 };
 
 export const KIT_MARKETS = [
   "Austin",
-  "College Station",
   "Orlando",
-  "Gainesville",
   "Tampa",
   "Tallahassee",
+  "Jacksonville",
   "Columbus",
-  "Ann Arbor",
-  "East Lansing",
-  "Champaign",
+  "Cincinnati",
+  "Indianapolis",
+  "Bloomington",
   "Madison",
   "Minneapolis",
-  "Bloomington",
-  "State College",
+  "Kansas City",
+  "Omaha",
+  "Louisville",
   "Philadelphia",
   "Boston",
   "Pittsburgh",
-  "College Park",
-  "Raleigh",
-  "Chapel Hill",
-  "Athens",
-  "Tuscaloosa",
+  "Baltimore",
+  "Richmond",
+  "Raleigh-Durham / Chapel Hill",
+  "Greensboro",
+  "Charlotte",
+  "Columbia, SC",
+  "Birmingham",
+  "Huntsville",
   "Baton Rouge",
+  "New Orleans",
   "Knoxville",
   "Nashville",
-  "Lexington",
-  "Columbia, SC",
   "Norman",
-  "Lawrence",
-  "Iowa City",
-  "Lincoln",
-  "Boulder",
+  "Stillwater",
   "Denver",
+  "Boulder / Broomfield",
+  "Fort Collins",
   "Tucson",
   "Las Vegas",
   "Salt Lake City",
-  "Sacramento / Davis",
-  "Irvine",
-  "Columbia, MO",
+  "Oakland / East Bay",
+  "Orange County",
 ];
 
 export const MARKETS = {
   intro:
-    "Fifty markets built from our FKD UP! target market work: big college populations, strong comedy towns and the cities already watching Yola. We'd match each one to the best AMC location near campus with your team.",
+    "Fifty markets built from our FKD UP! target market work: big college populations, strong comedy towns and the cities already watching Yola. Every market is on AMC's own theater list, checked December 11, 2026. We'd pick the exact AMC near each campus with your team.",
   why: {
     marquee: "Biggest media markets; where stunt content is expected",
     lobby: "Top cities in Yola's current audience and big young Latino markets",
-    kit: "Major college town or campus market",
+    kit: "Major college town, HBCU or campus market with an AMC nearby",
   } as Record<string, string>,
 };
 
@@ -200,7 +207,7 @@ export const WHY_AMC = [
   { h: "No production risk", b: "The film is finished. What you see is what you release." },
   { h: "The audience theaters want back", b: "Young moviegoers who come out as a group and come back every week when there's something for them." },
   { h: "Content in every market", b: "The marquee stunts create the footage that sells the film in all fifty." },
-  { h: "Marketing already in motion", b: "FKD UP University, the ambassadors and the Improv are working before AMC spends a dollar." },
+  { h: "Marketing already in motion", b: "@FKDUPUniversity already pulls 2–3M impressions a month for free, and the ambassadors and the Improv are working before AMC spends a dollar." },
   { h: "Measured market by market", b: "Every tier is tracked city by city, so you can see what works and put more behind it." },
   { h: "A slate, not a one-off", b: "Laff Mobb plans a steady line of low-budget comedies, with Yola as a recurring franchise." },
 ];
@@ -214,7 +221,8 @@ export const ASK = {
   ],
   bring: [
     "A finished, ready-to-screen film",
-    "The FKD UP University brand, ambassadors and content",
+    "@FKDUPUniversity, with 2–3M free impressions a month and climbing",
+    "Campus ambassadors and a daily content team",
     "The Improv partnership",
     "Crowd Control running the campaign end to end, with weekly reporting",
   ],
@@ -277,4 +285,4 @@ export const NEXT = {
 };
 
 export const PULLED =
-  "Prepared December 11, 2026. Audience figures come from Dope As Yola's Instagram insights on that date. The tiers, market list and budget are Crowd Control's proposal. Every image on this page was generated with AI for this page and is an example only; no film stills or key art are used.";
+  "Prepared December 11, 2026. @FKDUPUniversity impressions are its December 2026 monthly range; Dope As Yola's figures come from his Instagram insights on December 11. The tiers, market list and budget are Crowd Control's proposal; every market was checked against AMC's Find a Theatre list on December 11. Every image on this page was generated with AI for this page and is an example only; no film stills or key art are used.";
