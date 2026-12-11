@@ -279,7 +279,7 @@ const html = `<!DOCTYPE html>
   .prod{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
   @media(max-width:900px){.prod{grid-template-columns:1fr}}
   .pc{background:var(--card);border:1px solid var(--line-2);padding:22px;display:flex;flex-direction:column}
-  .pc.hero{border-color:rgba(253,55,55,.5)}
+  .pc.feat{border-color:rgba(253,55,55,.5)}
   .pc h3{text-transform:none;font-size:1.3rem;letter-spacing:-.01em;margin:10px 0 8px}
   .pc p{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.55}
   .pc ul{margin:0 0 12px;padding-left:16px}
@@ -727,10 +727,10 @@ const html = `<!DOCTYPE html>
       <h2>Meta + TikTok: $1,000</h2>
       <p class="desc">Short vertical cuts that send people to <b>gamma-usher.lnk.to/OnMe</b> and on to Spotify and Apple Music. Two buckets per platform, Core and Growth, so each ad set has enough spend to learn.</p></div>
     <div class="grid">
-      <div class="pc hero"><span class="mono accent">Meta: $500</span><h3>Reels and Stories to the smart link</h3><p>9:16 cuts from the video and the ON ME 001 visual, run as partnership ads from Usher's Instagram where approved, optimized for landing page views on the smart link with the Meta pixel on it.</p>
+      <div class="pc feat"><span class="mono accent">Meta: $500</span><h3>Reels and Stories to the smart link</h3><p>9:16 cuts from the video and the ON ME 001 visual, run as partnership ads from Usher's Instagram where approved, optimized for landing page views on the smart link with the Meta pixel on it.</p>
         <ul><li>Core: US, UK, Canada, Australia, $300</li><li>Growth: Philippines, Brazil, South Africa, Nigeria, Mexico, Malaysia, $200</li><li>Retarget everyone who watched 50% of a YouTube or Meta ad</li></ul>
         <div class="foot">Judged on cost per visit to Spotify or Apple Music</div></div>
-      <div class="pc hero"><span class="mono accent">TikTok: $500</span><h3>Spark Ads on Usher's own posts</h3><p>His On Me TikToks run as Spark Ads from his account (7.06M followers), so the likes, follows and comments land on his posts. The best fan and creator videos using the sound join as they appear.</p>
+      <div class="pc feat"><span class="mono accent">TikTok: $500</span><h3>Spark Ads on Usher's own posts</h3><p>His On Me TikToks run as Spark Ads from his account (7.06M followers), so the likes, follows and comments land on his posts. The best fan and creator videos using the sound join as they appear.</p>
         <ul><li>Core: US, UK, Canada, Australia, $300</li><li>Growth: Philippines, South Africa, Brazil, Nigeria, Malaysia, Indonesia, $200</li><li>Traffic to the smart link, with sound uses tracked daily</li></ul>
         <div class="foot">Judged on cost per click and new videos made with the sound</div></div>
     </div>
