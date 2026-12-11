@@ -562,7 +562,6 @@ export const CREATIVE = {
 export const WHY = {
   intro: "Crowd Control is a culture-first marketing agency. We run social, paid, creative and data for artists, labels, tours and festivals, and we build research like this before we spend a dollar.",
   points: [
-    { h: "We have run your ads before", b: "CCD ran the Meta campaign for your Las Vegas date at Park on Fremont in April 2025, and we buy tour media across the US every week." },
     { h: "One network, not one feed", b: "We run the main feed, fan pages and the list as one system, so the clip volume lives where it helps and every fan ends up somewhere Panteros666 owns." },
     { h: "Listening before posting", b: "Video AI, social listening and peer teardowns decide what we make, the way this audit was built." },
     { h: "Reporting you can open", b: "A live report page refreshed every week, for Panteros666, management and the agents." },

@@ -1659,7 +1659,7 @@ function Next() {
           {WHY.intro}
         </Head>
         <Reveal>
-          <div className={s.why}>
+          <div className={s.why} data-n={WHY.points.length}>
             {WHY.points.map((p) => (
               <div key={p.h}>
                 <h4>{p.h}</h4>
