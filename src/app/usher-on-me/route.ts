@@ -465,29 +465,137 @@ const html = `<!DOCTYPE html>
   .splitbar>div{transition:filter .2s}.splitbar>div:hover{filter:brightness(1.25)}
 
   table.cal td .why{white-space:normal}
+
+  .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grain 7s steps(10) infinite}
+  @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,1%)}}
+  .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(70% 80% at 72% 48%,rgba(253,55,55,.16),transparent 62%),#060606;border-bottom:1px solid var(--line)}
+  #globe{position:absolute;top:50%;right:-3vw;width:min(900px,64vw);height:min(900px,64vw);transform:translateY(-50%);cursor:grab;z-index:1;touch-action:pan-y}
+  #globe:active{cursor:grabbing}
+  .hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#060606 0%,rgba(6,6,6,.92) 30%,rgba(6,6,6,.35) 55%,transparent 75%),linear-gradient(180deg,transparent 70%,#060606 100%)}
+  .hero-in{position:relative;z-index:3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:36px clamp(22px,5vw,88px) 34px;max-width:1500px;margin:0 auto;pointer-events:none}
+  .hero-in a,.hero-in img{pointer-events:auto}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .hero-mid{max-width:700px;padding:6vh 0}
+  .hero-ey{display:block;margin-bottom:18px}
+  .hero-title{font-size:clamp(5rem,15vw,13.5rem);line-height:.8;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 55%,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .hero-on{display:flex;gap:.22em;font-family:var(--fh);font-size:clamp(2.6rem,7vw,6rem);line-height:.9;letter-spacing:-.03em;margin-top:.12em;animation:rise 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
+  .hero-on .o1{color:var(--accent);text-shadow:0 0 60px rgba(253,55,55,.45)}
+  .hero-on .o2{color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+  .hero-sub{font-family:var(--fh);text-transform:none;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.2;max-width:560px;margin:30px 0 0;color:#e8e8e8;animation:rise 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+  .hero-stats{display:flex;gap:clamp(22px,4vw,54px);margin-top:36px;animation:rise 1.2s .45s cubic-bezier(.2,.8,.2,1) both}
+  .hero-stats b{display:block;font-family:var(--fh);font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1}
+  .hero-stats span{display:block;font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .hero-stats div{border-left:2px solid var(--accent);padding-left:14px}
+  .hero-foot{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(24px,5vw,72px)}
+  .hero-foot b{display:block;font-weight:500;font-size:14.5px;margin-top:6px}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){#globe{right:-30vw;top:34%;width:120vw;height:120vw;opacity:.75}.hero-shade{background:linear-gradient(180deg,rgba(6,6,6,.2) 0%,rgba(6,6,6,.75) 45%,#060606 80%)}.hero-mid{padding-top:30vh}.hero-foot{grid-template-columns:1fr 1fr}.hero-foot .hint{display:none}.hero-top .mono{display:none}}
+  .navbar .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0;box-shadow:0 0 12px rgba(253,55,55,.8)}
+  .navbar{position:sticky}
+  .ibreak{position:relative;height:clamp(340px,62vh,640px);overflow:hidden;margin:72px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ibreak img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+  .ibreak::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,6,.88) 0%,rgba(6,6,6,.45) 45%,rgba(6,6,6,.1) 100%),linear-gradient(180deg,#0a0a0a 0%,transparent 18%,transparent 80%,#0a0a0a 100%)}
+  .ibreak .ib-in{position:absolute;z-index:2;left:clamp(22px,6vw,110px);bottom:clamp(28px,8vh,80px);max-width:760px}
+  .ibreak .ib-n{font-family:var(--fh);text-transform:uppercase;font-size:clamp(3rem,9vw,7.5rem);line-height:.85;letter-spacing:-.04em}
+  .ibreak .ib-n em{font-style:normal;color:var(--accent)}
+  .ibreak p{font-family:var(--fh);text-transform:none;font-size:clamp(1.1rem,2vw,1.6rem);line-height:1.2;margin:16px 0 0;color:#eee;max-width:560px}
+  .ibreak .mono{display:block;margin-bottom:14px}
+  .sec-head{position:relative}
+  .sec-head .bignum{position:absolute;right:0;top:-34px;font-family:var(--fh);font-size:clamp(5rem,12vw,10rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;letter-spacing:-.04em}
+  .stat,.ev,.gt,.pc,.co,.rm,.headline-fc>div,.sl,.fl,.mcard{background:linear-gradient(180deg,#171717 0%,#0d0d0d 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px -24px rgba(0,0,0,.9);transition:border-color .35s,transform .35s,box-shadow .35s}
+  .stat:hover,.ev:hover,.gt:hover,.co:hover,.rm:hover,.headline-fc>div:hover{border-color:rgba(253,55,55,.45);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -20px rgba(253,55,55,.25)}
+  .headline-fc .hf{background:linear-gradient(90deg,#fff,#ff8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .viz,.explorer,.tablewrap,.calc,.board{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px -30px rgba(0,0,0,.9)}
+  .cta-wrap{position:relative;margin-top:64px;overflow:hidden;border-top:1px solid var(--line)}
+  .cta-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .cta-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 10%,rgba(10,10,10,.6) 60%,rgba(10,10,10,.3)),linear-gradient(180deg,#0a0a0a,transparent 30%)}
+  .cta-wrap .cta{position:relative;z-index:2;margin:0;border:0;padding:90px clamp(16px,4vw,28px) 90px;max-width:var(--max);margin:0 auto}
+  /* services, from the agency page */
+  .wa-hero{padding:10px 0 46px;border-bottom:1px solid var(--line-2)}
+  .wa-mark{display:block;width:min(1000px,100%);height:auto;margin:22px 0 28px}
+  .wa-line{max-width:62ch;font-family:var(--fh);text-transform:none;font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.22;letter-spacing:-.01em;margin:0}
+  .wa-block{padding:56px 0 0}
+  .wa-k{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  .wa-k span{font-family:var(--fh);text-transform:uppercase;font-size:1.3rem;letter-spacing:-.01em}
+  .wa-k em{font-style:normal;font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .wa-services{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2);border-bottom:1px solid var(--line-2)}
+  .wa-services li{background:#070707;padding:22px 20px 20px;display:flex;flex-direction:column;min-height:220px;transition:background .4s;--si:1}
+  .wa-services li:hover{background:linear-gradient(180deg,rgba(253,55,55,.12),#070707);--si:.45}
+  .wa-services .n{font-family:var(--fm);font-size:10.5px;color:var(--accent)}
+  .wa-services b{margin-top:10px;font-family:var(--fh);text-transform:uppercase;font-size:1.2rem;letter-spacing:-.015em;line-height:1.05}
+  .wa-services p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);flex:1}
+  .wa-services .here{margin-top:14px;align-self:flex-start;padding:5px 9px;border:1px solid rgba(253,55,55,.45);font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fafafa}
+  .wa-services li:last-child{grid-column:span 2}
+  .wa-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .wa-names{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px;font-family:var(--fh);text-transform:uppercase;font-size:clamp(1.4rem,2.6vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+  .wa-names.sm{font-size:clamp(1.05rem,1.6vw,1.4rem);color:var(--muted)}
+  @media(max-width:1100px){.wa-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.wa-services{grid-template-columns:1fr}.wa-services li:last-child{grid-column:auto}.wa-services li{min-height:0}.wa-k{flex-direction:column;gap:6px}}
+  .bb-si{display:block;width:clamp(54px,4.4vw,76px);height:clamp(54px,4.4vw,76px)}
+  .bb-si svg{width:100%;height:100%;overflow:visible;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .bb-si .si-fill{fill:var(--accent);stroke:none}.bb-si .si-fill-soft{fill:rgba(253,55,55,.22);stroke:none}.bb-si .si-dim{stroke:rgba(255,255,255,.28)}
+  .bb-si *{animation-duration:calc(var(--d,3s) * var(--si));animation-iteration-count:infinite}
+  .si-spin{transform-origin:32px 32px;animation-name:siSpin;--d:4s;animation-timing-function:linear}
+  .si-sweep{fill:rgba(253,55,55,.2);stroke:none}
+  .si-blink{animation-name:siBlink;--d:2s}
+  .si-wave{transform-origin:50% 50%;transform-box:fill-box;animation-name:siWave;--d:1.2s;animation-timing-function:ease-in-out}
+  .si-draw{stroke-dasharray:90;stroke-dashoffset:90;animation-name:siDraw;--d:3.2s}
+  .si-pen{animation-name:siPen;--d:3.2s}
+  .si-scroll{animation-name:siScroll;--d:4s;animation-timing-function:linear}
+  .si-clip{animation-name:siClip;--d:2.4s;opacity:0}
+  .si-pop{transform-origin:46px 26px;animation-name:siPop;--d:2.8s}
+  .si-shine{fill:rgba(255,255,255,.55);stroke:none;animation-name:siShine;--d:2.6s}
+  .si-beam{fill:rgba(253,55,55,.18);stroke:none}
+  .si-beam-l{transform-origin:14px 8px;animation-name:siBeamL;--d:3s;animation-timing-function:ease-in-out}
+  .si-beam-r{transform-origin:50px 8px;animation-name:siBeamR;--d:3s;animation-timing-function:ease-in-out}
+  .si-cube{transform-origin:32px 32px;animation-name:siCube;--d:6s;animation-timing-function:linear}
+  .si-node{fill:#050505;animation-name:siNode;--d:1.8s}
+  @keyframes siSpin{to{transform:rotate(360deg)}}
+  @keyframes siBlink{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes siWave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  @keyframes siDraw{0%{stroke-dashoffset:90}60%,100%{stroke-dashoffset:0}}
+  @keyframes siPen{0%{transform:translate(-46px,32px)}60%,100%{transform:translate(0,0)}}
+  @keyframes siScroll{to{transform:translateY(-42px)}}
+  @keyframes siClip{0%{opacity:0;transform:translateY(6px)}25%,70%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes siPop{0%,15%{transform:translateY(14px) scale(.4);opacity:0}40%,85%{transform:none;opacity:1}100%{opacity:0}}
+  @keyframes siShine{0%{transform:translateX(0) skewX(-20deg)}60%,100%{transform:translateX(80px) skewX(-20deg)}}
+  @keyframes siBeamL{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+  @keyframes siBeamR{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-18deg)}}
+  @keyframes siCube{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.55)}}
+  @keyframes siNode{0%,70%,100%{fill:#050505}20%{fill:var(--accent)}}
+  @media(prefers-reduced-motion:reduce){.bb-si *{animation:none!important}.si-draw{stroke-dashoffset:0}.si-clip,.si-pop{opacity:1}.grain{animation:none}}
 </style>
 </head>
 <body>
-<div class="tex"></div><div class="glow"></div>
+<div class="tex"></div><div class="glow"></div><div class="grain"></div>
 <div class="shell">
-  <section class="cover" id="top">
-    <div class="cover-art" aria-hidden="true"><span>ON ME</span></div>
-    <div class="cover-top"><img class="cc-logo" src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control Digital" /><span class="mono">December 2026</span></div>
-    <div class="cover-mid">
-      <h1 class="cover-title">USHER<span class="sm">ON ME PAID MEDIA PLAN</span></h1>
-      <div class="cover-subwrap">
-        <div class="bar"></div>
-        <p class="cover-sub">$3,000 across YouTube, Meta and TikTok to move the 47.6 million people who stream Usher every month from the catalog to the new single, starting in the cities where they already listen.</p>
+  
+  <section class="hero" id="top">
+    <canvas id="globe" aria-label="Globe showing where Usher's Spotify listeners are"></canvas>
+    <div class="hero-shade"></div>
+    <div class="hero-in">
+      <div class="hero-top"><img class="cc-logo" src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control Digital" /><span class="mono">Paid media plan for gamma.</span></div>
+      <div class="hero-mid">
+        <span class="mono accent hero-ey">December 2026</span>
+        <h1 class="hero-title">USHER</h1>
+        <div class="hero-on"><span class="o1">ON</span><span class="o2">ME</span></div>
+        <p class="hero-sub">$3,000 across YouTube, Meta and TikTok to move the people who already stream Usher every month from the catalog to the new single, city by city.</p>
+        <div class="hero-stats">
+          <div><b data-count="47.6" data-dec="1" data-suf="M">47.6M</b><span>Monthly listeners</span></div>
+          <div><b data-count="15">15</b><span>Markets</span></div>
+          <div><b data-count="3000" data-pre="$">$3,000</b><span>Paid media</span></div>
+        </div>
       </div>
-    </div>
-    <div class="cover-foot three">
-      <div><div class="mono dim">Single out</div><div class="cv">Friday, December 11</div></div>
-      <div><div class="mono dim">Flight</div><div class="cv">December 12 to January 4</div></div>
-      <div><div class="mono dim">Prepared for</div><div class="cv">gamma.</div></div>
+      <div class="hero-foot">
+        <div><span class="mono dim">Single out</span><b>Friday, December 11</b></div>
+        <div><span class="mono dim">Flight</span><b>December 12 to January 4</b></div>
+        <div class="hint"><span class="mono dim">Drag the globe</span><b>Every red point is a top Spotify city</b></div>
+      </div>
     </div>
   </section>
 
-  <div class="navbar"><div class="navbar-in">
+
+  <div class="navbar"><div class="prog"></div><div class="navbar-in">
     <a class="nb-brand" href="#top">Usher / On Me</a>
     <div class="nb-jump"><a href="#why">Opportunity</a><a href="#where">Audience</a><a href="#youtube">YouTube</a><a href="#social">Meta + TikTok</a><a href="#pacing">Pacing</a><a href="#forecast">Forecast</a><a href="#budget">Budget</a><a href="#needs">Needs</a></div>
   </div></div>
@@ -512,7 +620,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="why">
-    <div class="sec-head"><div class="row"><span class="num">01</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">01</span><div class="row"><span class="num">01</span><span class="ln"></span></div>
       <h2>The Opportunity</h2>
       <p class="desc">Usher's audience is one of the biggest in R&amp;B. The catalog is what it plays.</p></div>
     <div class="statstrip">
@@ -532,9 +640,11 @@ const html = `<!DOCTYPE html>
     </div>
     <div class="finding"><p>The job is not to find Usher an audience. It is to <b>route the people already streaming "Yeah!" and "U Got It Bad" to "On Me"</b>, market by market, at the lowest cost per view and per stream.</p></div>
   </section>
+  <div class="ibreak"><img src="/images/usher-on-me/crowd.jpg" alt="" loading="lazy" data-par /><div class="ib-in rv"><span class="mono accent">The R&amp;B Tour</span><div class="ib-n">566,043 <em>tickets</em></div><p>Thirteen sold-out stadiums with Chris Brown, closing in Tampa on December 12. On Me picks up the next morning.</p></div></div>
+
 
   <section class="sec wrap rv" id="where">
-    <div class="sec-head"><div class="row"><span class="num">02</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">02</span><div class="row"><span class="num">02</span><span class="ln"></span></div>
       <h2>Where The Listeners Are</h2>
       <p class="desc">Spotify monthly listeners by country and city as of December 11, 2026, for the markets in this plan. This is what the regional budgets are built on.</p></div>
     <div class="grid two-board">
@@ -581,9 +691,11 @@ const html = `<!DOCTYPE html>
       <div class="ev"><span class="evl">Instagram</span><h4>The US core plus Lagos</h4><p><b>62% women, 47% aged 25 to 34.</b> Followers are 64% US, 8.1% Brazil, 4.7% UK and 4.2% Nigeria, with Lagos his fifth-largest follower city.</p><div class="so"><span class="ml">Targeting</span>18 to 44, Lagos and Johannesburg in Growth</div></div>
     </div>
   </section>
+  <div class="ibreak"><img src="/images/usher-on-me/city.jpg" alt="" loading="lazy" data-par /><div class="ib-in rv"><span class="mono accent">Where the plan runs</span><div class="ib-n">15 <em>markets</em></div><p>From Quezon City to Atlanta, the plan follows the people already pressing play.</p></div></div>
+
 
   <section class="sec wrap rv" id="youtube">
-    <div class="sec-head"><div class="row"><span class="num">03</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">03</span><div class="row"><span class="num">03</span><span class="ln"></span></div>
       <h2>YouTube: $2,000</h2>
       <p class="desc">Skippable in-stream ads that play the official video itself, so every paid view lands on the official upload. One campaign per region, each with its own cost-per-view ceiling.</p></div>
     <div class="tablewrap"><table class="cal">
@@ -611,7 +723,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="social">
-    <div class="sec-head"><div class="row"><span class="num">04</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">04</span><div class="row"><span class="num">04</span><span class="ln"></span></div>
       <h2>Meta + TikTok: $1,000</h2>
       <p class="desc">Short vertical cuts that send people to <b>gamma-usher.lnk.to/OnMe</b> and on to Spotify and Apple Music. Two buckets per platform, Core and Growth, so each ad set has enough spend to learn.</p></div>
     <div class="grid">
@@ -634,7 +746,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="pacing">
-    <div class="sec-head"><div class="row"><span class="num">05</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">05</span><div class="row"><span class="num">05</span><span class="ln"></span></div>
       <h2>Pacing</h2>
       <p class="desc">Heavy in release week, lighter over Christmas when retail spend drives US and UK ad prices up, and heavy again after the 26th when those prices fall.</p></div>
     <h3 class="sub-h" style="margin-top:0">Spend by day</h3>
@@ -656,7 +768,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="forecast">
-    <div class="sec-head"><div class="row"><span class="num">06</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">06</span><div class="row"><span class="num">06</span><span class="ln"></span></div>
       <h2>Forecast</h2>
       <p class="desc">Ranges built from 2026 platform benchmarks for each market and from Crowd Control's own Gamma flights this fall. Directional, not guaranteed.</p></div>
     <div class="statstrip">
@@ -693,7 +805,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="proof">
-    <div class="sec-head"><div class="row"><span class="num">07</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">07</span><div class="row"><span class="num">07</span><span class="ln"></span></div>
       <h2>Already Working For Gamma</h2>
       <p class="desc">Crowd Control has run YouTube, Meta and TikTok on Gamma releases since October.</p></div>
     <div class="ev-grid three">
@@ -703,8 +815,10 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
+  
+  <div class="ibreak"><img src="/images/usher-on-me/mic.jpg" alt="" loading="lazy" data-par /><div class="ib-in rv"><span class="mono accent">The record</span><div class="ib-n">On <em>Me</em></div><p>His first solo single in more than two years, produced by Usher himself.</p></div></div>
   <section class="sec wrap rv" id="budget">
-    <div class="sec-head"><div class="row"><span class="num">08</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">08</span><div class="row"><span class="num">08</span><span class="ln"></span></div>
       <h2>Budget</h2>
       <p class="desc">All of the $3,000 goes to media. The fee sits on top.</p></div>
     <div class="splitbar"><div style="flex:2000" class="s1"><span>YouTube $2,000</span></div><div style="flex:500" class="s2"><span>Meta $500</span></div><div style="flex:500" class="s3"><span>TikTok $500</span></div></div>
@@ -719,7 +833,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="reporting">
-    <div class="sec-head"><div class="row"><span class="num">09</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">09</span><div class="row"><span class="num">09</span><span class="ln"></span></div>
       <h2>Reporting</h2>
       <p class="desc">One live page for the Gamma team, refreshed daily.</p></div>
     <div class="gates">
@@ -730,7 +844,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="sec wrap rv" id="needs">
-    <div class="sec-head"><div class="row"><span class="num">10</span><span class="ln"></span></div>
+    <div class="sec-head"><span class="bignum" aria-hidden="true">10</span><div class="row"><span class="num">10</span><span class="ln"></span></div>
       <h2>What We Need</h2>
       <p class="desc">Everything needed to have all campaigns live on December 12.</p></div>
     <div class="tablewrap"><table class="cal needs">
@@ -746,30 +860,33 @@ const html = `<!DOCTYPE html>
       </tbody></table></div>
   </section>
 
+  
   <section class="sec wrap rv" id="about">
-    <div class="sec-head"><div class="row"><span class="num">11</span><span class="ln"></span></div>
-      <h2>Crowd Control</h2>
-      <p class="desc">A culture-first marketing agency for artists, labels, tours and the brands around them.</p></div>
-    <div class="svc">
-      <div><b>Paid media</b>YouTube, Meta, TikTok, Google and programmatic</div>
-      <div><b>Social media</b>Strategy, content and community management</div>
-      <div><b>Creators and clipping</b>Creator campaigns and clipping networks</div>
-      <div><b>Creative</b>Cutdowns, motion, design and AI production</div>
-      <div><b>Release marketing</b>Rollouts, playlisting and fan activations</div>
-      <div><b>Tour and events</b>Ticket pacing and market-by-market media</div>
-      <div><b>Email and SMS</b>Laylo fan lists and messaging</div>
-      <div><b>Brand and web</b>Brand strategy and web design</div>
-      <div><b>Data and reporting</b>Live report pages and research</div>
+    <div class="wa-hero">
+      <div class="sec-head" style="margin:0"><div class="row"><span class="num">11</span><span class="ln"></span></div></div>
+      <img class="wa-mark" src="/images/usher-on-me/cc-wordmark.svg" alt="Crowd Control" width="2198" height="307" />
+      <p class="wa-line">A culture-first marketing agency for brands, artists and platforms since 2015. Strategy, creative and paid media under one roof, measured in attention, sales, streams and fans.</p>
     </div>
-    <div class="mono dim" style="margin:30px 0 14px">Artists</div>
-    <div class="names"><span>Travis Scott</span><span>Snoop Dogg</span><span>Marshmello</span><span>Illenium</span><span>Kygo</span><span>Imagine Dragons</span><span>The Chainsmokers</span><span>Excision</span><span>Peso Pluma</span><span>KSI</span><span>Joji</span><span>88rising</span></div>
-    <div class="mono dim" style="margin:26px 0 14px">Labels, promoters and brands</div>
-    <div class="names sm"><span>Live Nation</span><span>AEG</span><span>Insomniac Events</span><span>Warner Bros</span><span>NBA</span><span>Apple</span><span>Amazon</span><span>Beats By Dre</span><span>Monster Energy</span><span>Foot Locker</span><span>Porsche</span><span>Golden State Warriors</span></div>
+    <div class="wa-block">
+      <div class="wa-k"><span>What we do</span><em>11 services, each a phone call away</em></div>
+      <ol class="wa-services"><li class="rv"><div class="wa-top"><span class="n">01</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="6"/><g class="si-spin"><path d="M32 32 L32 6"/><path d="M32 32 L32 6 A26 26 0 0 1 50.4 13.6 Z" class="si-sweep"/></g><circle cx="44" cy="22" r="2.6" class="si-fill si-blink"/></svg></span></div><b>Strategy &amp; Consulting</b><p>Release, launch and growth strategy built on real data, from a single drop to a twelve-month plan.</p><span class="here">This plan: 01</span></li><li class="rv"><div class="wa-top"><span class="n">02</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><line x1="10" y1="20" x2="10" y2="44" class="si-wave" style="animation-delay:0.00s"/><line x1="18" y1="20" x2="18" y2="44" class="si-wave" style="animation-delay:0.12s"/><line x1="26" y1="20" x2="26" y2="44" class="si-wave" style="animation-delay:0.24s"/><line x1="34" y1="20" x2="34" y2="44" class="si-wave" style="animation-delay:0.36s"/><line x1="42" y1="20" x2="42" y2="44" class="si-wave" style="animation-delay:0.48s"/><line x1="50" y1="20" x2="50" y2="44" class="si-wave" style="animation-delay:0.60s"/></svg></span></div><b>Social Listening</b><p>Daily sentiment and share-of-voice dashboards across every platform.</p><span class="here">Audience: 02</span></li><li class="rv"><div class="wa-top"><span class="n">03</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 48 C 18 20, 30 52, 40 30 S 54 18, 56 16" class="si-draw"/><path d="M50 10 L58 18 L30 46 L22 46 L22 38 Z" class="si-pen"/></svg></span></div><b>Creative Services</b><p>Campaign creative, content and edits made for the feed they will run in.</p><span class="here">Cutdowns: 04</span></li><li class="rv"><div class="wa-top"><span class="n">04</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="5"/><clipPath id="si-feed"><rect x="21" y="12" width="22" height="40"/></clipPath><g clip-path="url(#si-feed)"><g class="si-scroll"><g><rect x="23" y="13" width="18" height="8" class="si-fill-soft"/><line x1="23" y1="24" x2="35" y2="24"/></g><g><rect x="23" y="27" width="18" height="8" class="si-fill-soft"/><line x1="23" y1="38" x2="35" y2="38"/></g><g><rect x="23" y="41" width="18" height="8" class="si-fill-soft"/><line x1="23" y1="52" x2="35" y2="52"/></g><g><rect x="23" y="55" width="18" height="8" class="si-fill-soft"/><line x1="23" y1="66" x2="35" y2="66"/></g><g><rect x="23" y="69" width="18" height="8" class="si-fill-soft"/><line x1="23" y1="80" x2="35" y2="80"/></g><g><rect x="23" y="83" width="18" height="8" class="si-fill-soft"/><line x1="23" y1="94" x2="35" y2="94"/></g></g></g></svg></span></div><b>Social Media Management</b><p>Channels run day to day: the calendar, the posts, the replies and the read on what is working.</p><span class="here">Available</span></li><li class="rv"><div class="wa-top"><span class="n">05</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><g class="si-clip" style="animation-delay:0.00s"><rect x="10" y="14" width="26" height="20" rx="2"/><path d="M20 20 L28 24 L20 28 Z" class="si-fill"/></g><g class="si-clip" style="animation-delay:0.35s"><rect x="19" y="21" width="26" height="20" rx="2"/><path d="M29 27 L37 31 L29 35 Z" class="si-fill"/></g><g class="si-clip" style="animation-delay:0.70s"><rect x="28" y="28" width="26" height="20" rx="2"/><path d="M38 34 L46 38 L38 42 Z" class="si-fill"/></g></svg></span></div><b>Creator Marketing &amp; Clipping</b><p>Creators, clippers and UGC that reach people who would never follow your account.</p><span class="here">Spark Ads: 04</span></li><li class="rv"><div class="wa-top"><span class="n">06</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54 H58 M8 54 V10" class="si-dim"/><path d="M10 48 L22 40 L32 44 L44 26 L56 14" class="si-draw"/><circle cx="56" cy="14" r="3" class="si-fill si-blink"/></svg></span></div><b>Paid Media</b><p>Paid social, search and video bought against outcomes: streams, tickets and sales.</p><span class="here">YouTube: 03</span></li><li class="rv"><div class="wa-top"><span class="n">07</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="26" width="40" height="28" rx="2"/><path d="M8 28 L28 42 L48 28"/><g class="si-pop"><rect x="34" y="8" width="24" height="16" rx="4"/><path d="M40 24 L38 30 L46 24"/><circle cx="41" cy="16" r="1.6" class="si-fill"/><circle cx="46" cy="16" r="1.6" class="si-fill"/><circle cx="51" cy="16" r="1.6" class="si-fill"/></g></svg></span></div><b>Email &amp; SMS</b><p>Programs that turn followers into a list you own, and the list into tickets and streams.</p><span class="here">Available</span></li><li class="rv"><div class="wa-top"><span class="n">08</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="28"/><path d="M24 38 V56 M40 38 V56 M18 56 H46"/><clipPath id="si-board"><rect x="7" y="11" width="50" height="26"/></clipPath><g clip-path="url(#si-board)"><rect x="-10" y="6" width="10" height="40" class="si-shine" transform="skewX(-20)"/></g><circle cx="32" cy="24" r="7" class="si-fill-soft"/></svg></span></div><b>Billboards &amp; OOH</b><p>Out-of-home placements, from a single board to a city takeover.</p><span class="here">Available</span></li><li class="rv"><div class="wa-top"><span class="n">09</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 56 H58"/><g class="si-beam-l"><path d="M14 8 L4 52 H24 Z" class="si-beam"/></g><g class="si-beam-r"><path d="M50 8 L40 52 H60 Z" class="si-beam"/></g><circle cx="14" cy="8" r="3" class="si-fill"/><circle cx="50" cy="8" r="3" class="si-fill"/></svg></span></div><b>Event Production</b><p>Launch events, activations and fan experiences.</p><span class="here">Available</span></li><li class="rv"><div class="wa-top"><span class="n">10</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><g class="si-cube"><path d="M32 8 L54 20 L54 44 L32 56 L10 44 L10 20 Z"/><path d="M32 8 L32 32 M10 20 L32 32 L54 20 M32 32 L32 56" class="si-dim"/></g></svg></span></div><b>World Building &amp; Tech</b><p>Custom sites, games and member systems, built and run in house.</p><span class="here">Reporting: 09</span></li><li class="rv"><div class="wa-top"><span class="n">11</span><span class="bb-si" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="12" cy="16" r="3.4" class="si-node" style="animation-delay:0.00s"/><circle cx="12" cy="48" r="3.4" class="si-node" style="animation-delay:0.18s"/><circle cx="32" cy="10" r="3.4" class="si-node" style="animation-delay:0.36s"/><circle cx="32" cy="32" r="3.4" class="si-node" style="animation-delay:0.54s"/><circle cx="32" cy="54" r="3.4" class="si-node" style="animation-delay:0.72s"/><circle cx="52" cy="22" r="3.4" class="si-node" style="animation-delay:0.90s"/><circle cx="52" cy="42" r="3.4" class="si-node" style="animation-delay:1.08s"/><path d="M12 16 L32 10 M12 16 L32 32 M12 48 L32 32 M12 48 L32 54 M32 10 L52 22 M32 32 L52 22 M32 32 L52 42 M32 54 L52 42" class="si-dim"/></svg></span></div><b>AI-Enablement</b><p>Custom AI agents and tools for marketing teams, and getting named when people ask AI.</p><span class="here">Available</span></li></ol>
+    </div>
+    <div class="wa-block" style="padding-bottom:10px">
+      <div class="wa-k"><span>Artists</span></div>
+      <div class="wa-names"><span>Travis Scott</span><span>Snoop Dogg</span><span>Marshmello</span><span>Illenium</span><span>Kygo</span><span>Imagine Dragons</span><span>The Chainsmokers</span><span>Excision</span><span>Peso Pluma</span><span>KSI</span><span>Joji</span><span>88rising</span></div>
+      <div class="wa-k" style="margin-top:34px"><span>Select clients</span></div>
+      <div class="wa-names sm"><span>Warner Bros</span><span>Amazon</span><span>Apple</span><span>Beats By Dre</span><span>NBA</span><span>Golden State Warriors</span><span>Porsche</span><span>Monster Energy</span><span>Foot Locker</span><span>Polymarket</span></div>
+      <div class="wa-k" style="margin-top:34px"><span>Live and events</span></div>
+      <div class="wa-names sm"><span>Live Nation</span><span>AEG</span><span>Insomniac Events</span><span>Brooklyn Mirage</span><span>Avant Gardner</span><span>Vibra Urbana</span></div>
+    </div>
+  </section>
+  <div class="cta-wrap"><img src="/images/usher-on-me/silk.jpg" alt="" loading="lazy" />
     <div class="cta">
       <div><span class="mono">Next step</span><h2 style="margin-top:12px">Talk To Us</h2></div>
       <div style="text-align:right"><a class="btn" href="mailto:hello@crowdcontroldigital.com?subject=Usher%20On%20Me%20plan%20approved">Approve the plan</a><span class="mail">hello@crowdcontroldigital.com</span></div>
     </div>
-  </section>
+  </div>
+
 
   <footer class="wrap"><p class="fn"><b>Sources.</b> Chartmetric API (artist 757): Spotify listeners by country and city, follower and listener history, YouTube channel views and subscribers, and YouTube, TikTok and Instagram audience breakdowns, pulled December 11, 2026. kworb.net Spotify catalog streams, updated December 10, 2026. @Usher YouTube uploads via Apify, December 11, 2026. R&amp;B Tour figures from Live Nation via Pollstar. Cost benchmarks from 2026 published country data for YouTube, Meta and TikTok and from Crowd Control's Google Ads, Meta and TikTok accounts on Gamma campaigns, October and November 2026. Forecasts are directional estimates, not guarantees.</p></footer>
 </div>
@@ -791,12 +908,56 @@ const html = `<!DOCTYPE html>
   var rg=document.getElementById('cRange');
   rg.addEventListener('input',function(){calc(+rg.value);});
   calc(3000);
+  (function(){
+    var cv=document.getElementById('globe'); if(!cv) return;
+    var ctx=cv.getContext('2d'), LAND=[[-50.8,-72.8],[-48.4,-70.9],[-48.4,-67.3],[-46.0,-72.7],[-46.0,-69.2],[-46.0,169.6],[-43.6,-70.0],[-43.6,-66.7],[-43.6,170.0],[-41.2,-70.7],[-41.2,-67.5],[-41.2,147.9],[-41.2,173.6],[-38.8,-71.4],[-38.8,-68.3],[-38.8,-65.2],[-38.8,-62.1],[-38.8,176.9],[-36.4,-72.0],[-36.4,-69.0],[-36.4,-66.0],[-36.4,-63.0],[-36.4,-60.0],[-36.4,-57.0],[-36.4,141.0],[-36.4,144.0],[-36.4,147.0],[-36.4,150.0],[-34.0,-69.7],[-34.0,-66.8],[-34.0,-63.9],[-34.0,-61.0],[-34.0,-58.1],[-34.0,-55.2],[-34.0,20.3],[-34.0,23.2],[-34.0,116.1],[-34.0,119.0],[-34.0,136.5],[-34.0,139.4],[-34.0,142.3],[-34.0,145.2],[-34.0,148.1],[-34.0,151.0],[-31.6,-69.4],[-31.6,-66.6],[-31.6,-63.8],[-31.6,-60.9],[-31.6,-58.1],[-31.6,-55.3],[-31.6,-52.4],[-31.6,18.4],[-31.6,21.3],[-31.6,24.1],[-31.6,26.9],[-31.6,117.6],[-31.6,120.5],[-31.6,123.3],[-31.6,126.1],[-31.6,129.0],[-31.6,131.8],[-31.6,134.6],[-31.6,137.5],[-31.6,140.3],[-31.6,143.1],[-31.6,146.0],[-31.6,148.8],[-31.6,151.7],[-29.2,-69.2],[-29.2,-66.5],[-29.2,-63.7],[-29.2,-60.9],[-29.2,-58.2],[-29.2,-55.4],[-29.2,-52.6],[-29.2,-49.8],[-29.2,19.4],[-29.2,22.2],[-29.2,24.9],[-29.2,27.7],[-29.2,30.5],[-29.2,116.3],[-29.2,119.1],[-29.2,121.8],[-29.2,124.6],[-29.2,127.4],[-29.2,130.2],[-29.2,132.9],[-29.2,135.7],[-29.2,138.5],[-29.2,141.2],[-29.2,144.0],[-29.2,146.8],[-29.2,149.5],[-29.2,152.3],[-26.8,-69.0],[-26.8,-66.3],[-26.8,-63.6],[-26.8,-60.9],[-26.8,-58.2],[-26.8,-55.5],[-26.8,-52.8],[-26.8,-50.1],[-26.8,17.6],[-26.8,20.3],[-26.8,23.0],[-26.8,25.7],[-26.8,28.4],[-26.8,31.1],[-26.8,115.0],[-26.8,117.7],[-26.8,120.5],[-26.8,123.2],[-26.8,125.9],[-26.8,128.6],[-26.8,131.3],[-26.8,134.0],[-26.8,136.7],[-26.8,139.4],[-26.8,142.1],[-26.8,144.8],[-26.8,147.5],[-26.8,150.2],[-26.8,152.9],[-24.4,-68.8],[-24.4,-66.2],[-24.4,-63.5],[-24.4,-60.9],[-24.4,-58.2],[-24.4,-55.6],[-24.4,-52.9],[-24.4,-50.3],[-24.4,-47.6],[-24.4,15.9],[-24.4,18.5],[-24.4,21.2],[-24.4,23.8],[-24.4,26.5],[-24.4,29.1],[-24.4,31.8],[-24.4,34.4],[-24.4,45.0],[-24.4,113.8],[-24.4,116.5],[-24.4,119.1],[-24.4,121.8],[-24.4,124.4],[-24.4,127.1],[-24.4,129.7],[-24.4,132.4],[-24.4,135.0],[-24.4,137.6],[-24.4,140.3],[-24.4,142.9],[-24.4,145.6],[-24.4,148.2],[-24.4,150.9],[-22.0,-68.6],[-22.0,-66.0],[-22.0,-63.5],[-22.0,-60.9],[-22.0,-58.3],[-22.0,-55.7],[-22.0,-53.1],[-22.0,-50.5],[-22.0,-47.9],[-22.0,-45.3],[-22.0,-42.7],[-22.0,14.2],[-22.0,16.8],[-22.0,19.4],[-22.0,22.0],[-22.0,24.6],[-22.0,27.2],[-22.0,29.8],[-22.0,32.4],[-22.0,35.0],[-22.0,45.3],[-22.0,47.9],[-22.0,115.3],[-22.0,117.8],[-22.0,120.4],[-22.0,123.0],[-22.0,125.6],[-22.0,128.2],[-22.0,130.8],[-22.0,133.4],[-22.0,136.0],[-22.0,138.6],[-22.0,141.2],[-22.0,143.7],[-22.0,146.3],[-22.0,148.9],[-19.6,-70.2],[-19.6,-67.7],[-19.6,-65.1],[-19.6,-62.6],[-19.6,-60.0],[-19.6,-57.4],[-19.6,-54.9],[-19.6,-52.3],[-19.6,-49.8],[-19.6,-47.2],[-19.6,-44.7],[-19.6,-42.1],[-19.6,14.0],[-19.6,16.6],[-19.6,19.1],[-19.6,21.7],[-19.6,24.3],[-19.6,26.8],[-19.6,29.4],[-19.6,31.9],[-19.6,34.5],[-19.6,44.7],[-19.6,47.2],[-19.6,121.3],[-19.6,123.8],[-19.6,126.4],[-19.6,128.9],[-19.6,131.5],[-19.6,134.0],[-19.6,136.6],[-19.6,139.1],[-19.6,141.7],[-19.6,144.3],[-19.6,146.8],[-17.2,-71.7],[-17.2,-69.2],[-17.2,-66.7],[-17.2,-64.2],[-17.2,-61.7],[-17.2,-59.2],[-17.2,-56.6],[-17.2,-54.1],[-17.2,-51.6],[-17.2,-49.1],[-17.2,-46.6],[-17.2,-44.1],[-17.2,-41.5],[-17.2,13.8],[-17.2,16.4],[-17.2,18.9],[-17.2,21.4],[-17.2,23.9],[-17.2,26.4],[-17.2,29.0],[-17.2,31.5],[-17.2,34.0],[-17.2,36.5],[-17.2,46.6],[-17.2,49.1],[-17.2,124.6],[-17.2,127.1],[-17.2,129.7],[-17.2,132.2],[-17.2,134.7],[-17.2,137.2],[-17.2,142.2],[-17.2,144.8],[-14.8,-75.7],[-14.8,-73.2],[-14.8,-70.8],[-14.8,-68.3],[-14.8,-65.8],[-14.8,-63.3],[-14.8,-60.8],[-14.8,-58.3],[-14.8,-55.9],[-14.8,-53.4],[-14.8,-50.9],[-14.8,-48.4],[-14.8,-45.9],[-14.8,-43.4],[-14.8,-41.0],[-14.8,13.7],[-14.8,16.1],[-14.8,18.6],[-14.8,21.1],[-14.8,23.6],[-14.8,26.1],[-14.8,28.6],[-14.8,31.0],[-14.8,33.5],[-14.8,36.0],[-14.8,38.5],[-14.8,48.4],[-14.8,125.4],[-14.8,127.9],[-14.8,130.3],[-14.8,132.8],[-14.8,135.3],[-14.8,142.8],[-12.4,-76.4],[-12.4,-74.0],[-12.4,-71.5],[-12.4,-69.0],[-12.4,-66.6],[-12.4,-64.1],[-12.4,-61.6],[-12.4,-59.2],[-12.4,-56.7],[-12.4,-54.2],[-12.4,-51.8],[-12.4,-49.3],[-12.4,-46.8],[-12.4,-44.4],[-12.4,-41.9],[-12.4,-39.5],[-12.4,14.8],[-12.4,17.3],[-12.4,19.7],[-12.4,22.2],[-12.4,24.7],[-12.4,27.1],[-12.4,29.6],[-12.4,32.1],[-12.4,34.5],[-12.4,37.0],[-12.4,39.5],[-12.4,49.3],[-12.4,133.2],[-12.4,135.6],[-12.4,143.0],[-10.0,-77.1],[-10.0,-74.7],[-10.0,-72.2],[-10.0,-69.8],[-10.0,-67.3],[-10.0,-64.9],[-10.0,-62.4],[-10.0,-60.0],[-10.0,-57.6],[-10.0,-55.1],[-10.0,-52.7],[-10.0,-50.2],[-10.0,-47.8],[-10.0,-45.3],[-10.0,-42.9],[-10.0,-40.4],[-10.0,-38.0],[-10.0,13.5],[-10.0,15.9],[-10.0,18.4],[-10.0,20.8],[-10.0,23.3],[-10.0,25.7],[-10.0,28.2],[-10.0,30.6],[-10.0,33.1],[-10.0,35.5],[-10.0,38.0],[-10.0,123.7],[-10.0,148.2],[-7.6,-77.8],[-7.6,-75.4],[-7.6,-73.0],[-7.6,-70.5],[-7.6,-68.1],[-7.6,-65.7],[-7.6,-63.2],[-7.6,-60.8],[-7.6,-58.4],[-7.6,-55.9],[-7.6,-53.5],[-7.6,-51.1],[-7.6,-48.6],[-7.6,-46.2],[-7.6,-43.8],[-7.6,-41.4],[-7.6,-38.9],[-7.6,-36.5],[-7.6,14.6],[-7.6,17.0],[-7.6,19.5],[-7.6,21.9],[-7.6,24.3],[-7.6,26.8],[-7.6,29.2],[-7.6,31.6],[-7.6,34.1],[-7.6,36.5],[-7.6,38.9],[-7.6,109.5],[-7.6,111.9],[-7.6,126.5],[-7.6,131.4],[-7.6,138.6],[-7.6,141.1],[-7.6,143.5],[-7.6,145.9],[-5.2,-80.9],[-5.2,-78.5],[-5.2,-76.1],[-5.2,-73.7],[-5.2,-71.3],[-5.2,-68.9],[-5.2,-66.4],[-5.2,-64.0],[-5.2,-61.6],[-5.2,-59.2],[-5.2,-56.8],[-5.2,-54.4],[-5.2,-51.9],[-5.2,-49.5],[-5.2,-47.1],[-5.2,-44.7],[-5.2,-42.3],[-5.2,-39.9],[-5.2,-37.4],[-5.2,13.3],[-5.2,15.7],[-5.2,18.1],[-5.2,20.5],[-5.2,23.0],[-5.2,25.4],[-5.2,27.8],[-5.2,30.2],[-5.2,32.6],[-5.2,35.0],[-5.2,37.4],[-5.2,39.9],[-5.2,105.1],[-5.2,119.6],[-5.2,122.0],[-5.2,138.9],[-5.2,141.3],[-5.2,143.8],[-2.8,-78.5],[-2.8,-76.1],[-2.8,-73.7],[-2.8,-71.3],[-2.8,-68.9],[-2.8,-66.4],[-2.8,-64.0],[-2.8,-61.6],[-2.8,-59.2],[-2.8,-56.8],[-2.8,-54.4],[-2.8,-51.9],[-2.8,-49.5],[-2.8,-47.1],[-2.8,-44.7],[-2.8,-42.3],[-2.8,10.9],[-2.8,13.3],[-2.8,15.7],[-2.8,18.1],[-2.8,20.5],[-2.8,23.0],[-2.8,25.4],[-2.8,27.8],[-2.8,30.2],[-2.8,32.6],[-2.8,35.0],[-2.8,37.4],[-2.8,39.9],[-2.8,102.7],[-2.8,105.1],[-2.8,112.3],[-2.8,114.8],[-2.8,119.6],[-2.8,122.0],[-2.8,134.1],[-2.8,136.5],[-2.8,138.9],[-2.8,141.3],[-2.8,151.0],[-0.4,-78.5],[-0.4,-76.1],[-0.4,-73.7],[-0.4,-71.3],[-0.4,-68.9],[-0.4,-66.4],[-0.4,-64.0],[-0.4,-61.6],[-0.4,-59.2],[-0.4,-56.8],[-0.4,-54.4],[-0.4,-51.9],[-0.4,-49.5],[-0.4,10.9],[-0.4,13.3],[-0.4,15.7],[-0.4,18.1],[-0.4,20.5],[-0.4,23.0],[-0.4,25.4],[-0.4,27.8],[-0.4,30.2],[-0.4,32.6],[-0.4,35.0],[-0.4,37.4],[-0.4,39.9],[-0.4,42.3],[-0.4,100.3],[-0.4,102.7],[-0.4,109.9],[-0.4,112.3],[-0.4,114.8],[-0.4,117.2],[-0.4,122.0],[2.0,-78.5],[2.0,-76.1],[2.0,-73.7],[2.0,-71.3],[2.0,-68.9],[2.0,-66.4],[2.0,-64.0],[2.0,-61.6],[2.0,-59.2],[2.0,-56.8],[2.0,-54.4],[2.0,-51.9],[2.0,10.9],[2.0,13.3],[2.0,15.7],[2.0,18.1],[2.0,20.5],[2.0,23.0],[2.0,25.4],[2.0,27.8],[2.0,30.2],[2.0,32.6],[2.0,35.0],[2.0,37.4],[2.0,39.9],[2.0,42.3],[2.0,44.7],[2.0,100.3],[2.0,102.7],[2.0,112.3],[2.0,114.8],[2.0,117.2],[4.4,-76.1],[4.4,-73.7],[4.4,-71.3],[4.4,-68.9],[4.4,-66.4],[4.4,-64.0],[4.4,-61.6],[4.4,-59.2],[4.4,-56.8],[4.4,-54.4],[4.4,-51.9],[4.4,6.0],[4.4,10.9],[4.4,13.3],[4.4,15.7],[4.4,18.1],[4.4,20.5],[4.4,23.0],[4.4,25.4],[4.4,27.8],[4.4,30.2],[4.4,32.6],[4.4,35.0],[4.4,37.4],[4.4,39.9],[4.4,42.3],[4.4,44.7],[4.4,47.1],[4.4,97.9],[4.4,102.7],[4.4,114.8],[4.4,117.2],[4.4,126.8],[6.8,-75.4],[6.8,-73.0],[6.8,-70.5],[6.8,-68.1],[6.8,-65.7],[6.8,-63.2],[6.8,-60.8],[6.8,-58.4],[6.8,-9.7],[6.8,-7.3],[6.8,-4.9],[6.8,-2.4],[6.8,0.0],[6.8,2.4],[6.8,4.9],[6.8,7.3],[6.8,9.7],[6.8,12.2],[6.8,14.6],[6.8,17.0],[6.8,19.5],[6.8,21.9],[6.8,24.3],[6.8,26.8],[6.8,29.2],[6.8,31.6],[6.8,34.1],[6.8,36.5],[6.8,38.9],[6.8,41.4],[6.8,43.8],[6.8,46.2],[6.8,48.6],[6.8,80.3],[6.8,116.8],[6.8,124.1],[9.2,-82.7],[9.2,-75.4],[9.2,-73.0],[9.2,-70.5],[9.2,-68.1],[9.2,-65.7],[9.2,-63.2],[9.2,-60.8],[9.2,-12.2],[9.2,-9.7],[9.2,-7.3],[9.2,-4.9],[9.2,-2.4],[9.2,0.0],[9.2,2.4],[9.2,4.9],[9.2,7.3],[9.2,9.7],[9.2,12.2],[9.2,14.6],[9.2,17.0],[9.2,19.5],[9.2,21.9],[9.2,24.3],[9.2,26.8],[9.2,29.2],[9.2,31.6],[9.2,34.1],[9.2,36.5],[9.2,38.9],[9.2,41.4],[9.2,43.8],[9.2,46.2],[9.2,48.6],[9.2,77.8],[9.2,80.3],[9.2,99.7],[11.6,-86.3],[11.6,-83.8],[11.6,-14.8],[11.6,-12.3],[11.6,-9.9],[11.6,-7.4],[11.6,-4.9],[11.6,-2.5],[11.6,0.0],[11.6,2.5],[11.6,4.9],[11.6,7.4],[11.6,9.9],[11.6,12.3],[11.6,14.8],[11.6,17.3],[11.6,19.7],[11.6,22.2],[11.6,24.7],[11.6,27.1],[11.6,29.6],[11.6,32.1],[11.6,34.5],[11.6,37.0],[11.6,39.5],[11.6,41.9],[11.6,76.4],[11.6,78.9],[11.6,103.6],[11.6,106.0],[11.6,108.5],[14.0,-90.6],[14.0,-88.1],[14.0,-85.7],[14.0,-16.1],[14.0,-13.7],[14.0,-11.2],[14.0,-8.7],[14.0,-6.2],[14.0,-3.7],[14.0,-1.2],[14.0,1.2],[14.0,3.7],[14.0,6.2],[14.0,8.7],[14.0,11.2],[14.0,13.7],[14.0,16.1],[14.0,18.6],[14.0,21.1],[14.0,23.6],[14.0,26.1],[14.0,28.6],[14.0,31.0],[14.0,33.5],[14.0,36.0],[14.0,38.5],[14.0,41.0],[14.0,43.4],[14.0,45.9],[14.0,75.7],[14.0,78.2],[14.0,98.1],[14.0,100.6],[14.0,103.0],[14.0,105.5],[14.0,108.0],[14.0,122.9],[16.4,-96.9],[16.4,-94.4],[16.4,-91.9],[16.4,-89.4],[16.4,-16.4],[16.4,-13.8],[16.4,-11.3],[16.4,-8.8],[16.4,-6.3],[16.4,-3.8],[16.4,-1.3],[16.4,1.3],[16.4,3.8],[16.4,6.3],[16.4,8.8],[16.4,11.3],[16.4,13.8],[16.4,16.4],[16.4,18.9],[16.4,21.4],[16.4,23.9],[16.4,26.4],[16.4,29.0],[16.4,31.5],[16.4,34.0],[16.4,36.5],[16.4,39.0],[16.4,44.1],[16.4,46.6],[16.4,49.1],[16.4,51.6],[16.4,74.3],[16.4,76.8],[16.4,79.3],[16.4,81.8],[16.4,94.4],[16.4,99.4],[16.4,102.0],[16.4,104.5],[16.4,107.0],[16.4,122.1],[18.8,-103.4],[18.8,-100.9],[18.8,-98.3],[18.8,-90.6],[18.8,-88.1],[18.8,-70.2],[18.8,-14.0],[18.8,-11.5],[18.8,-8.9],[18.8,-6.4],[18.8,-3.8],[18.8,-1.3],[18.8,1.3],[18.8,3.8],[18.8,6.4],[18.8,8.9],[18.8,11.5],[18.8,14.0],[18.8,16.6],[18.8,19.1],[18.8,21.7],[18.8,24.3],[18.8,26.8],[18.8,29.4],[18.8,31.9],[18.8,34.5],[18.8,37.0],[18.8,42.1],[18.8,44.7],[18.8,47.2],[18.8,49.8],[18.8,52.3],[18.8,54.9],[18.8,75.3],[18.8,77.9],[18.8,80.4],[18.8,83.0],[18.8,95.7],[18.8,98.3],[18.8,100.9],[18.8,103.4],[21.2,-104.9],[21.2,-102.3],[21.2,-99.7],[21.2,-89.4],[21.2,-76.4],[21.2,-16.8],[21.2,-14.2],[21.2,-11.7],[21.2,-9.1],[21.2,-6.5],[21.2,-3.9],[21.2,-1.3],[21.2,1.3],[21.2,3.9],[21.2,6.5],[21.2,9.1],[21.2,11.7],[21.2,14.2],[21.2,16.8],[21.2,19.4],[21.2,22.0],[21.2,24.6],[21.2,27.2],[21.2,29.8],[21.2,32.4],[21.2,35.0],[21.2,40.1],[21.2,42.7],[21.2,45.3],[21.2,47.9],[21.2,50.5],[21.2,53.1],[21.2,55.7],[21.2,58.3],[21.2,71.2],[21.2,73.8],[21.2,76.4],[21.2,79.0],[21.2,81.6],[21.2,84.2],[21.2,86.8],[21.2,94.5],[21.2,97.1],[21.2,99.7],[21.2,102.3],[21.2,104.9],[21.2,107.5],[21.2,110.1],[23.6,-106.4],[23.6,-103.8],[23.6,-101.2],[23.6,-98.5],[23.6,-14.5],[23.6,-11.8],[23.6,-9.2],[23.6,-6.6],[23.6,-3.9],[23.6,-1.3],[23.6,1.3],[23.6,3.9],[23.6,6.6],[23.6,9.2],[23.6,11.8],[23.6,14.5],[23.6,17.1],[23.6,19.7],[23.6,22.3],[23.6,25.0],[23.6,27.6],[23.6,30.2],[23.6,32.8],[23.6,35.5],[23.6,40.7],[23.6,43.4],[23.6,46.0],[23.6,48.6],[23.6,51.2],[23.6,53.9],[23.6,56.5],[23.6,69.6],[23.6,72.3],[23.6,74.9],[23.6,77.5],[23.6,80.1],[23.6,82.8],[23.6,85.4],[23.6,88.0],[23.6,90.7],[23.6,93.3],[23.6,95.9],[23.6,98.5],[23.6,101.2],[23.6,103.8],[23.6,106.4],[23.6,109.1],[23.6,111.7],[23.6,114.3],[23.6,116.9],[26.0,-107.5],[26.0,-104.8],[26.0,-102.1],[26.0,-99.4],[26.0,-80.6],[26.0,-13.4],[26.0,-10.7],[26.0,-8.1],[26.0,-5.4],[26.0,-2.7],[26.0,0.0],[26.0,2.7],[26.0,5.4],[26.0,8.1],[26.0,10.7],[26.0,13.4],[26.0,16.1],[26.0,18.8],[26.0,21.5],[26.0,24.2],[26.0,26.9],[26.0,29.6],[26.0,32.2],[26.0,37.6],[26.0,40.3],[26.0,43.0],[26.0,45.7],[26.0,48.4],[26.0,51.0],[26.0,56.4],[26.0,59.1],[26.0,61.8],[26.0,64.5],[26.0,67.2],[26.0,69.9],[26.0,72.5],[26.0,75.2],[26.0,77.9],[26.0,80.6],[26.0,83.3],[26.0,86.0],[26.0,88.7],[26.0,91.3],[26.0,94.0],[26.0,96.7],[26.0,99.4],[26.0,102.1],[26.0,104.8],[26.0,107.5],[26.0,110.1],[26.0,112.8],[26.0,115.5],[26.0,118.2],[28.4,-114.0],[28.4,-111.3],[28.4,-108.5],[28.4,-105.8],[28.4,-103.1],[28.4,-100.3],[28.4,-97.6],[28.4,-81.1],[28.4,-9.6],[28.4,-6.9],[28.4,-4.1],[28.4,-1.4],[28.4,1.4],[28.4,4.1],[28.4,6.9],[28.4,9.6],[28.4,12.4],[28.4,15.1],[28.4,17.9],[28.4,20.6],[28.4,23.4],[28.4,26.1],[28.4,28.9],[28.4,31.6],[28.4,34.4],[28.4,37.1],[28.4,39.8],[28.4,42.6],[28.4,45.3],[28.4,48.1],[28.4,53.6],[28.4,56.3],[28.4,59.1],[28.4,61.8],[28.4,64.6],[28.4,67.3],[28.4,70.1],[28.4,72.8],[28.4,75.6],[28.4,78.3],[28.4,81.1],[28.4,83.8],[28.4,86.6],[28.4,89.3],[28.4,92.1],[28.4,94.8],[28.4,97.6],[28.4,100.3],[28.4,103.1],[28.4,105.8],[28.4,108.5],[28.4,111.3],[28.4,114.0],[28.4,116.8],[28.4,119.5],[30.8,-115.3],[30.8,-112.5],[30.8,-109.7],[30.8,-106.9],[30.8,-104.1],[30.8,-101.2],[30.8,-98.4],[30.8,-95.6],[30.8,-92.8],[30.8,-90.0],[30.8,-87.2],[30.8,-84.4],[30.8,-81.6],[30.8,-8.4],[30.8,-5.6],[30.8,-2.8],[30.8,0.0],[30.8,2.8],[30.8,5.6],[30.8,8.4],[30.8,11.2],[30.8,14.1],[30.8,16.9],[30.8,22.5],[30.8,25.3],[30.8,28.1],[30.8,30.9],[30.8,33.8],[30.8,36.6],[30.8,39.4],[30.8,42.2],[30.8,45.0],[30.8,47.8],[30.8,50.6],[30.8,53.4],[30.8,56.2],[30.8,59.1],[30.8,61.9],[30.8,64.7],[30.8,67.5],[30.8,70.3],[30.8,73.1],[30.8,75.9],[30.8,78.8],[30.8,81.6],[30.8,84.4],[30.8,87.2],[30.8,90.0],[30.8,92.8],[30.8,95.6],[30.8,98.4],[30.8,101.2],[30.8,104.1],[30.8,106.9],[30.8,109.7],[30.8,112.5],[30.8,115.3],[30.8,118.1],[30.8,120.9],[33.2,-116.6],[33.2,-113.8],[33.2,-110.9],[33.2,-108.0],[33.2,-105.1],[33.2,-102.2],[33.2,-99.4],[33.2,-96.5],[33.2,-93.6],[33.2,-90.7],[33.2,-87.8],[33.2,-85.0],[33.2,-82.1],[33.2,-7.2],[33.2,-4.3],[33.2,-1.4],[33.2,1.4],[33.2,4.3],[33.2,7.2],[33.2,10.1],[33.2,36.0],[33.2,38.9],[33.2,41.8],[33.2,44.6],[33.2,47.5],[33.2,50.4],[33.2,53.3],[33.2,56.2],[33.2,59.0],[33.2,61.9],[33.2,64.8],[33.2,67.7],[33.2,70.6],[33.2,73.4],[33.2,76.3],[33.2,79.2],[33.2,82.1],[33.2,85.0],[33.2,87.8],[33.2,90.7],[33.2,93.6],[33.2,96.5],[33.2,99.4],[33.2,102.2],[33.2,105.1],[33.2,108.0],[33.2,110.9],[33.2,113.8],[33.2,116.6],[33.2,119.5],[33.2,131.0],[35.6,-120.5],[35.6,-117.5],[35.6,-114.5],[35.6,-111.6],[35.6,-108.6],[35.6,-105.6],[35.6,-102.6],[35.6,-99.7],[35.6,-96.7],[35.6,-93.7],[35.6,-90.7],[35.6,-87.8],[35.6,-84.8],[35.6,-81.8],[35.6,-78.8],[35.6,1.5],[35.6,4.5],[35.6,7.4],[35.6,10.4],[35.6,37.2],[35.6,40.2],[35.6,43.1],[35.6,46.1],[35.6,49.1],[35.6,52.1],[35.6,55.0],[35.6,58.0],[35.6,61.0],[35.6,64.0],[35.6,66.9],[35.6,69.9],[35.6,72.9],[35.6,75.9],[35.6,78.8],[35.6,81.8],[35.6,84.8],[35.6,87.8],[35.6,90.7],[35.6,93.7],[35.6,96.7],[35.6,99.7],[35.6,102.6],[35.6,105.6],[35.6,108.6],[35.6,111.6],[35.6,114.5],[35.6,117.5],[35.6,129.4],[35.6,138.3],[38.0,-122.0],[38.0,-119.0],[38.0,-115.9],[38.0,-112.9],[38.0,-109.8],[38.0,-106.8],[38.0,-103.7],[38.0,-100.7],[38.0,-97.6],[38.0,-94.6],[38.0,-91.5],[38.0,-88.5],[38.0,-85.4],[38.0,-82.4],[38.0,-79.3],[38.0,-6.1],[38.0,-3.1],[38.0,15.3],[38.0,21.4],[38.0,27.5],[38.0,30.5],[38.0,33.6],[38.0,36.6],[38.0,39.7],[38.0,42.7],[38.0,45.8],[38.0,48.8],[38.0,51.9],[38.0,54.9],[38.0,58.0],[38.0,61.0],[38.0,64.1],[38.0,67.1],[38.0,70.2],[38.0,73.2],[38.0,76.3],[38.0,79.3],[38.0,82.4],[38.0,85.4],[38.0,88.5],[38.0,91.5],[38.0,94.6],[38.0,97.6],[38.0,100.7],[38.0,103.7],[38.0,106.8],[38.0,109.8],[38.0,112.9],[38.0,115.9],[38.0,119.0],[38.0,128.1],[38.0,140.3],[40.4,-123.2],[40.4,-120.0],[40.4,-116.8],[40.4,-113.7],[40.4,-110.5],[40.4,-107.4],[40.4,-104.2],[40.4,-101.1],[40.4,-97.9],[40.4,-94.7],[40.4,-91.6],[40.4,-88.4],[40.4,-85.3],[40.4,-82.1],[40.4,-78.9],[40.4,-75.8],[40.4,-6.3],[40.4,-3.2],[40.4,0.0],[40.4,9.5],[40.4,15.8],[40.4,22.1],[40.4,31.6],[40.4,34.7],[40.4,37.9],[40.4,41.1],[40.4,44.2],[40.4,47.4],[40.4,50.5],[40.4,53.7],[40.4,56.8],[40.4,60.0],[40.4,63.2],[40.4,66.3],[40.4,69.5],[40.4,72.6],[40.4,75.8],[40.4,78.9],[40.4,82.1],[40.4,85.3],[40.4,88.4],[40.4,91.6],[40.4,94.7],[40.4,97.9],[40.4,101.1],[40.4,104.2],[40.4,107.4],[40.4,110.5],[40.4,113.7],[40.4,116.8],[40.4,120.0],[40.4,123.2],[40.4,126.3],[42.8,-124.4],[42.8,-121.1],[42.8,-117.8],[42.8,-114.5],[42.8,-111.3],[42.8,-108.0],[42.8,-104.7],[42.8,-101.5],[42.8,-98.2],[42.8,-94.9],[42.8,-91.6],[42.8,-88.4],[42.8,-85.1],[42.8,-81.8],[42.8,-78.5],[42.8,-75.3],[42.8,-72.0],[42.8,-6.5],[42.8,-3.3],[42.8,0.0],[42.8,13.1],[42.8,19.6],[42.8,22.9],[42.8,26.2],[42.8,42.5],[42.8,45.8],[42.8,49.1],[42.8,52.4],[42.8,55.6],[42.8,58.9],[42.8,62.2],[42.8,65.5],[42.8,68.7],[42.8,72.0],[42.8,75.3],[42.8,78.5],[42.8,81.8],[42.8,85.1],[42.8,88.4],[42.8,91.6],[42.8,94.9],[42.8,98.2],[42.8,101.5],[42.8,104.7],[42.8,108.0],[42.8,111.3],[42.8,114.5],[42.8,117.8],[42.8,121.1],[42.8,124.4],[42.8,127.6],[42.8,130.9],[42.8,140.7],[45.2,-121.7],[45.2,-118.3],[45.2,-114.9],[45.2,-111.4],[45.2,-108.0],[45.2,-104.6],[45.2,-101.1],[45.2,-97.7],[45.2,-94.3],[45.2,-90.9],[45.2,-87.4],[45.2,-84.0],[45.2,-80.6],[45.2,-77.1],[45.2,-73.7],[45.2,-70.3],[45.2,-66.9],[45.2,-63.4],[45.2,1.7],[45.2,5.1],[45.2,8.6],[45.2,12.0],[45.2,15.4],[45.2,18.9],[45.2,22.3],[45.2,25.7],[45.2,29.1],[45.2,36.0],[45.2,39.4],[45.2,42.9],[45.2,46.3],[45.2,49.7],[45.2,53.1],[45.2,56.6],[45.2,60.0],[45.2,63.4],[45.2,66.9],[45.2,70.3],[45.2,73.7],[45.2,77.1],[45.2,80.6],[45.2,84.0],[45.2,87.4],[45.2,90.9],[45.2,94.3],[45.2,97.7],[45.2,101.1],[45.2,104.6],[45.2,108.0],[45.2,111.4],[45.2,114.9],[45.2,118.3],[45.2,121.7],[45.2,125.1],[45.2,128.6],[45.2,132.0],[45.2,135.4],[45.2,142.3],[47.6,-119.4],[47.6,-115.8],[47.6,-112.3],[47.6,-108.7],[47.6,-105.1],[47.6,-101.6],[47.6,-98.0],[47.6,-94.5],[47.6,-90.9],[47.6,-87.3],[47.6,-83.8],[47.6,-80.2],[47.6,-76.6],[47.6,-73.1],[47.6,-69.5],[47.6,-65.9],[47.6,-58.8],[47.6,-1.8],[47.6,1.8],[47.6,5.3],[47.6,8.9],[47.6,12.5],[47.6,16.0],[47.6,19.6],[47.6,23.2],[47.6,26.7],[47.6,30.3],[47.6,33.9],[47.6,37.4],[47.6,41.0],[47.6,44.6],[47.6,48.1],[47.6,51.7],[47.6,55.2],[47.6,58.8],[47.6,62.4],[47.6,65.9],[47.6,69.5],[47.6,73.1],[47.6,76.6],[47.6,80.2],[47.6,83.8],[47.6,87.3],[47.6,90.9],[47.6,94.5],[47.6,98.0],[47.6,101.6],[47.6,105.1],[47.6,108.7],[47.6,112.3],[47.6,115.8],[47.6,119.4],[47.6,123.0],[47.6,126.5],[47.6,130.1],[47.6,133.7],[47.6,137.2],[50.0,-123.8],[50.0,-120.0],[50.0,-116.2],[50.0,-112.5],[50.0,-108.8],[50.0,-105.0],[50.0,-101.2],[50.0,-97.5],[50.0,-93.8],[50.0,-90.0],[50.0,-86.2],[50.0,-82.5],[50.0,-78.8],[50.0,-75.0],[50.0,-71.2],[50.0,-67.5],[50.0,-56.2],[50.0,3.8],[50.0,7.5],[50.0,11.2],[50.0,15.0],[50.0,18.8],[50.0,22.5],[50.0,26.2],[50.0,30.0],[50.0,33.8],[50.0,37.5],[50.0,41.2],[50.0,45.0],[50.0,48.8],[50.0,52.5],[50.0,56.2],[50.0,60.0],[50.0,63.8],[50.0,67.5],[50.0,71.2],[50.0,75.0],[50.0,78.8],[50.0,82.5],[50.0,86.2],[50.0,90.0],[50.0,93.8],[50.0,97.5],[50.0,101.2],[50.0,105.0],[50.0,108.8],[50.0,112.5],[50.0,116.2],[50.0,120.0],[50.0,123.8],[50.0,127.5],[50.0,131.2],[50.0,135.0],[50.0,138.8],[50.0,142.5],[52.4,-124.6],[52.4,-120.7],[52.4,-116.7],[52.4,-112.7],[52.4,-108.8],[52.4,-104.8],[52.4,-100.9],[52.4,-96.9],[52.4,-93.0],[52.4,-89.0],[52.4,-85.1],[52.4,-77.1],[52.4,-73.2],[52.4,-69.2],[52.4,-65.3],[52.4,-61.3],[52.4,-57.4],[52.4,-9.9],[52.4,-2.0],[52.4,5.9],[52.4,9.9],[52.4,13.8],[52.4,17.8],[52.4,21.8],[52.4,25.7],[52.4,29.7],[52.4,33.6],[52.4,37.6],[52.4,41.5],[52.4,45.5],[52.4,49.5],[52.4,53.4],[52.4,57.4],[52.4,61.3],[52.4,65.3],[52.4,69.2],[52.4,73.2],[52.4,77.1],[52.4,81.1],[52.4,85.1],[52.4,89.0],[52.4,93.0],[52.4,96.9],[52.4,100.9],[52.4,104.8],[52.4,108.8],[52.4,112.7],[52.4,116.7],[52.4,120.7],[52.4,124.6],[52.4,128.6],[52.4,132.5],[52.4,136.5],[52.4,140.4],[54.8,-129.8],[54.8,-125.6],[54.8,-121.4],[54.8,-117.2],[54.8,-113.0],[54.8,-108.8],[54.8,-104.7],[54.8,-100.5],[54.8,-96.3],[54.8,-92.1],[54.8,-87.9],[54.8,-83.7],[54.8,-75.3],[54.8,-71.2],[54.8,-67.0],[54.8,-62.8],[54.8,-8.4],[54.8,20.9],[54.8,25.1],[54.8,29.3],[54.8,33.5],[54.8,37.7],[54.8,41.9],[54.8,46.0],[54.8,50.2],[54.8,54.4],[54.8,58.6],[54.8,62.8],[54.8,67.0],[54.8,71.2],[54.8,75.3],[54.8,79.5],[54.8,83.7],[54.8,87.9],[54.8,92.1],[54.8,96.3],[54.8,100.5],[54.8,104.7],[54.8,108.8],[54.8,113.0],[54.8,117.2],[54.8,121.4],[54.8,125.6],[54.8,129.8],[54.8,134.0],[54.8,159.1],[57.2,-157.8],[57.2,-153.3],[57.2,-131.1],[57.2,-126.7],[57.2,-122.2],[57.2,-117.8],[57.2,-113.3],[57.2,-108.9],[57.2,-104.4],[57.2,-100.0],[57.2,-95.6],[57.2,-91.1],[57.2,-73.3],[57.2,-68.9],[57.2,-64.4],[57.2,-2.2],[57.2,15.6],[57.2,24.4],[57.2,28.9],[57.2,33.3],[57.2,37.8],[57.2,42.2],[57.2,46.7],[57.2,51.1],[57.2,55.6],[57.2,60.0],[57.2,64.4],[57.2,68.9],[57.2,73.3],[57.2,77.8],[57.2,82.2],[57.2,86.7],[57.2,91.1],[57.2,95.6],[57.2,100.0],[57.2,104.4],[57.2,108.9],[57.2,113.3],[57.2,117.8],[57.2,122.2],[57.2,126.7],[57.2,131.1],[57.2,135.6],[57.2,157.8],[57.2,162.2],[59.6,-160.8],[59.6,-156.0],[59.6,-136.8],[59.6,-132.0],[59.6,-127.2],[59.6,-122.4],[59.6,-117.6],[59.6,-112.8],[59.6,-108.0],[59.6,-103.2],[59.6,-98.4],[59.6,-74.4],[59.6,-69.6],[59.6,-64.8],[59.6,7.2],[59.6,12.0],[59.6,16.8],[59.6,31.2],[59.6,36.0],[59.6,40.8],[59.6,45.6],[59.6,50.4],[59.6,55.2],[59.6,60.0],[59.6,64.8],[59.6,69.6],[59.6,74.4],[59.6,79.2],[59.6,84.0],[59.6,88.8],[59.6,93.6],[59.6,98.4],[59.6,103.2],[59.6,108.0],[59.6,112.8],[59.6,117.6],[59.6,122.4],[59.6,127.2],[59.6,132.0],[59.6,136.8],[59.6,141.6],[59.6,146.4],[59.6,151.2],[62.0,-164.6],[62.0,-159.4],[62.0,-154.3],[62.0,-149.1],[62.0,-144.0],[62.0,-138.9],[62.0,-133.7],[62.0,-128.6],[62.0,-123.4],[62.0,-118.3],[62.0,-113.1],[62.0,-108.0],[62.0,-102.9],[62.0,-97.7],[62.0,-77.1],[62.0,-46.3],[62.0,5.1],[62.0,10.3],[62.0,15.4],[62.0,25.7],[62.0,30.9],[62.0,36.0],[62.0,41.1],[62.0,46.3],[62.0,51.4],[62.0,56.6],[62.0,61.7],[62.0,66.9],[62.0,72.0],[62.0,77.1],[62.0,82.3],[62.0,87.4],[62.0,92.6],[62.0,97.7],[62.0,102.9],[62.0,108.0],[62.0,113.1],[62.0,118.3],[62.0,123.4],[62.0,128.6],[62.0,133.7],[62.0,138.9],[62.0,144.0],[62.0,149.1],[62.0,154.3],[62.0,159.4],[62.0,164.6],[62.0,169.7],[62.0,174.9],[64.4,-157.5],[64.4,-151.9],[64.4,-146.2],[64.4,-140.6],[64.4,-135.0],[64.4,-129.4],[64.4,-123.8],[64.4,-118.1],[64.4,-112.5],[64.4,-106.9],[64.4,-101.2],[64.4,-95.6],[64.4,-90.0],[64.4,-84.4],[64.4,-73.1],[64.4,-67.5],[64.4,-50.6],[64.4,-45.0],[64.4,-16.9],[64.4,11.2],[64.4,16.9],[64.4,28.1],[64.4,33.8],[64.4,39.4],[64.4,45.0],[64.4,50.6],[64.4,56.2],[64.4,61.9],[64.4,67.5],[64.4,73.1],[64.4,78.8],[64.4,84.4],[64.4,90.0],[64.4,95.6],[64.4,101.2],[64.4,106.9],[64.4,112.5],[64.4,118.1],[64.4,123.8],[64.4,129.4],[64.4,135.0],[64.4,140.6],[64.4,146.2],[64.4,151.9],[64.4,157.5],[64.4,163.1],[64.4,168.8],[64.4,174.4],[66.8,-180.0],[66.8,-173.9],[66.8,-161.7],[66.8,-155.6],[66.8,-149.5],[66.8,-143.4],[66.8,-137.3],[66.8,-131.2],[66.8,-125.1],[66.8,-119.0],[66.8,-112.9],[66.8,-106.8],[66.8,-100.7],[66.8,-94.6],[66.8,-88.5],[66.8,-82.4],[66.8,-70.2],[66.8,-64.1],[66.8,-51.9],[66.8,-45.8],[66.8,-39.7],[66.8,15.3],[66.8,21.4],[66.8,27.5],[66.8,39.7],[66.8,45.8],[66.8,51.9],[66.8,58.0],[66.8,64.1],[66.8,70.2],[66.8,76.3],[66.8,82.4],[66.8,88.5],[66.8,94.6],[66.8,100.7],[66.8,106.8],[66.8,112.9],[66.8,119.0],[66.8,125.1],[66.8,131.2],[66.8,137.3],[66.8,143.4],[66.8,149.5],[66.8,155.6],[66.8,161.7],[66.8,167.8],[66.8,173.9],[69.2,-159.6],[69.2,-152.8],[69.2,-146.0],[69.2,-139.2],[69.2,-132.5],[69.2,-125.7],[69.2,-118.9],[69.2,-112.1],[69.2,-105.3],[69.2,-98.5],[69.2,-91.7],[69.2,-84.9],[69.2,-71.3],[69.2,-50.9],[69.2,-44.2],[69.2,-37.4],[69.2,-30.6],[69.2,17.0],[69.2,23.8],[69.2,30.6],[69.2,64.5],[69.2,71.3],[69.2,78.1],[69.2,84.9],[69.2,91.7],[69.2,98.5],[69.2,105.3],[69.2,112.1],[69.2,118.9],[69.2,125.7],[69.2,132.5],[69.2,139.2],[69.2,146.0],[69.2,152.8],[69.2,159.6],[69.2,166.4],[69.2,173.2],[71.6,-111.1],[71.6,-95.7],[71.6,-88.1],[71.6,-80.4],[71.6,-72.8],[71.6,-49.8],[71.6,-42.1],[71.6,-34.5],[71.6,-26.8],[71.6,80.4],[71.6,88.1],[71.6,95.7],[71.6,103.4],[71.6,111.1],[71.6,118.7],[71.6,126.4],[71.6,141.7],[71.6,149.4],[74.0,-118.5],[74.0,-48.3],[74.0,-39.5],[74.0,-30.7],[74.0,-22.0],[74.0,57.1],[74.0,92.2],[74.0,101.0],[74.0,136.1],[76.4,-97.7],[76.4,-66.9],[76.4,-56.6],[76.4,-46.3],[76.4,-36.0],[76.4,-25.7],[76.4,66.9],[76.4,108.0]], C=[["London", 51.5, -0.13, 565421], ["Melbourne", -37.8, 144.96, 479441], ["Quezon City", 14.68, 121.04, 464193], ["Los Angeles", 34.05, -118.24, 413971], ["Chicago", 41.88, -87.63, 387090], ["New York", 40.71, -74.0, 361183], ["Dallas", 32.78, -96.8, 324904], ["Brisbane", -27.47, 153.03, 311636], ["Atlanta", 33.75, -84.39, 277586], ["Houston", 29.76, -95.37, 268781], ["Denver", 39.74, -104.99, 261085], ["Philadelphia", 39.95, -75.17, 253007], ["Phoenix", 33.45, -112.07, 242476], ["Montreal", 45.5, -73.57, 236803], ["Charlotte", 35.23, -80.84, 232284], ["San Antonio", 29.42, -98.49, 221472], ["Jakarta", -6.2, 106.85, 218000], ["Sacramento", 38.58, -121.49, 208601], ["Minneapolis", 44.98, -93.27, 205485], ["Johannesburg", -26.2, 28.05, 202875], ["Portland", 45.52, -122.68, 196769], ["Mexico City", 19.43, -99.13, 192777], ["Perth", -31.95, 115.86, 190708], ["Bangkok", 13.76, 100.5, 187627], ["Las Vegas", 36.17, -115.14, 185267], ["Auckland", -36.85, 174.76, 183532], ["Rio de Janeiro", -22.91, -43.17, 182452], ["Kuala Lumpur", 3.14, 101.69, 181180], ["Dublin", 53.35, -6.26, 179934], ["Detroit", 42.33, -83.05, 174607], ["Miami", 25.76, -80.19, 173309], ["Sao Paulo", -23.55, -46.63, 684604], ["Sydney", -33.87, 151.21, 620014], ["Lagos", 6.52, 3.38, 300000], ["Toronto", 43.65, -79.38, 200000], ["Manila", 14.6, 120.98, 300000], ["Cebu", 10.32, 123.89, 150000], ["Singapore", 1.35, 103.82, 150000], ["Nairobi", -1.29, 36.82, 90000], ["Cape Town", -33.92, 18.42, 120000], ["Santiago", -33.45, -70.67, 110000], ["Bogota", 4.71, -74.07, 100000]];
+    var rot=20, tilt=-14, vel=0.08, drag=false, lx=0, ly=0, t0=performance.now(), maxL=700000;
+    function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);}
+    size(); window.addEventListener('resize',size);
+    var rad=Math.PI/180;
+    function proj(lat,lon,R,cx,cy){var la=lat*rad,lo=(lon+rot)*rad,tl=tilt*rad;
+      var x=Math.cos(la)*Math.sin(lo), y=Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+      var y2=y*Math.cos(tl)-z*Math.sin(tl), z2=y*Math.sin(tl)+z*Math.cos(tl);
+      return [cx+x*R, cy-y2*R, z2];}
+    function frame(now){
+      var w=cv.clientWidth,h=cv.clientHeight,R=Math.min(w,h)*0.42,cx=w/2,cy=h/2,t=(now-t0)/1000;
+      if(!drag){rot+=vel; vel+= (0.08-vel)*0.02;}
+      ctx.clearRect(0,0,w,h);
+      var g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R*1.05);g.addColorStop(0,'rgba(34,12,12,.9)');g.addColorStop(.7,'rgba(10,6,6,.92)');g.addColorStop(1,'rgba(60,12,12,.9)');
+      ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=g;ctx.fill();
+      ctx.lineWidth=1;ctx.strokeStyle='rgba(253,55,55,.35)';ctx.stroke();
+      var halo=ctx.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.25);halo.addColorStop(0,'rgba(253,55,55,.18)');halo.addColorStop(1,'rgba(253,55,55,0)');ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fillStyle=halo;ctx.fill();
+      for(var i=0;i<LAND.length;i++){var p=proj(LAND[i][0],LAND[i][1],R,cx,cy); if(p[2]<0) continue;
+        ctx.fillStyle='rgba(255,255,255,'+(0.1+p[2]*0.65).toFixed(3)+')'; ctx.fillRect(p[0]-1.1,p[1]-1.1,2.2,2.2);}
+      var lab=[];
+      for(var j=0;j<C.length;j++){var c=C[j],p2=proj(c[1],c[2],R,cx,cy); if(p2[2]<0.05) continue;
+        var s=2+Math.sqrt(c[3]/maxL)*5.5, ph=((t*0.6+j*0.37)%1);
+        ctx.beginPath();ctx.arc(p2[0],p2[1],s+ph*s*3.2,0,7);ctx.strokeStyle='rgba(253,55,55,'+((1-ph)*0.55*p2[2]).toFixed(3)+')';ctx.lineWidth=1.2;ctx.stroke();
+        ctx.beginPath();ctx.arc(p2[0],p2[1],s,0,7);ctx.fillStyle='rgba(253,55,55,'+(0.55+p2[2]*0.45).toFixed(3)+')';ctx.shadowColor='rgba(253,55,55,.9)';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
+        if(c[3]>=360000 && p2[2]>0.35) lab.push([p2[0],p2[1],c[0],c[3],p2[2]]);}
+      ctx.font='600 10px "Geist Mono", monospace';
+      lab.forEach(function(l){ctx.fillStyle='rgba(255,255,255,'+(l[4]*0.95).toFixed(2)+')';ctx.fillText(l[2].toUpperCase(),l[0]+10,l[1]-6);ctx.fillStyle='rgba(253,55,55,'+(l[4]).toFixed(2)+')';ctx.fillText((l[3]/1000).toFixed(0)+'K',l[0]+10,l[1]+7);});
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    function down(e){drag=true;var p=e.touches?e.touches[0]:e;lx=p.clientX;ly=p.clientY;}
+    function move(e){if(!drag)return;var p=e.touches?e.touches[0]:e,dx=p.clientX-lx,dy=p.clientY-ly;lx=p.clientX;ly=p.clientY;rot+=dx*0.35;vel=dx*0.35;tilt=Math.max(-40,Math.min(40,tilt+dy*0.2));}
+    function up(){drag=false;}
+    cv.addEventListener('mousedown',down);window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+    cv.addEventListener('touchstart',down,{passive:true});cv.addEventListener('touchmove',move,{passive:true});cv.addEventListener('touchend',up);
+  })();
+  // nav progress and parallax
+  (function(){var pr=document.querySelector('.navbar .prog'),ims=[].slice.call(document.querySelectorAll('[data-par]'));
+    function on(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;if(pr)pr.style.width=(sc/mx*100)+'%';
+      ims.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translate3d(0,'+(p*-60).toFixed(1)+'px,0) scale(1.04)';});}
+    window.addEventListener('scroll',on,{passive:true});on();})();
+
   // reveal
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll('.rv,.viz').forEach(function(el){io.observe(el);});
   // count up
-  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,t=+el.dataset.count,pre=el.dataset.pre||'',st=null;
-    function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/1200),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});},{threshold:.4});
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,t=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=+(el.dataset.dec||0),st=null;
+    function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/1200),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=pre+(dec?(t*(1-Math.pow(1-p,3))).toFixed(dec):v.toLocaleString('en-US'))+suf;if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});},{threshold:.4});
   document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
   // tooltips
   function tips(sel,tipId){var tip=document.getElementById(tipId);document.querySelectorAll(sel).forEach(function(g){
