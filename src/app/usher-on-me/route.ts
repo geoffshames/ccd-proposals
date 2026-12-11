@@ -501,7 +501,7 @@ const html = `<!DOCTYPE html>
   .ibreak p{font-family:var(--fh);text-transform:none;font-size:clamp(1.1rem,2vw,1.6rem);line-height:1.2;margin:16px 0 0;color:#eee;max-width:560px}
   .ibreak .mono{display:block;margin-bottom:14px}
   .sec-head{position:relative}
-  .sec-head .bignum{position:absolute;right:0;top:-6px;font-family:var(--fh);font-size:clamp(4.5rem,10vw,8.5rem);line-height:.8;overflow:visible;z-index:0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;letter-spacing:-.04em}
+  .sec-head .bignum{position:absolute;right:0;top:30px;font-family:var(--fh);font-size:clamp(4.5rem,10vw,8.5rem);line-height:.8;overflow:visible;z-index:0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;letter-spacing:-.04em}
   .stat,.ev,.gt,.pc,.co,.rm,.headline-fc>div,.sl,.fl,.mcard{background:linear-gradient(180deg,#171717 0%,#0d0d0d 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px -24px rgba(0,0,0,.9);transition:border-color .35s,transform .35s,box-shadow .35s}
   .stat:hover,.ev:hover,.gt:hover,.co:hover,.rm:hover,.headline-fc>div:hover{border-color:rgba(253,55,55,.45);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -20px rgba(253,55,55,.25)}
   .headline-fc .hf{background:linear-gradient(90deg,#fff,#ff8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
