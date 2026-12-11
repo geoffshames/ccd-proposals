@@ -564,6 +564,120 @@ const html = `<!DOCTYPE html>
   @keyframes siCube{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.55)}}
   @keyframes siNode{0%,70%,100%{fill:#050505}20%{fill:var(--accent)}}
   @media(prefers-reduced-motion:reduce){.bb-si *{animation:none!important}.si-draw{stroke-dashoffset:0}.si-clip,.si-pop{opacity:1}.grain{animation:none}}
+
+  /* ===== spacing system ===== */
+  :root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:104px}
+  .sec,.sec.wrap{padding-top:var(--s7);padding-bottom:0}
+  .ctx,.ctx.wrap{padding-top:var(--s6);padding-bottom:0}
+  .ibreak{margin-top:var(--s7)}
+  .ibreak + .sec{padding-top:var(--s7)}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(20px,3vw,48px);row-gap:10px;align-items:start;margin-bottom:var(--s5)}
+  .sec-head>*{grid-column:1}
+  .sec-head .row{margin:0}
+  .sec-head h2{margin:0}
+  .sec-head .desc{margin:0}
+  .sec-head .bignum{grid-column:2;grid-row:1 / span 3;position:static;align-self:center;top:auto;right:auto;font-size:clamp(4.5rem,9vw,8rem);line-height:.78;padding:6px 0 4px}
+  @media(max-width:640px){.sec-head{grid-template-columns:1fr}.sec-head .bignum{display:none}}
+  .sub-h{margin:var(--s6) 0 var(--s3)!important}
+  .sec-head + .sub-h{margin-top:0!important}
+  .cap2{margin:calc(var(--s2) * -1) 0 var(--s3)!important}
+  .statstrip,.react-momentum{gap:var(--s2);margin:0 0 var(--s5)}
+  .ev-grid,.ev-grid.three,.gates,.grid,.flow,.exp-r,.calc-out,.headline-fc,.svc{gap:var(--s2)}
+  .gates{margin-top:0}
+  .stat,.rm,.co{padding:var(--s3)}
+  .ev,.gt,.pc,.fl,.headline-fc>div{padding:var(--s4) var(--s4) var(--s4)!important}
+  .ev .evl{margin:10px 0 var(--s2)}
+  .ev h4,.gt h4{margin:0 0 10px}
+  .ev .so,.mig{margin-top:var(--s3)}
+  .finding{margin:var(--s5) 0 0;padding:var(--s3) var(--s4)}
+  .principles{margin:var(--s5) 0 0}
+  .pr{padding:var(--s3) var(--s4)}
+  .note,.tbl-note,.rule-line{margin-top:var(--s3)}
+  .ctx h2{margin-bottom:var(--s3)}
+  .ctx .lead{margin-bottom:var(--s4)}
+  .headline-fc{margin:0 0 var(--s4)}
+  .nowplay{margin:var(--s4) 0 0;gap:var(--s2)}
+  .np-l{padding:var(--s4)}
+  .two-board{gap:var(--s2)}
+  .two-board .board{padding:var(--s4);margin:0}
+  .board h3{margin-bottom:6px}
+  .board .cap{margin-bottom:var(--s3)}
+  .viz{padding:var(--s3) var(--s3) var(--s2)}
+  .legend{margin-top:var(--s2)}
+  .explorer{padding:var(--s4)}
+  .exp-tabs{margin-bottom:var(--s4)}
+  .calc{padding:var(--s4);margin-top:var(--s5)}
+  .calc .cd{margin-bottom:var(--s3)}
+  .calc-out{margin-top:var(--s3)}
+  .curve{margin-top:var(--s5)!important}
+  .curve-l{padding-top:var(--s2)}
+  .ladder{margin-top:var(--s4)}
+  .rung{padding:var(--s3) var(--s4)}
+  .splitbar{margin-bottom:var(--s3)}
+  .tablewrap{margin:0}
+  table.cal th,table.cal td{padding:14px 16px}
+  .wa-hero{padding:0 0 var(--s5)}
+  .wa-mark{margin:var(--s4) 0 var(--s4)}
+  .wa-block{padding-top:var(--s6)}
+  .wa-names{margin-top:var(--s3)}
+  .wa-k + .wa-names{margin-top:var(--s3)}
+  .wa-names + .wa-k{margin-top:var(--s5)!important}
+  .wa-services li{padding:var(--s3)}
+  .cta-wrap{margin-top:var(--s7)}
+  .cta-wrap .cta{padding:var(--s7) 28px}
+  footer,footer.wrap{margin-top:0;padding-top:var(--s4);padding-bottom:var(--s6)}
+  .ibreak .ib-in{bottom:clamp(32px,8vh,72px)}
+  @media(max-width:640px){
+    :root{--s4:24px;--s5:36px;--s6:52px;--s7:72px}
+    .ev,.gt,.pc,.fl,.headline-fc>div{padding:var(--s3)!important}
+    .two-board .board,.explorer,.calc,.np-l{padding:var(--s3)}
+    .cta-wrap .cta{padding:var(--s6) 16px}
+    table.cal th,table.cal td{padding:12px}
+  }
+
+  .sec-head .row{grid-column:1 / -1;grid-row:1}
+  .sec-head h2{grid-row:2}
+  .sec-head .desc{grid-row:3}
+  .sec-head .bignum{grid-row:2 / span 2;align-self:center;padding:14px 0 0}
+  .headline-fc .mono{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exp-r .co .n{font-size:clamp(1.05rem,1.5vw,1.3rem);white-space:nowrap}
+  .np-l{justify-content:flex-end}
+
+  .sec-head .sh-t{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:10px}
+  .sec-head .bignum{grid-row:2;grid-column:2;align-self:center;padding:0}
+  @media(max-width:640px){
+    .statstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat .n{font-size:1.45rem}
+    .stat .l,.co .l,.rm .rl{letter-spacing:.07em}
+    .statstrip.fc{grid-template-columns:1fr}
+    .statstrip.fc .stat .n{font-size:1.9rem}
+    .calc-out .co .n{font-size:1.25rem}
+    .ibreak{height:clamp(380px,70vh,560px)}
+    .ibreak .ib-n{font-size:clamp(2.6rem,12vw,4rem)}
+    .ibreak .ib-n em{display:block}
+    .ibreak .ib-in{left:16px;right:16px}
+    .tablewrap{overflow:visible;border:0;background:transparent}
+    table.cal{min-width:0;display:block}
+    table.cal thead{display:none}
+    table.cal tbody{display:flex;flex-direction:column;gap:10px}
+    table.cal tr{display:block;background:linear-gradient(180deg,#171717,#0d0d0d);border:1px solid var(--line-2);padding:14px 16px}
+    table.cal td{display:block;border:0;padding:3px 0!important;text-align:left!important;white-space:normal}
+    table.cal td.n{text-align:left!important;font-size:13px;color:var(--ink)}
+    table.cal td.n:empty{display:none}
+    table.cal tr.tot{border-color:rgba(253,55,55,.45)}
+    table.cal td:first-child{font-size:15px;margin-bottom:4px}
+  }
+
+  @media(max-width:640px){
+    table.cal td[data-l]:not(:first-child)::before{content:attr(data-l);display:inline-block;min-width:118px;font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary);margin-right:10px}
+    table.cal td .chk{vertical-align:middle}
+  }
+
+  @media(max-width:640px){
+    table.cal td[data-l]:not(:first-child):not(.n)::before{display:block;min-width:0;margin:6px 0 2px}
+    table.cal.needs td::before{display:none!important}
+    table.cal.needs td{color:var(--muted)}
+  }
 </style>
 </head>
 <body>
@@ -601,7 +715,7 @@ const html = `<!DOCTYPE html>
   </div></div>
 
   <section class="ctx wrap">
-    <h2>The plan at a glance</h2>
+    <div class="sh-t"><h2>The plan at a glance</h2>
     <p class="lead">"On Me" is Usher's first solo single in more than two years, and it lands the day before the R&amp;B Tour closes in Tampa. The audience is enormous and already listening: <b>47.6M Spotify listeners a month and about 2.5M YouTube channel views a day</b>, almost all of it on the catalog. Paid media makes sure that audience hears the new record first.</p>
     <div class="react-momentum" style="margin-top:8px">
       <div class="rm"><div class="rn" data-count="2000" data-pre="$">$2,000</div><span class="rl">YouTube, official video views</span></div>
@@ -610,9 +724,9 @@ const html = `<!DOCTYPE html>
       <div class="rm"><div class="rn"><span data-count="24">24</span> DAYS</div><span class="rl">Release week through the first week of January</span></div>
     </div>
     <div class="headline-fc">
-      <div><span class="mono dim">Projected paid video views</span><div class="hf">270K to 540K</div></div>
-      <div><span class="mono dim">Projected visits to Spotify and Apple Music</span><div class="hf">2,200 to 5,500</div></div>
-      <div><span class="mono dim">Projected impressions on Meta and TikTok</span><div class="hf">162K to 375K</div></div>
+      <div><span class="mono dim">Paid video views</span><div class="hf">270K to 540K</div></div>
+      <div><span class="mono dim">Streaming service visits</span><div class="hf">2,200 to 5,500</div></div>
+      <div><span class="mono dim">Meta and TikTok impressions</span><div class="hf">162K to 375K</div></div>
     </div>
     <div class="nowplay"><div class="np-l"><span class="mono accent">Now out</span><h3>ON ME 001</h3><p>The first visual in the On Me series, posted on Usher's channel at midnight. Every visual in the series becomes a cutdown in this plan the day it lands.</p></div>
       <div class="embed yt" id="emb"><button class="embed-btn" id="embBtn" type="button">&#9654; Play ON ME 001</button><span class="embed-meta">youtube.com/@Usher</span></div></div>
@@ -622,7 +736,7 @@ const html = `<!DOCTYPE html>
   <section class="sec wrap rv" id="why">
     <div class="sec-head"><span class="bignum" aria-hidden="true">01</span><div class="row"><span class="num">01</span><span class="ln"></span></div>
       <h2>The Opportunity</h2>
-      <p class="desc">Usher's audience is one of the biggest in R&amp;B. The catalog is what it plays.</p></div>
+      <p class="desc">Usher's audience is one of the biggest in R&amp;B. The catalog is what it plays.</p></div></div>
     <div class="statstrip">
       <div class="stat"><div class="n">47.6M</div><span class="l">Spotify monthly listeners</span></div>
       <div class="stat"><div class="n">15.8M</div><span class="l">Spotify followers, +947K since June</span></div>
@@ -645,8 +759,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="where">
     <div class="sec-head"><span class="bignum" aria-hidden="true">02</span><div class="row"><span class="num">02</span><span class="ln"></span></div>
-      <h2>Where The Listeners Are</h2>
-      <p class="desc">Spotify monthly listeners by country and city as of December 11, 2026, for the markets in this plan. This is what the regional budgets are built on.</p></div>
+      <div class="sh-t"><h2>Where The Listeners Are</h2>
+      <p class="desc">Spotify monthly listeners by country and city as of December 11, 2026, for the markets in this plan. This is what the regional budgets are built on.</p></div></div>
     <div class="grid two-board">
       <div class="board"><h3>Listeners by country</h3><p class="cap">Plan markets only. Germany (3.9M), Poland (1.9M), the Netherlands (1.1M) and France (1.0M) sit outside this flight.</p><div class="brow" data-reg="core"><div class="bl">United States</div><div class="bt"><div class="bf" style="width:100.0%"></div></div><div class="bv">14M</div></div>
 <div class="brow" data-reg="sea"><div class="bl">Philippines</div><div class="bt"><div class="bf" style="width:68.4%"></div></div><div class="bv">9.6M</div></div>
@@ -696,8 +810,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="youtube">
     <div class="sec-head"><span class="bignum" aria-hidden="true">03</span><div class="row"><span class="num">03</span><span class="ln"></span></div>
-      <h2>YouTube: $2,000</h2>
-      <p class="desc">Skippable in-stream ads that play the official video itself, so every paid view lands on the official upload. One campaign per region, each with its own cost-per-view ceiling.</p></div>
+      <div class="sh-t"><h2>YouTube: $2,000</h2>
+      <p class="desc">Skippable in-stream ads that play the official video itself, so every paid view lands on the official upload. One campaign per region, each with its own cost-per-view ceiling.</p></div></div>
     <div class="tablewrap"><table class="cal">
       <thead><tr><th>Region</th><th>Markets</th><th class="n">Budget</th><th class="n">Target CPV</th><th class="n">Paid views</th></tr></thead>
       <tbody><tr><td><b>Core English</b><span class="why">22.0M Spotify listeners across these six markets, and the chart and press markets that matter most to the release.</span></td><td>US, UK, Canada, Australia, New Zealand, Ireland</td><td class="n">$900</td><td class="n">$0.010 to $0.020</td><td class="n">45K to 90K</td></tr>
@@ -724,8 +838,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="social">
     <div class="sec-head"><span class="bignum" aria-hidden="true">04</span><div class="row"><span class="num">04</span><span class="ln"></span></div>
-      <h2>Meta + TikTok: $1,000</h2>
-      <p class="desc">Short vertical cuts that send people to <b>gamma-usher.lnk.to/OnMe</b> and on to Spotify and Apple Music. Two buckets per platform, Core and Growth, so each ad set has enough spend to learn.</p></div>
+      <div class="sh-t"><h2>Meta + TikTok: $1,000</h2>
+      <p class="desc">Short vertical cuts that send people to <b>gamma-usher.lnk.to/OnMe</b> and on to Spotify and Apple Music. Two buckets per platform, Core and Growth, so each ad set has enough spend to learn.</p></div></div>
     <div class="grid">
       <div class="pc feat"><span class="mono accent">Meta: $500</span><h3>Reels and Stories to the smart link</h3><p>9:16 cuts from the video and the ON ME 001 visual, run as partnership ads from Usher's Instagram where approved, optimized for landing page views on the smart link with the Meta pixel on it.</p>
         <ul><li>Core: US, UK, Canada, Australia, $300</li><li>Growth: Philippines, Brazil, South Africa, Nigeria, Mexico, Malaysia, $200</li><li>Retarget everyone who watched 50% of a Meta ad or visited the smart link</li></ul>
@@ -747,8 +861,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="pacing">
     <div class="sec-head"><span class="bignum" aria-hidden="true">05</span><div class="row"><span class="num">05</span><span class="ln"></span></div>
-      <h2>Pacing</h2>
-      <p class="desc">Heavy in release week, lighter over Christmas when retail spend drives US and UK ad prices up, and heavy again after the 26th when those prices fall.</p></div>
+      <div class="sh-t"><h2>Pacing</h2>
+      <p class="desc">Heavy in release week, lighter over Christmas when retail spend drives US and UK ad prices up, and heavy again after the 26th when those prices fall.</p></div></div>
     <h3 class="sub-h" style="margin-top:0">Spend by day</h3>
     <p class="cap2">Hover or tap any day for spend and running total.</p>
     <div class="viz"><svg viewBox="0 0 1000 262" class="dsvg" role="img" aria-label="Daily spend from December 12 to January 4"><g class="day pk" data-tip="Dec 12|Release week|$193 that day|$193 spent to date"><rect x="3.0" y="30.0" width="35.7" height="200.0"/><text x='20.8' y='252' text-anchor='middle' class='ax'>DEC 12</text></g><g class="day pk" data-tip="Dec 13|Release week|$193 that day|$386 spent to date"><rect x="44.7" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 14|Release week|$193 that day|$579 spent to date"><rect x="86.3" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 15|Release week|$193 that day|$771 spent to date"><rect x="128.0" y="30.0" width="35.7" height="200.0"/><text x='145.8' y='252' text-anchor='middle' class='ax'>DEC 15</text></g><g class="day pk" data-tip="Dec 16|Release week|$193 that day|$964 spent to date"><rect x="169.7" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 17|Release week|$193 that day|$1,157 spent to date"><rect x="211.3" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 18|Release week|$193 that day|$1,350 spent to date"><rect x="253.0" y="30.0" width="35.7" height="200.0"/><text x='270.8' y='252' text-anchor='middle' class='ax'>DEC 18</text></g><g class="day" data-tip="Dec 19|Holiday week|$64 that day|$1,414 spent to date"><rect x="294.7" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 20|Holiday week|$64 that day|$1,479 spent to date"><rect x="336.3" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 21|Holiday week|$64 that day|$1,543 spent to date"><rect x="378.0" y="163.3" width="35.7" height="66.7"/><text x='395.8' y='252' text-anchor='middle' class='ax'>DEC 21</text></g><g class="day" data-tip="Dec 22|Holiday week|$64 that day|$1,607 spent to date"><rect x="419.7" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 23|Holiday week|$64 that day|$1,671 spent to date"><rect x="461.3" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 24|Holiday week|$64 that day|$1,736 spent to date"><rect x="503.0" y="163.3" width="35.7" height="66.7"/><text x='520.8' y='252' text-anchor='middle' class='ax'>DEC 24</text></g><g class="day" data-tip="Dec 25|Holiday week|$64 that day|$1,800 spent to date"><rect x="544.7" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 26|Post-holiday|$120 that day|$1,920 spent to date"><rect x="586.3" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Dec 27|Post-holiday|$120 that day|$2,040 spent to date"><rect x="628.0" y="105.6" width="35.7" height="124.4"/><text x='645.8' y='252' text-anchor='middle' class='ax'>DEC 27</text></g><g class="day" data-tip="Dec 28|Post-holiday|$120 that day|$2,160 spent to date"><rect x="669.7" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Dec 29|Post-holiday|$120 that day|$2,280 spent to date"><rect x="711.3" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Dec 30|Post-holiday|$120 that day|$2,400 spent to date"><rect x="753.0" y="105.6" width="35.7" height="124.4"/><text x='770.8' y='252' text-anchor='middle' class='ax'>DEC 30</text></g><g class="day" data-tip="Dec 31|Post-holiday|$120 that day|$2,520 spent to date"><rect x="794.7" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Jan 1|Post-holiday|$120 that day|$2,640 spent to date"><rect x="836.3" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Jan 2|Post-holiday|$120 that day|$2,760 spent to date"><rect x="878.0" y="105.6" width="35.7" height="124.4"/><text x='895.8' y='252' text-anchor='middle' class='ax'>JAN 2</text></g><g class="day" data-tip="Jan 3|Post-holiday|$120 that day|$2,880 spent to date"><rect x="919.7" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Jan 4|Post-holiday|$120 that day|$3,000 spent to date"><rect x="961.3" y="105.6" width="35.7" height="124.4"/></g><line x1="0" y1="230" x2="1000" y2="230" class="gl"/></svg><div class="tip" id="tip2"></div></div>
@@ -769,9 +883,9 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="forecast">
     <div class="sec-head"><span class="bignum" aria-hidden="true">06</span><div class="row"><span class="num">06</span><span class="ln"></span></div>
-      <h2>Forecast</h2>
-      <p class="desc">Ranges built from 2026 platform benchmarks for each market and from Crowd Control's own Gamma flights this fall. Directional, not guaranteed.</p></div>
-    <div class="statstrip">
+      <div class="sh-t"><h2>Forecast</h2>
+      <p class="desc">Ranges built from 2026 platform benchmarks for each market and from Crowd Control's own Gamma flights this fall. Directional, not guaranteed.</p></div></div>
+    <div class="statstrip fc">
       <div class="stat"><div class="n">270K to 540K</div><span class="l">Paid YouTube views</span></div>
       <div class="stat"><div class="n">2,200 to 5,500</div><span class="l">Visits to Spotify and Apple Music</span></div>
       <div class="stat"><div class="n">6K to 28K</div><span class="l">Streams from those visitors in 30 days</span></div>
@@ -806,8 +920,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="proof">
     <div class="sec-head"><span class="bignum" aria-hidden="true">07</span><div class="row"><span class="num">07</span><span class="ln"></span></div>
-      <h2>Already Working For Gamma</h2>
-      <p class="desc">Crowd Control has run YouTube, Meta and TikTok on Gamma releases since October.</p></div>
+      <div class="sh-t"><h2>Already Working For Gamma</h2>
+      <p class="desc">Crowd Control has run YouTube, Meta and TikTok on Gamma releases since October.</p></div></div>
     <div class="ev-grid three">
       <div class="ev"><div class="evn">$0.003</div><span class="evl">Cost per view</span><h4>Mawelele, "Ngiyaz'fela"</h4><p><b>146,047 paid views in the first 32 hours</b> with a 52.5% view rate, on the official video across its South Africa and international campaigns.</p></div>
       <div class="ev"><div class="evn">2nd flight</div><span class="evl">Repeat booking</span><h4>Usimamane and Jacquees, "My Baby"</h4><p>Gamma's Africa team came straight back with a second YouTube flight across the US and South Africa, run on the artist's Vevo channel.</p></div>
@@ -819,8 +933,8 @@ const html = `<!DOCTYPE html>
   <div class="ibreak"><img src="/images/usher-on-me/mic.jpg" alt="" loading="lazy" data-par /><div class="ib-in rv"><span class="mono accent">The record</span><div class="ib-n">On <em>Me</em></div><p>His first solo single in more than two years, produced by Usher himself.</p></div></div>
   <section class="sec wrap rv" id="budget">
     <div class="sec-head"><span class="bignum" aria-hidden="true">08</span><div class="row"><span class="num">08</span><span class="ln"></span></div>
-      <h2>Budget</h2>
-      <p class="desc">All of the $3,000 goes to media. The fee sits on top.</p></div>
+      <div class="sh-t"><h2>Budget</h2>
+      <p class="desc">All of the $3,000 goes to media. The fee sits on top.</p></div></div>
     <div class="splitbar"><div style="flex:2000" class="s1"><span>YouTube $2,000</span></div><div style="flex:500" class="s2"><span>Meta $500</span></div><div style="flex:500" class="s3"><span>TikTok $500</span></div></div>
     <div class="tablewrap"><table class="cal">
       <thead><tr><th>Line</th><th>Detail</th><th class="n">Amount</th></tr></thead>
@@ -834,8 +948,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="reporting">
     <div class="sec-head"><span class="bignum" aria-hidden="true">09</span><div class="row"><span class="num">09</span><span class="ln"></span></div>
-      <h2>Reporting</h2>
-      <p class="desc">One live page for the Gamma team, refreshed daily.</p></div>
+      <div class="sh-t"><h2>Reporting</h2>
+      <p class="desc">One live page for the Gamma team, refreshed daily.</p></div></div>
     <div class="gates">
       <div class="gt"><span class="k">Daily</span><h4>Live report page</h4><p>Spend, views, view rate, cost per view and smart link visits by region and platform, on report.crowdcontroldigital.com.</p></div>
       <div class="gt"><span class="k">72 hours</span><h4>First read</h4><p>Which regions, lanes and cuts are cheapest, and where budget moves next.</p></div>
@@ -845,8 +959,8 @@ const html = `<!DOCTYPE html>
 
   <section class="sec wrap rv" id="needs">
     <div class="sec-head"><span class="bignum" aria-hidden="true">10</span><div class="row"><span class="num">10</span><span class="ln"></span></div>
-      <h2>What We Need</h2>
-      <p class="desc">Everything needed to have all campaigns live on December 12.</p></div>
+      <div class="sh-t"><h2>What We Need</h2>
+      <p class="desc">Everything needed to have all campaigns live on December 12.</p></div></div>
     <div class="tablewrap"><table class="cal needs">
       <thead><tr><th>Item</th><th>Why</th><th>Done</th></tr></thead>
       <tbody>
@@ -951,6 +1065,9 @@ const html = `<!DOCTYPE html>
     function on(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;if(pr)pr.style.width=(sc/mx*100)+'%';
       ims.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translate3d(0,'+(p*-60).toFixed(1)+'px,0) scale(1.04)';});}
     window.addEventListener('scroll',on,{passive:true});on();})();
+
+  document.querySelectorAll('table.cal').forEach(function(t){var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim();});
+    t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(td,i){if(hs[i]&&td.textContent.trim())td.setAttribute('data-l',hs[i]);});});});
 
   // reveal
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
