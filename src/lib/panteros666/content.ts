@@ -43,9 +43,9 @@ export const HERO = {
 export const MARQUEE = ["Pow", "Twizzy", "Move Fast", "Boom Boom", "Chasing Dreams", "Locomotiva", "Bomba", "Berlin '99", "Chaotic NRG", "Let UwU Go", "Baby F-16", "Clear", "100% Eurotrance", "DopamineWIFI"];
 
 export const SUMMARY = {
-  intro: "Panteros666 is having the best run of his career on the records and on the road: six of his eight most streamed releases came out in the last two years, 100% Eurotrance sold out in Paris and Toulouse, and his first Los Angeles headline is being set up now. The social presence has not caught up. Instagram has turned into a daily stream of recycled set clips that almost nobody sees, TikTok has never been built, paid has bought views rather than fans, and the people asking where to see him next are spread across two sign-up lists and a link page. The direction for 2027 puts the character in rooms a rave should never be in, answers the fans in public, and gathers the crew into one list ahead of the US dates.",
+  intro: "Panteros666 is having the best run of his career on the records and on the road: six of his eight most streamed releases came out in the last two years, 100% Eurotrance sold out in Paris and Toulouse, and his first Los Angeles headline is being set up now. The social presence has not caught up. Instagram is now testing twice a day off the grid, but with the same three sets each time, so the reach stalls, TikTok has never been built, paid has bought views rather than fans, and the people asking where to see him next are spread across two sign-up lists and a link page. The direction for 2027 puts the character in rooms a rave should never be in, answers the fans in public, and gathers the crew into one list ahead of the US dates.",
   items: [
-    { n: "01", to: "social", head: "A daily clip stream nobody sees", body: "Since November 1 the account has posted 75 Reels that do not appear on the grid, about two a day, recycling the same three sets with a new caption each time. Median: 1,482 views, 32 likes and no comments. His own grid videos over the past 18 months: 34,631 views, 1,507 likes and 68 comments." },
+    { n: "01", to: "social", head: "Off-grid Reels, the same three sets", body: "Since November 1 the account has posted 75 Reels off the grid, about two a day. Posting off the grid is the right instinct; what is being tested is not. Almost every one recycles Boiler Room Lyon, the HÖR room or the kitchen with a new caption, and the median is 1,482 views, 32 likes and no comments. His grid videos over the past 18 months: 34,631 views, 1,507 likes and 68 comments. Run as Trial Reels with new ideas, the same volume becomes a test bench for the grid." },
     { n: "02", to: "video", head: "The posts that travel are ideas, not footage", body: "A rave in a Paris bakery (205,451), a test of the POW effect on 10,000 ravers (293,528), German heat, French mullet in the HÖR room (146,515) and the Boiler Room ID tease (209,618). Each puts him in a new place or answers something fans asked for." },
     { n: "03", to: "artist", head: "355,041 listeners, 3,574 TikTok followers", body: "Spotify counts 99 monthly listeners for every TikTok follower and 5.7 for every Instagram follower. Two Boiler Room and HÖR sets have 698,573 views on other people's channels, against 22,800 subscribers on his own." },
     { n: "04", to: "social", head: "Paid bought views, not fans", body: "Eight promoted TikToks reached a median 44,950 plays at 0.6% engagement, against 6.9% for organic posts, and the account still has 3,574 followers. His Meta page has run 59 ads since February, almost all boosted posts for single shows." },
@@ -163,11 +163,11 @@ export const VOICE = [
 
 export const VOICE_NOTE = {
   strong: "The voice is warm, bilingual and funny.",
-  body: "On the grid it sounds like him: jokes, direct lines to fans, French and English mixed. The clip stream since November has its own voice, short lowercase lines like “be nice.”, “sorry clubs.” and “they deserve to know.”, posted twice a day under footage fans have already seen. It reads like a template, and the numbers say fans treat it like one.",
+  body: "On the grid it sounds like him: jokes, direct lines to fans, French and English mixed. The clip stream since November has its own voice, short lowercase lines like “be nice.”, “sorry clubs.” and “they deserve to know.”, posted twice a day over footage from the same three sets. It reads like a template, and the numbers say viewers treat it like one.",
 };
 
 export const CHANNELS = [
-  { name: "Instagram", handle: "@panteros666", followers: "62,793", last: "Dec 10, 2026", state: "Verified. 120 grid posts since June 2025, own grid videos at a 34,631 median. Since November 1, 75 more Reels that never reach the grid, at a 1,482 median." },
+  { name: "Instagram", handle: "@panteros666", followers: "62,793", last: "Dec 10, 2026", state: "Verified. 120 grid posts since June 2025, own grid videos at a 34,631 median. Since November 1, 75 more Reels posted off the grid, at a 1,482 median." },
   { name: "TikTok", handle: "@panteros666", followers: "3,574", last: "Dec 10, 2026", state: "171 videos and 31,100 likes in total. Organic median 1,380 plays over the last year; 12 posts in December so far, all set clips." },
   { name: "YouTube", handle: "@panteros666", followers: "22,800", last: "Nov 20, 2026", state: "144 videos and 6.19M lifetime views. The ATB 9PM remix (97,000) and Move Fast (74,000) lead the year; his biggest sets live on Boiler Room's and HÖR's channels." },
   { name: "Spotify", handle: "Panteros666", followers: "35,785", last: null, state: "355,041 monthly listeners. Latest release lalala (Around The World), October 9. Four shows listed, against seven on his link page." },
@@ -178,7 +178,7 @@ export const CADENCE = {
   ig: [2, 8, 4, 6, 8, 4, 5, 6, 4, 12, 13, 50, 31],
   tt: [1, 3, 12, 4, 8, 0, 5, 1, 4, 1, 11, 0, 12],
   ttPlays: [119020, 40049, 19285, 31139, 69972, 0, 32243, 55292, 20776, 40525, 43316, 1885, 1271],
-  note: "Instagram went from 4 to 13 posts a month to 50 in November and 31 in the first ten days of December. Median video views fell from 20,000 to 120,000 a month to 1,885 and then 1,271. The new volume is the clip stream: Reels that skip the grid, so followers rarely see them, and most of them repeat the same three sets.",
+  note: "Instagram went from 4 to 13 posts a month to 50 in November and 31 in the first ten days of December. Median video views fell from 20,000 to 120,000 a month to 1,885 and then 1,271. The new volume is the off-grid clip stream. Off-grid posting is a sound way to reach new people, but most of these repeat the same three sets, and the reach shows it.",
 };
 
 /** Instagram, own and collab grid videos since June 2025, median views by format. */
@@ -197,7 +197,7 @@ export const RELEASE = [
   { k: "Instagram, median comments", rel: 0, non: 68, fmt: "n" },
 ];
 
-export const RELEASE_NOTE = "The clip stream trails on every measure, and it is now the most common thing the account posts: 75 of the 81 Instagram posts since November 1.";
+export const RELEASE_NOTE = "The clip stream trails on every measure, and it is now the most common thing the account posts: 75 of the 81 Instagram posts since November 1. The fix is what goes into it, not the off-grid placement.";
 
 export const PAID = {
   organic: { er: 6.89, plays: 1380, n: 61 },
@@ -507,7 +507,7 @@ export const DIRECTION = {
     { k: "The Crew", b: "Fans in the kit, city requests, replies and duets, in English, French and Spanish. The crowd as the subject." },
   ],
   platforms: [
-    { k: "Instagram", r: "Home", b: "Four grid posts a week, no off-grid stream. One partner format a month as a collab post." },
+    { k: "Instagram", r: "Home", b: "Four grid posts a week, plus daily Trial Reels testing new ideas with non-followers; winners share to the grid automatically. One partner format a month as a collab post." },
     { k: "TikTok", r: "Discovery", b: "Five a week, native: Wrong Room cuts, ID answers, reply videos. Built as its own channel, not a mirror of Instagram." },
     { k: "YouTube", r: "The sets", b: "Full sets on his own channel with tracklists, a Wrong Room series in 16:9, and Shorts cut from both." },
     { k: "Fan pages", r: "The reach", b: "Instagram and TikTok pairs clipping every set and every ID daily, so the clip volume lives off the main feed and points back to it." },
@@ -519,7 +519,7 @@ export const DIRECTION = {
 export const PLAN = {
   intro: "A plan built on the 2027 calendar: the LA headline and Brussels in the new year, Ubbi Dubbi in April, the French spring dates and festival season, then the 100% Eurotrance tour in the fall.",
   phases: [
-    { k: "Foundation", when: "December 2026 to January 2027", items: ["The off-grid clip stream moves to fan pages; the main feed goes back to four grid posts a week", "One crew list: Laylo, the Komi form and the show sign-ups merged, by city", "panteros666.com as a real site with tour dates, tracklists and the sign-up, on one pixel", "Replies to every ID and city request in three languages", "TikTok run as its own channel from day one", "Brussels, Le Botanique, January 30, shot as content"] },
+    { k: "Foundation", when: "December 2026 to January 2027", items: ["The off-grid stream becomes Trial Reels: new bits, hooks and ID answers tested with non-followers, set to share to the grid when they perform; recycled set clips move to fan pages", "One crew list: Laylo, the Komi form and the show sign-ups merged, by city", "panteros666.com as a real site with tour dates, tracklists and the sign-up, on one pixel", "Replies to every ID and city request in three languages", "TikTok run as its own channel from day one", "Brussels, Le Botanique, January 30, shot as content"] },
     { k: "Wrong Room USA", when: "February to April 2027", items: ["LA headline on sale to the crew list first, then paid by city", "Wrong Room episodes shot in LA ahead of the date", "One American partner format before the show", "Ubbi Dubbi, April 24, cut within 24 hours for the main feed and the fan pages"] },
     { k: "The Crew", when: "May to August 2027", items: ["Les Grandes Locos (May 5) and Marseille (May 14) shot as content", "Team 666 kit drop to the list first", "The Classic series through festival season", "Paid behind organic winners, pointed at the list and the next ticket"] },
     { k: "100% on tour", when: "September to December 2027", items: ["100% Eurotrance A/V tour: every city announced to its list first", "Tracklist posts after every show", "Year-end recap and the 2028 plan"] },
@@ -573,7 +573,7 @@ export const WHY = {
 export const NEXT = {
   steps: [
     { h: "Confirm scope", b: "Social, fan pages and the list, plus tour paid for the US dates. We agree priorities and a start date." },
-    { h: "Foundation, December and January", b: "The clip stream moved to fan pages, one crew list, replies on every post, a real panteros666.com, and Brussels shot as content." },
+    { h: "Foundation, December and January", b: "Trial Reels testing new ideas daily, recycled clips on fan pages, one crew list, replies on every post, a real panteros666.com, and Brussels shot as content." },
     { h: "February: Wrong Room USA", b: "The series launches in LA ahead of the headline, with the list and paid ready to carry the on-sale." },
   ],
   need: ["Instagram, TikTok and YouTube access", "Meta Business Manager and TikTok Ads access", "Laylo and Komi access", "panteros666.com domain access", "Set and archive footage, Boiler Room and HÖR included", "Release and show calendar into 2027", "Label contacts at DopamineWIFI and Warner for collab posts"],
