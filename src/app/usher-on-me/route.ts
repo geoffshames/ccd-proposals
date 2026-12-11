@@ -410,6 +410,60 @@ const html = `<!DOCTYPE html>
   .names.sm{font-size:clamp(1rem,2vw,1.35rem);color:var(--muted)}
   .names{display:flex;flex-wrap:wrap;gap:10px}.names span{border:1px solid var(--line-2);background:var(--card-2);padding:8px 14px;line-height:1.1}.names.sm span{padding:7px 12px}
   .shell{opacity:1}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  .nowplay{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin:22px 0 0;align-items:stretch}
+  @media(max-width:860px){.nowplay{grid-template-columns:1fr}}
+  .np-l{background:var(--card);border:1px solid var(--line-2);border-left:2px solid var(--accent);padding:22px;display:flex;flex-direction:column;justify-content:center}
+  .np-l h3{font-size:2rem;margin:8px 0 10px}
+  .np-l p{color:var(--muted);font-size:15px;margin:0}
+  .embed.yt{aspect-ratio:16/9;min-height:0;margin:0;background:radial-gradient(80% 90% at 50% 50%,rgba(253,55,55,.18),#000 70%)}
+  .embed.yt iframe{width:100%;height:100%;max-width:none;position:absolute;inset:0}
+  .cap2{color:var(--muted);font-size:14px;margin:-6px 0 16px}
+  .viz{position:relative;background:var(--card-2);border:1px solid var(--line-2);padding:16px 12px 6px}
+  .viz svg{width:100%;height:auto;display:block}
+  @media(max-width:700px){.viz{overflow-x:auto}.viz svg{min-width:720px}}
+  .viz .gl{stroke:#232323;stroke-width:1}
+  .viz .ax{fill:rgba(255,255,255,.42);font-family:'Geist Mono',monospace;font-size:11px}
+  .viz .axl{fill:rgba(255,255,255,.5);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em}
+  .bub circle{stroke-width:1.5;transition:opacity .25s,stroke-width .2s;cursor:pointer}
+  .bub text{fill:#fff;font-family:'Geist Mono',monospace;font-size:11px;pointer-events:none}
+  .bub.r-core circle{fill:rgba(253,55,55,.85);stroke:#FD3737}
+  .bub.r-sea circle{fill:rgba(255,255,255,.85);stroke:#fff}
+  .bub.r-sea text{fill:#0a0a0a}
+  .bub.r-latam circle{fill:rgba(253,55,55,.25);stroke:#FD3737}
+  .bub.r-africa circle{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.7)}
+  .bub:hover circle{stroke-width:3}
+  .bsvg.dim .bub{opacity:.18}.bsvg.dim .bub.on{opacity:1}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 0;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .lg{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+  .lg.core{background:#FD3737}.lg.sea{background:#fff}.lg.latam{background:rgba(253,55,55,.3);border:1px solid #FD3737}.lg.africa{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.7)}
+  .tip{position:absolute;pointer-events:none;background:#0a0a0a;border:1px solid var(--accent);padding:10px 12px;font-size:13px;color:var(--ink);opacity:0;transition:opacity .15s;z-index:5;min-width:170px}
+  .tip b{display:block;font-family:var(--fh);text-transform:uppercase;font-size:15px;margin-bottom:3px}
+  .tip span{display:block;color:var(--muted);font-size:12.5px}
+  .day rect{fill:rgba(253,55,55,.45);transition:fill .2s;cursor:pointer}
+  .day.pk rect{fill:rgba(253,55,55,.9)}
+  .day:hover rect{fill:#fff}
+  .dsvg rect{transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .viz.in .dsvg rect{transform:scaleY(1)}
+  .explorer{background:var(--card-2);border:1px solid var(--line-2);padding:22px clamp(16px,3vw,28px)}
+  .exp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .exp-body{display:grid;grid-template-columns:1fr 1.3fr;gap:22px}
+  @media(max-width:860px){.exp-body{grid-template-columns:1fr}}
+  .exp-l h3{text-transform:none;font-size:1.25rem;letter-spacing:-.01em;margin:8px 0 8px;line-height:1.25}
+  .ecity{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .esr{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+  .esr b{color:var(--ink);font-family:'Geist Mono',monospace;font-weight:500;text-align:right}
+  .et{height:12px;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+  .ef{height:100%;background:var(--accent);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .ef.w{background:#fff}
+  .exp-r{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:600px){.exp-r{grid-template-columns:repeat(2,1fr)}.esr{grid-template-columns:110px 1fr 44px}}
+  .exp-r .co .n{font-size:1.35rem}
+  .brow.hl .bf{background:#fff}
+  .brow.hl .bl{color:var(--accent)}
+  .splitbar>div{transition:filter .2s}.splitbar>div:hover{filter:brightness(1.25)}
+
   table.cal td .why{white-space:normal}
 </style>
 </head>
@@ -442,20 +496,22 @@ const html = `<!DOCTYPE html>
     <h2>The plan at a glance</h2>
     <p class="lead">"On Me" is Usher's first solo single in more than two years, and it lands the day before the R&amp;B Tour closes in Tampa. The audience is enormous and already listening: <b>47.6M Spotify listeners a month and about 2.5M YouTube channel views a day</b>, almost all of it on the catalog. Paid media makes sure that audience hears the new record first.</p>
     <div class="react-momentum" style="margin-top:8px">
-      <div class="rm"><div class="rn">$2,000</div><span class="rl">YouTube, official video views</span></div>
-      <div class="rm"><div class="rn">$1,000</div><span class="rl">Meta and TikTok, streams and saves</span></div>
+      <div class="rm"><div class="rn" data-count="2000" data-pre="$">$2,000</div><span class="rl">YouTube, official video views</span></div>
+      <div class="rm"><div class="rn" data-count="1000" data-pre="$">$1,000</div><span class="rl">Meta and TikTok, streams and saves</span></div>
       <div class="rm"><div class="rn">4 REGIONS</div><span class="rl">Core English, Southeast Asia, Latin America, Africa</span></div>
-      <div class="rm"><div class="rn">24 DAYS</div><span class="rl">Release week through the first week of January</span></div>
+      <div class="rm"><div class="rn"><span data-count="24">24</span> DAYS</div><span class="rl">Release week through the first week of January</span></div>
     </div>
     <div class="headline-fc">
       <div><span class="mono dim">Projected paid video views</span><div class="hf">270K to 540K</div></div>
       <div><span class="mono dim">Projected visits to Spotify and Apple Music</span><div class="hf">2,200 to 5,500</div></div>
       <div><span class="mono dim">Projected impressions on Meta and TikTok</span><div class="hf">162K to 375K</div></div>
     </div>
+    <div class="nowplay"><div class="np-l"><span class="mono accent">Now out</span><h3>ON ME 001</h3><p>The first visual in the On Me series, posted on Usher's channel at midnight. Every visual in the series becomes a cutdown in this plan the day it lands.</p></div>
+      <div class="embed yt" id="emb"><button class="embed-btn" id="embBtn" type="button">&#9654; Play ON ME 001</button><span class="embed-meta">youtube.com/@Usher</span></div></div>
     <p class="rule-line"><b>How it is judged:</b> YouTube on cost per view and view rate on the official video. Meta and TikTok on cost per visit to Spotify or Apple Music from the On Me smart link, then on saves and listener growth in Spotify for Artists.</p>
   </section>
 
-  <section class="sec wrap" id="why">
+  <section class="sec wrap rv" id="why">
     <div class="sec-head"><div class="row"><span class="num">01</span><span class="ln"></span></div>
       <h2>The Opportunity</h2>
       <p class="desc">Usher's audience is one of the biggest in R&amp;B. The catalog is what it plays.</p></div>
@@ -477,26 +533,26 @@ const html = `<!DOCTYPE html>
     <div class="finding"><p>The job is not to find Usher an audience. It is to <b>route the people already streaming "Yeah!" and "U Got It Bad" to "On Me"</b>, market by market, at the lowest cost per view and per stream.</p></div>
   </section>
 
-  <section class="sec wrap" id="where">
+  <section class="sec wrap rv" id="where">
     <div class="sec-head"><div class="row"><span class="num">02</span><span class="ln"></span></div>
       <h2>Where The Listeners Are</h2>
       <p class="desc">Spotify monthly listeners by country and city as of December 11, 2026, for the markets in this plan. This is what the regional budgets are built on.</p></div>
     <div class="grid two-board">
-      <div class="board"><h3>Listeners by country</h3><p class="cap">Plan markets only. Germany (3.9M), Poland (1.9M), the Netherlands (1.1M) and France (1.0M) sit outside this flight.</p><div class="brow"><div class="bl">United States</div><div class="bt"><div class="bf" style="width:100.0%"></div></div><div class="bv">14M</div></div>
-<div class="brow"><div class="bl">Philippines</div><div class="bt"><div class="bf" style="width:68.4%"></div></div><div class="bv">9.6M</div></div>
-<div class="brow"><div class="bl">United Kingdom</div><div class="bt"><div class="bf" style="width:21.8%"></div></div><div class="bv">3.1M</div></div>
-<div class="brow"><div class="bl">Australia</div><div class="bt"><div class="bf" style="width:21.2%"></div></div><div class="bv">3M</div></div>
-<div class="brow"><div class="bl">Brazil</div><div class="bt"><div class="bf" style="width:18.4%"></div></div><div class="bv">2.6M</div></div>
-<div class="brow"><div class="bl">Malaysia</div><div class="bt"><div class="bf" style="width:8.9%"></div></div><div class="bv">1.2M</div></div>
-<div class="brow"><div class="bl">Canada</div><div class="bt"><div class="bf" style="width:8.2%"></div></div><div class="bv">1.1M</div></div>
-<div class="brow"><div class="bl">Indonesia</div><div class="bt"><div class="bf" style="width:7.9%"></div></div><div class="bv">1.1M</div></div>
-<div class="brow"><div class="bl">South Africa</div><div class="bt"><div class="bf" style="width:7.1%"></div></div><div class="bv">997K</div></div>
-<div class="brow"><div class="bl">Mexico</div><div class="bt"><div class="bf" style="width:6.1%"></div></div><div class="bv">858K</div></div>
-<div class="brow"><div class="bl">New Zealand</div><div class="bt"><div class="bf" style="width:3.0%"></div></div><div class="bv">426K</div></div>
-<div class="brow"><div class="bl">Ireland</div><div class="bt"><div class="bf" style="width:2.6%"></div></div><div class="bv">362K</div></div>
-<div class="brow"><div class="bl">Chile</div><div class="bt"><div class="bf" style="width:2.4%"></div></div><div class="bv">334K</div></div>
-<div class="brow"><div class="bl">Thailand</div><div class="bt"><div class="bf" style="width:1.8%"></div></div><div class="bv">249K</div></div>
-<div class="brow"><div class="bl">Singapore</div><div class="bt"><div class="bf" style="width:1.4%"></div></div><div class="bv">200K</div></div></div>
+      <div class="board"><h3>Listeners by country</h3><p class="cap">Plan markets only. Germany (3.9M), Poland (1.9M), the Netherlands (1.1M) and France (1.0M) sit outside this flight.</p><div class="brow" data-reg="core"><div class="bl">United States</div><div class="bt"><div class="bf" style="width:100.0%"></div></div><div class="bv">14M</div></div>
+<div class="brow" data-reg="sea"><div class="bl">Philippines</div><div class="bt"><div class="bf" style="width:68.4%"></div></div><div class="bv">9.6M</div></div>
+<div class="brow" data-reg="core"><div class="bl">United Kingdom</div><div class="bt"><div class="bf" style="width:21.8%"></div></div><div class="bv">3.1M</div></div>
+<div class="brow" data-reg="core"><div class="bl">Australia</div><div class="bt"><div class="bf" style="width:21.2%"></div></div><div class="bv">3M</div></div>
+<div class="brow" data-reg="latam"><div class="bl">Brazil</div><div class="bt"><div class="bf" style="width:18.4%"></div></div><div class="bv">2.6M</div></div>
+<div class="brow" data-reg="sea"><div class="bl">Malaysia</div><div class="bt"><div class="bf" style="width:8.9%"></div></div><div class="bv">1.2M</div></div>
+<div class="brow" data-reg="core"><div class="bl">Canada</div><div class="bt"><div class="bf" style="width:8.2%"></div></div><div class="bv">1.1M</div></div>
+<div class="brow" data-reg="sea"><div class="bl">Indonesia</div><div class="bt"><div class="bf" style="width:7.9%"></div></div><div class="bv">1.1M</div></div>
+<div class="brow" data-reg="africa"><div class="bl">South Africa</div><div class="bt"><div class="bf" style="width:7.1%"></div></div><div class="bv">997K</div></div>
+<div class="brow" data-reg="latam"><div class="bl">Mexico</div><div class="bt"><div class="bf" style="width:6.1%"></div></div><div class="bv">858K</div></div>
+<div class="brow" data-reg="core"><div class="bl">New Zealand</div><div class="bt"><div class="bf" style="width:3.0%"></div></div><div class="bv">426K</div></div>
+<div class="brow" data-reg="core"><div class="bl">Ireland</div><div class="bt"><div class="bf" style="width:2.6%"></div></div><div class="bv">362K</div></div>
+<div class="brow" data-reg="latam"><div class="bl">Chile</div><div class="bt"><div class="bf" style="width:2.4%"></div></div><div class="bv">334K</div></div>
+<div class="brow" data-reg="sea"><div class="bl">Thailand</div><div class="bt"><div class="bf" style="width:1.8%"></div></div><div class="bv">249K</div></div>
+<div class="brow" data-reg="sea"><div class="bl">Singapore</div><div class="bt"><div class="bf" style="width:1.4%"></div></div><div class="bv">200K</div></div></div>
       <div class="board"><h3>Top cities</h3><p class="cap">London, Melbourne and Quezon City all out-listen every US city.</p><div class="brow"><div class="bl">London<span class="bn">UK</span></div><div class="bt"><div class="bf" style="width:100.0%"></div></div><div class="bv">565K</div></div>
 <div class="brow"><div class="bl">Melbourne<span class="bn">AU</span></div><div class="bt"><div class="bf" style="width:84.8%"></div></div><div class="bv">479K</div></div>
 <div class="brow"><div class="bl">Quezon City<span class="bn">PH</span></div><div class="bt"><div class="bf" style="width:82.1%"></div></div><div class="bv">464K</div></div>
@@ -511,6 +567,13 @@ const html = `<!DOCTYPE html>
 <div class="brow"><div class="bl">Denver<span class="bn">US</span></div><div class="bt"><div class="bf" style="width:46.2%"></div></div><div class="bv">261K</div></div></div>
     </div>
     <div class="finding"><p><b>The Philippines is Usher's second-largest Spotify market at 9.6M listeners</b>, about two thirds the size of the US, and a YouTube view there costs roughly a fifth of a US view. Southeast Asia gets the second-largest share of the YouTube budget for that reason.</p></div>
+    <h3 class="sub-h">Where a dollar goes furthest</h3>
+    <p class="cap2">Each bubble is a plan market, sized by Spotify listeners. Higher means more YouTube views for every $100. Hover or tap a bubble.</p>
+    <div class="viz"><svg viewBox="0 0 1000 460" class="bsvg" role="img" aria-label="Spotify listeners against estimated YouTube views per 100 dollars by country"><line x1="122.9" y1="30" x2="122.9" y2="400" class="gl"/><text x="122.9" y="422" class="ax" text-anchor="middle">0.2M</text><line x1="291.5" y1="30" x2="291.5" y2="400" class="gl"/><text x="291.5" y="422" class="ax" text-anchor="middle">0.5M</text><line x1="419.0" y1="30" x2="419.0" y2="400" class="gl"/><text x="419.0" y="422" class="ax" text-anchor="middle">1M</text><line x1="546.5" y1="30" x2="546.5" y2="400" class="gl"/><text x="546.5" y="422" class="ax" text-anchor="middle">2M</text><line x1="715.0" y1="30" x2="715.0" y2="400" class="gl"/><text x="715.0" y="422" class="ax" text-anchor="middle">5M</text><line x1="842.5" y1="30" x2="842.5" y2="400" class="gl"/><text x="842.5" y="422" class="ax" text-anchor="middle">10M</text><line x1="70" y1="369.5" x2="970" y2="369.5" class="gl"/><text x="60" y="373.5" class="ax" text-anchor="end">5K</text><line x1="70" y1="274.8" x2="970" y2="274.8" class="gl"/><text x="60" y="278.8" class="ax" text-anchor="end">10K</text><line x1="70" y1="180.1" x2="970" y2="180.1" class="gl"/><text x="60" y="184.1" class="ax" text-anchor="end">20K</text><line x1="70" y1="54.9" x2="970" y2="54.9" class="gl"/><text x="60" y="58.9" class="ax" text-anchor="end">50K</text>
+<text x="535.0" y="448" class="axl" text-anchor="middle">SPOTIFY MONTHLY LISTENERS</text>
+<text transform="translate(18 215.0) rotate(-90)" class="axl" text-anchor="middle">YOUTUBE VIEWS PER $100</text>
+<g class="bub r-core" data-reg="core" data-tip="United States|14.0M listeners|about 5,600 views per $100"><circle cx="905.0" cy="355.1" r="40.0"/><text x="905.0" y="359.1" text-anchor="middle">US</text></g><g class="bub r-sea" data-reg="sea" data-tip="Philippines|9.6M listeners|about 50,000 views per $100"><circle cx="835.0" cy="54.9" r="34.1"/><text x="835.0" y="58.9" text-anchor="middle">PH</text></g><g class="bub r-core" data-reg="core" data-tip="United Kingdom|3.1M listeners|about 7,100 views per $100"><circle cx="625.1" cy="320.8" r="21.9"/><text x="625.1" y="324.8" text-anchor="middle">GB</text></g><g class="bub r-core" data-reg="core" data-tip="Australia|3.0M listeners|about 6,200 views per $100"><circle cx="619.4" cy="339.0" r="21.6"/><text x="619.4" y="343.0" text-anchor="middle">AU</text></g><g class="bub r-latam" data-reg="latam" data-tip="Brazil|2.6M listeners|about 25,000 views per $100"><circle cx="593.8" cy="149.6" r="20.6"/><text x="593.8" y="153.6" text-anchor="middle">BR</text></g><g class="bub r-sea" data-reg="sea" data-tip="Malaysia|1.2M listeners|about 33,300 views per $100"><circle cx="459.1" cy="110.3" r="16.1"/><text x="459.1" y="114.3" text-anchor="middle">MY</text></g><g class="bub r-core" data-reg="core" data-tip="Canada|1.1M listeners|about 7,700 views per $100"><circle cx="444.0" cy="310.7" r="15.7"/><text x="444.0" y="314.7" text-anchor="middle">CA</text></g><g class="bub r-sea" data-reg="sea" data-tip="Indonesia|1.1M listeners|about 40,000 views per $100"><circle cx="438.9" cy="85.4" r="15.6"/><text x="438.9" y="89.4" text-anchor="middle">ID</text></g><g class="bub r-africa" data-reg="africa" data-tip="South Africa|1.0M listeners|about 33,300 views per $100"><circle cx="418.3" cy="110.3" r="15.1"/><text x="418.3" y="114.3" text-anchor="middle">ZA</text></g><g class="bub r-latam" data-reg="latam" data-tip="Mexico|0.9M listeners|about 25,000 views per $100"><circle cx="390.7" cy="149.6" r="14.4"/><text x="390.7" y="153.6" text-anchor="middle">MX</text></g><g class="bub r-core" data-reg="core" data-tip="New Zealand|0.4M listeners|about 8,300 views per $100"><circle cx="261.9" cy="299.7" r="11.9"/><text x="261.9" y="303.7" text-anchor="middle">NZ</text></g><g class="bub r-core" data-reg="core" data-tip="Ireland|0.4M listeners|about 8,300 views per $100"><circle cx="232.2" cy="299.7" r="11.5"/><text x="232.2" y="303.7" text-anchor="middle">IE</text></g><g class="bub r-latam" data-reg="latam" data-tip="Chile|0.3M listeners|about 20,000 views per $100"><circle cx="217.0" cy="180.1" r="11.2"/><text x="217.0" y="184.1" text-anchor="middle">CL</text></g><g class="bub r-sea" data-reg="sea" data-tip="Thailand|0.2M listeners|about 33,300 views per $100"><circle cx="163.0" cy="110.3" r="10.5"/><text x="163.0" y="114.3" text-anchor="middle">TH</text></g><g class="bub r-sea" data-reg="sea" data-tip="Singapore|0.2M listeners|about 11,100 views per $100"><circle cx="123.0" cy="260.4" r="10.1"/><text x="123.0" y="264.4" text-anchor="middle">SG</text></g></svg><div class="tip" id="tip"></div></div>
+<div class="legend"><span><i class="lg core"></i>Core English</span><span><i class="lg sea"></i>Southeast Asia</span><span><i class="lg latam"></i>Latin America</span><span><i class="lg africa"></i>Africa</span></div>
     <h3 class="sub-h">Who follows him, platform by platform</h3>
     <div class="ev-grid three">
       <div class="ev"><span class="evl">YouTube</span><h4>Adults 25 to 34</h4><p><b>64% of the audience is 25 to 34</b>, 56% women. Subscribers are 46% US, 12.9% Brazil, 5.2% Philippines and 4.4% UK.</p><div class="so"><span class="ml">Targeting</span>18 to 44, weighted to 25 to 34</div></div>
@@ -519,7 +582,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="sec wrap" id="youtube">
+  <section class="sec wrap rv" id="youtube">
     <div class="sec-head"><div class="row"><span class="num">03</span><span class="ln"></span></div>
       <h2>YouTube: $2,000</h2>
       <p class="desc">Skippable in-stream ads that play the official video itself, so every paid view lands on the official upload. One campaign per region, each with its own cost-per-view ceiling.</p></div>
@@ -531,6 +594,11 @@ const html = `<!DOCTYPE html>
 <tr><td><b>Africa</b><span class="why">1.0M Spotify listeners in South Africa, plus his TikTok and Instagram following in South Africa and Nigeria.</span></td><td>South Africa, Nigeria, Kenya, Ghana</td><td class="n">$300</td><td class="n">$0.003 to $0.006</td><td class="n">50K to 100K</td></tr>
       <tr class="tot"><td>Total</td><td>Blended $0.0037 to $0.0074 per view</td><td class="n">$2,000</td><td class="n"></td><td class="n">270K to 540K</td></tr>
       </tbody></table></div>
+    <h3 class="sub-h">Explore the regions</h3>
+    <div class="explorer"><div class="exp-tabs" id="expTabs"><button class="chip active" data-r="core">Core English</button><button class="chip" data-r="sea">Southeast Asia</button><button class="chip" data-r="latam">Latin America</button><button class="chip" data-r="africa">Africa</button></div>
+<div class="exp-body"><div class="exp-l"><span class="mono accent" id="eName"></span><h3 id="eMk"></h3><p class="ecity" id="eCity"></p>
+<div class="eshare"><div class="esr"><span>Share of plan listeners</span><div class="et"><div class="ef" id="eLisBar"></div></div><b id="eLis"></b></div><div class="esr"><span>Share of total budget</span><div class="et"><div class="ef w" id="eBudBar"></div></div><b id="eBud"></b></div></div></div>
+<div class="exp-r"><div class="co"><div class="n" id="eL"></div><span class="l">Spotify listeners</span></div><div class="co"><div class="n" id="eY"></div><span class="l">YouTube budget</span></div><div class="co"><div class="n" id="eC"></div><span class="l">Target CPV</span></div><div class="co"><div class="n" id="eV"></div><span class="l">Paid views</span></div><div class="co"><div class="n" id="eS"></div><span class="l">Meta and TikTok budget</span></div><div class="co"><div class="n" id="eP"></div><span class="l">Views per $100</span></div></div></div></div>
     <h3 class="sub-h">Who sees it</h3>
     <div class="gates">
       <div class="gt"><span class="k">Lane 01</span><h4>Usher's own viewers</h4><p>People who have watched the channel in the last year. With <b>2.5M channel views a day</b>, this is the deepest and cheapest pool in the plan. Needs the official channel linked to our ad account.</p></div>
@@ -542,7 +610,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="sec wrap" id="social">
+  <section class="sec wrap rv" id="social">
     <div class="sec-head"><div class="row"><span class="num">04</span><span class="ln"></span></div>
       <h2>Meta + TikTok: $1,000</h2>
       <p class="desc">Short vertical cuts that send people to <b>gamma-usher.lnk.to/OnMe</b> and on to Spotify and Apple Music. Two buckets per platform, Core and Growth, so each ad set has enough spend to learn.</p></div>
@@ -565,11 +633,14 @@ const html = `<!DOCTYPE html>
       </tbody></table></div>
   </section>
 
-  <section class="sec wrap" id="pacing">
+  <section class="sec wrap rv" id="pacing">
     <div class="sec-head"><div class="row"><span class="num">05</span><span class="ln"></span></div>
       <h2>Pacing</h2>
       <p class="desc">Heavy in release week, lighter over Christmas when retail spend drives US and UK ad prices up, and heavy again after the 26th when those prices fall.</p></div>
-    <div class="curve" style="grid-template-columns:repeat(3,1fr)">
+    <h3 class="sub-h" style="margin-top:0">Spend by day</h3>
+    <p class="cap2">Hover or tap any day for spend and running total.</p>
+    <div class="viz"><svg viewBox="0 0 1000 262" class="dsvg" role="img" aria-label="Daily spend from December 12 to January 4"><g class="day pk" data-tip="Dec 12|Release week|$193 that day|$193 spent to date"><rect x="3.0" y="30.0" width="35.7" height="200.0"/><text x='20.8' y='252' text-anchor='middle' class='ax'>DEC 12</text></g><g class="day pk" data-tip="Dec 13|Release week|$193 that day|$386 spent to date"><rect x="44.7" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 14|Release week|$193 that day|$579 spent to date"><rect x="86.3" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 15|Release week|$193 that day|$771 spent to date"><rect x="128.0" y="30.0" width="35.7" height="200.0"/><text x='145.8' y='252' text-anchor='middle' class='ax'>DEC 15</text></g><g class="day pk" data-tip="Dec 16|Release week|$193 that day|$964 spent to date"><rect x="169.7" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 17|Release week|$193 that day|$1,157 spent to date"><rect x="211.3" y="30.0" width="35.7" height="200.0"/></g><g class="day pk" data-tip="Dec 18|Release week|$193 that day|$1,350 spent to date"><rect x="253.0" y="30.0" width="35.7" height="200.0"/><text x='270.8' y='252' text-anchor='middle' class='ax'>DEC 18</text></g><g class="day" data-tip="Dec 19|Holiday week|$64 that day|$1,414 spent to date"><rect x="294.7" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 20|Holiday week|$64 that day|$1,479 spent to date"><rect x="336.3" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 21|Holiday week|$64 that day|$1,543 spent to date"><rect x="378.0" y="163.3" width="35.7" height="66.7"/><text x='395.8' y='252' text-anchor='middle' class='ax'>DEC 21</text></g><g class="day" data-tip="Dec 22|Holiday week|$64 that day|$1,607 spent to date"><rect x="419.7" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 23|Holiday week|$64 that day|$1,671 spent to date"><rect x="461.3" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 24|Holiday week|$64 that day|$1,736 spent to date"><rect x="503.0" y="163.3" width="35.7" height="66.7"/><text x='520.8' y='252' text-anchor='middle' class='ax'>DEC 24</text></g><g class="day" data-tip="Dec 25|Holiday week|$64 that day|$1,800 spent to date"><rect x="544.7" y="163.3" width="35.7" height="66.7"/></g><g class="day" data-tip="Dec 26|Post-holiday|$120 that day|$1,920 spent to date"><rect x="586.3" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Dec 27|Post-holiday|$120 that day|$2,040 spent to date"><rect x="628.0" y="105.6" width="35.7" height="124.4"/><text x='645.8' y='252' text-anchor='middle' class='ax'>DEC 27</text></g><g class="day" data-tip="Dec 28|Post-holiday|$120 that day|$2,160 spent to date"><rect x="669.7" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Dec 29|Post-holiday|$120 that day|$2,280 spent to date"><rect x="711.3" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Dec 30|Post-holiday|$120 that day|$2,400 spent to date"><rect x="753.0" y="105.6" width="35.7" height="124.4"/><text x='770.8' y='252' text-anchor='middle' class='ax'>DEC 30</text></g><g class="day" data-tip="Dec 31|Post-holiday|$120 that day|$2,520 spent to date"><rect x="794.7" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Jan 1|Post-holiday|$120 that day|$2,640 spent to date"><rect x="836.3" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Jan 2|Post-holiday|$120 that day|$2,760 spent to date"><rect x="878.0" y="105.6" width="35.7" height="124.4"/><text x='895.8' y='252' text-anchor='middle' class='ax'>JAN 2</text></g><g class="day" data-tip="Jan 3|Post-holiday|$120 that day|$2,880 spent to date"><rect x="919.7" y="105.6" width="35.7" height="124.4"/></g><g class="day" data-tip="Jan 4|Post-holiday|$120 that day|$3,000 spent to date"><rect x="961.3" y="105.6" width="35.7" height="124.4"/></g><line x1="0" y1="230" x2="1000" y2="230" class="gl"/></svg><div class="tip" id="tip2"></div></div>
+    <div class="curve" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
       <div class="cb pk"><div class="amt accent">$1,350</div><div class="col" style="height:100%"></div></div>
       <div class="cb"><div class="amt">$450</div><div class="col" style="height:33%"></div></div>
       <div class="cb"><div class="amt">$1,200</div><div class="col" style="height:89%"></div></div>
@@ -584,7 +655,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="sec wrap" id="forecast">
+  <section class="sec wrap rv" id="forecast">
     <div class="sec-head"><div class="row"><span class="num">06</span><span class="ln"></span></div>
       <h2>Forecast</h2>
       <p class="desc">Ranges built from 2026 platform benchmarks for each market and from Crowd Control's own Gamma flights this fall. Directional, not guaranteed.</p></div>
@@ -621,7 +692,7 @@ const html = `<!DOCTYPE html>
       </tbody></table></div>
   </section>
 
-  <section class="sec wrap" id="proof">
+  <section class="sec wrap rv" id="proof">
     <div class="sec-head"><div class="row"><span class="num">07</span><span class="ln"></span></div>
       <h2>Already Working For Gamma</h2>
       <p class="desc">Crowd Control has run YouTube, Meta and TikTok on Gamma releases since October.</p></div>
@@ -632,7 +703,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="sec wrap" id="budget">
+  <section class="sec wrap rv" id="budget">
     <div class="sec-head"><div class="row"><span class="num">08</span><span class="ln"></span></div>
       <h2>Budget</h2>
       <p class="desc">All of the $3,000 goes to media. The fee sits on top.</p></div>
@@ -647,7 +718,7 @@ const html = `<!DOCTYPE html>
       </tbody></table></div>
   </section>
 
-  <section class="sec wrap" id="reporting">
+  <section class="sec wrap rv" id="reporting">
     <div class="sec-head"><div class="row"><span class="num">09</span><span class="ln"></span></div>
       <h2>Reporting</h2>
       <p class="desc">One live page for the Gamma team, refreshed daily.</p></div>
@@ -658,7 +729,7 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="sec wrap" id="needs">
+  <section class="sec wrap rv" id="needs">
     <div class="sec-head"><div class="row"><span class="num">10</span><span class="ln"></span></div>
       <h2>What We Need</h2>
       <p class="desc">Everything needed to have all campaigns live on December 12.</p></div>
@@ -675,7 +746,7 @@ const html = `<!DOCTYPE html>
       </tbody></table></div>
   </section>
 
-  <section class="sec wrap" id="about">
+  <section class="sec wrap rv" id="about">
     <div class="sec-head"><div class="row"><span class="num">11</span><span class="ln"></span></div>
       <h2>Crowd Control</h2>
       <p class="desc">A culture-first marketing agency for artists, labels, tours and the brands around them.</p></div>
@@ -720,6 +791,38 @@ const html = `<!DOCTYPE html>
   var rg=document.getElementById('cRange');
   rg.addEventListener('input',function(){calc(+rg.value);});
   calc(3000);
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv,.viz').forEach(function(el){io.observe(el);});
+  // count up
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,t=+el.dataset.count,pre=el.dataset.pre||'',st=null;
+    function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/1200),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});},{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
+  // tooltips
+  function tips(sel,tipId){var tip=document.getElementById(tipId);document.querySelectorAll(sel).forEach(function(g){
+    function show(ev){var p=g.dataset.tip.split('|');tip.innerHTML='<b>'+p[0]+'</b>'+p.slice(1).map(function(x){return '<span>'+x+'</span>';}).join('');
+      var box=tip.parentNode.getBoundingClientRect(),pt=ev.touches?ev.touches[0]:ev,x=pt.clientX-box.left+14,y=pt.clientY-box.top-10;
+      if(x>box.width-190)x=x-210;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;}
+    g.addEventListener('mousemove',show);g.addEventListener('touchstart',show,{passive:true});g.addEventListener('mouseleave',function(){tip.style.opacity=0;});});}
+  tips('.bub','tip');tips('.day','tip2');
+  // explorer
+  var R={"core": {"n": "Core English", "m": "US, UK, Canada, Australia, New Zealand, Ireland", "lis": 22.0, "yt": 900, "soc": 600, "cpv": "$0.010 to $0.020", "v": "45K to 90K", "c": "London 565K, Melbourne 479K, Los Angeles 414K, Chicago 387K, New York 361K"}, "sea": {"n": "Southeast Asia", "m": "Philippines, Malaysia, Indonesia, Singapore, Thailand", "lis": 12.4, "yt": 500, "soc": 200, "cpv": "$0.002 to $0.004", "v": "125K to 250K", "c": "Quezon City 464K, Jakarta 218K, Bangkok 188K, Kuala Lumpur 181K"}, "latam": {"n": "Latin America", "m": "Brazil, Mexico, Chile, Colombia", "lis": 3.8, "yt": 300, "soc": 100, "cpv": "$0.003 to $0.006", "v": "50K to 100K", "c": "Mexico City 193K, Rio de Janeiro 182K"}, "africa": {"n": "Africa", "m": "South Africa, Nigeria, Kenya, Ghana", "lis": 1.0, "yt": 300, "soc": 100, "cpv": "$0.003 to $0.006", "v": "50K to 100K", "c": "Johannesburg 203K on Spotify, Lagos his fifth-largest Instagram city"}},TOT=39.2;
+  function pick(k){var d=R[k];document.querySelectorAll('#expTabs .chip').forEach(function(c){c.classList.toggle('active',c.dataset.r===k);});
+    document.getElementById('eName').textContent=d.n;document.getElementById('eMk').textContent=d.m;document.getElementById('eCity').textContent='Top cities: '+d.c;
+    var ls=Math.round(d.lis/TOT*100),bs=Math.round((d.yt+d.soc)/3000*100);
+    document.getElementById('eLis').textContent=ls+'%';document.getElementById('eBud').textContent=bs+'%';
+    document.getElementById('eLisBar').style.width=ls+'%';document.getElementById('eBudBar').style.width=bs+'%';
+    document.getElementById('eL').textContent=d.lis+'M';document.getElementById('eY').textContent='$'+d.yt;document.getElementById('eC').textContent=d.cpv.replace(/ to /,' / ');
+    document.getElementById('eV').textContent=d.v;document.getElementById('eS').textContent='$'+d.soc;
+    var mid=d.cpv.match(/[\\d.]+/g);document.getElementById('eP').textContent=Math.round(100/((+mid[0]+ +mid[1])/2)/100)/10+'K';
+    var sv=document.querySelector('.bsvg');sv.classList.add('dim');document.querySelectorAll('.bub').forEach(function(b){b.classList.toggle('on',b.dataset.reg===k);});
+    document.querySelectorAll('.brow[data-reg]').forEach(function(b){b.classList.toggle('hl',b.dataset.reg===k);});}
+  document.querySelectorAll('#expTabs .chip').forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.r);});});
+  pick('core');document.querySelector('.bsvg').classList.remove('dim');document.querySelectorAll('.brow.hl').forEach(function(b){b.classList.remove('hl');});
+  document.querySelectorAll('.bub').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.reg);document.getElementById('expTabs').scrollIntoView({behavior:'smooth',block:'center'});});});
+  // embed
+  var eb=document.getElementById('embBtn');eb.addEventListener('click',function(){var e=document.getElementById('emb');e.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/v-8mHBSyCP4?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="ON ME 001"></iframe>';});
+
   document.querySelectorAll('.needs input[type=checkbox]').forEach(function(c,i){
     var key='ccd-usher-need-'+i;
     try{if(localStorage.getItem(key)==='1'){c.checked=true;c.closest('tr').classList.add('done');}}catch(e){}
