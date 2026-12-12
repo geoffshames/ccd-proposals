@@ -1,19 +1,18 @@
 "use client";
 
 /**
- * FKD UP! x AMC. Built like the film: a party that got out of hand, with the numbers to back it.
- * CCD palette only (black, white, red). Film footage stays in its own color; everything we draw is black, white and red.
+ * FKD UP! x AMC. One grade for everything: black, white and CCD red.
+ * Film footage plays in full color only when someone presses play.
  */
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import Lenis from "lenis";
 import s from "./fkd.module.css";
-import { burst, burstFrom, flash, Sticker, Chant, useHearts } from "./party";
 import {
   PASSWORD, NAV, GATE, HERO, FILM, CLIPS, clipSrc, clipPoster, CREDITS, CONTAINS, GAP, PULSE, AUD, IDEAS_HEAD, LEAD, IDEAS, IDEA_PHASES,
-  ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, type Idea,
+  ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, V5, type Idea, type Clip,
 } from "./content";
 import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
 
@@ -24,53 +23,76 @@ const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const usd = (n: number) => `$${fmt(n)}`;
 const noopSub = () => () => {};
 const V = "/fkd-up/v4";
+const G = `${V5}/g`;
+const WARN_TOTAL = CONTAINS.list.length;
+const WARN_ON_SCREEN = CLIPS.filter((c) => c.warn !== undefined).length;
 
-const PILE = [
-  "p_00_500", "p_07_1500", "p_19_2130", "p_02_560", "p_10_1600", "p_26_2980", "p_13_1840", "p_21_2170", "p_08_1545", "p_29_3110",
-  "p_03_600", "p_16_2010", "p_37_4220", "p_11_1620", "p_24_2700", "p_30_3170", "p_06_1380", "p_20_2150", "p_09_1570", "p_27_3010",
-  "p_01_515", "p_12_1640", "p_18_2110", "p_22_2190", "p_28_3040", "p_31_3410", "p_15_1960", "p_38_4790", "p_39_4810",
-];
+const OPENERS: Record<string, string> = {
+  film: `${G}/horn.jpg`,
+  gap: `${G}/flag.jpg`,
+  pulse: `${G}/chat.jpg`,
+  audience: `${G}/stream.jpg`,
+  ideas: `${G}/dolphin.jpg`,
+  rollout: `${G}/crowd.jpg`,
+  budget: `${G}/goblin.jpg`,
+  ask: `${G}/face.jpg`,
+};
 
-/* ------------------------------------------------------------------ basics */
+/* ------------------------------------------------------------------ shared state: the warning card */
+
+type Watch = { seen: Set<number>; play: (c: Clip) => void };
+const WatchCtx = createContext<Watch>({ seen: new Set(), play: () => {} });
+const useWatch = () => useContext(WatchCtx);
 
 function useReduced() {
   return useReducedMotion() ?? false;
 }
 
-function Reveal({ children, delay = 0, className, y = 28 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
+function Reveal({ children, delay = 0, className, y = 24 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
   const reduce = useReduced();
   return (
-    <motion.div className={className} initial={reduce ? false : { opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-8% 0px" }} transition={{ duration: 0.8, delay, ease: EASE }}>
+    <motion.div className={className} initial={reduce ? false : { opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-8% 0px" }} transition={{ duration: 0.9, delay, ease: EASE }}>
       {children}
     </motion.div>
   );
 }
 
-function Head({ n, label, title, body, stickers }: { n: string; label: string; title: string[]; body?: string[]; stickers?: ReactNode }) {
+/* ------------------------------------------------------------------ chapter opener */
+
+function Opener({ id, n, label, title, body }: { id: string; n: string; label: string; title: string[]; body?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReduced();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const sc = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1.04, 1.1]);
   return (
-    <header className={s.head} ref={ref}>
-      <Reveal>
-        <span className={s.headTag}>
-          <b>{n}</b>
-          {label}
-        </span>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h2 className={s.headTitle}>
-          <span>{title[0]}</span>
-          {title[1] && <em>{title[1]}</em>}
-        </h2>
-      </Reveal>
+    <>
+      <div className={s.opener} ref={ref}>
+        <motion.img src={OPENERS[id]} alt="" className={s.openerImg} style={reduce ? undefined : { y, scale: sc }} />
+        <div className={s.openerShade} aria-hidden="true" />
+        <div className={s.openerIn}>
+          <Reveal className={s.openerTag}>
+            <b>{n}</b>
+            <span>{label}</span>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h2 className={s.openerTitle}>
+              <span>{title[0]}</span>
+              {title[1] && <em>{title[1]}</em>}
+            </h2>
+          </Reveal>
+        </div>
+      </div>
       {body && body.length > 0 && (
-        <Reveal delay={0.1} className={s.headBody} >
-          {body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </Reveal>
+        <div className={s.wrap}>
+          <Reveal className={s.lede}>
+            {body.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </Reveal>
+        </div>
       )}
-      {stickers}
-    </header>
+    </>
   );
 }
 
@@ -79,14 +101,12 @@ function Head({ n, label, title, body, stickers }: { n: string; label: string; t
 function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   const [v, setV] = useState("");
   const [err, setErr] = useState(false);
-  const btn = useRef<HTMLButtonElement>(null);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (v.trim().toUpperCase() === PASSWORD) {
       try {
         sessionStorage.setItem(GATE_KEY, "1");
       } catch {}
-      burstFrom(btn.current, 160);
       onOpen();
     } else {
       setErr(true);
@@ -96,17 +116,16 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   };
   return (
     <div className={s.gate} data-open={open ? "" : undefined} aria-hidden={open}>
+      <img src={`${G}/reveal.jpg`} alt="" className={s.gateBg} />
       <div className={s.gateCard}>
         <span className={s.gateWarn}>{GATE.head}</span>
         <p>{GATE.body}</p>
         <form className={s.gateForm} onSubmit={submit} autoComplete="off" data-err={err ? "" : undefined}>
           <input type="password" placeholder="Password" aria-label="Password" value={v} onChange={(e) => setV(e.target.value)} />
-          <button type="submit" ref={btn}>
-            Enter the party
-          </button>
+          <button type="submit">Enter</button>
         </form>
         <span className={s.gateErr} data-show={err ? "" : undefined}>
-          Wrong password. You are not on the list.
+          Wrong password.
         </span>
       </div>
       <div className={s.gateFoot}>
@@ -122,40 +141,54 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
 function useActive() {
   const [active, setActive] = useState("");
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
-    NAV.forEach((n) => {
-      const el = document.getElementById(n.id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    const on = () => {
+      let cur = "";
+      for (const n of NAV) {
+        const el = document.getElementById(n.id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) cur = n.id;
+      }
+      setActive(cur);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, []);
   return active;
 }
 
 function TopBar({ active }: { active: string }) {
-  const [solid, setSolid] = useState(false);
-  useEffect(() => {
-    const on = () => setSolid(window.scrollY > 40);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+  const { seen } = useWatch();
+  const idx = NAV.findIndex((n) => n.id === active);
   return (
-    <header className={s.topbar} data-solid={solid ? "" : undefined}>
-      <a className={s.brand} href="#top" aria-label="Back to top">
-        <img src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control" />
-      </a>
-      <nav className={s.nav} aria-label="Sections">
-        {NAV.map((n) => (
-          <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? "true" : undefined}>
-            {n.label}
+    <>
+      <header className={s.topbar}>
+        <a className={s.brand} href="#top" aria-label="Back to top">
+          <img src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control" />
+        </a>
+        <div className={s.topRight}>
+          <a href="#warning" className={s.topWarn} data-on={seen.size > 0 ? "" : undefined}>
+            <span>Warnings verified</span>
+            <b>
+              {seen.size} of {WARN_TOTAL}
+            </b>
+          </a>
+          <span className={s.topChap} aria-hidden="true">
+            {idx >= 0 ? `${NAV[idx].label}` : "FKD UP!"}
+          </span>
+          <a className={s.navCta} href="#talk">
+            Talk To Us
+          </a>
+        </div>
+      </header>
+      <nav className={s.rail} aria-label="Chapters" data-show={idx >= 0 ? "" : undefined}>
+        {NAV.map((n, i) => (
+          <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? "true" : undefined} data-past={i < idx ? "" : undefined}>
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            <b>{n.label}</b>
           </a>
         ))}
       </nav>
-      <a className={s.navCta} href="#talk">
-        Talk To Us
-      </a>
-    </header>
+    </>
   );
 }
 
@@ -171,226 +204,246 @@ function Hero({ open }: { open: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReduced();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const sc = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   return (
     <section className={s.hero} id="top" ref={ref}>
-      <motion.div className={s.heroMedia} style={reduce ? undefined : { y, scale: sc }}>
-        <video src={HERO.reel} poster={HERO.poster} autoPlay muted loop playsInline preload="auto" />
+      <motion.div className={s.heroMedia} style={reduce ? undefined : { y }}>
+        <video className={s.g} src={HERO.reel} poster={HERO.poster} autoPlay muted loop playsInline preload="auto" />
       </motion.div>
-      <div className={s.heroStrobe} aria-hidden="true" />
       <div className={s.heroShade} aria-hidden="true" />
-      <div className={s.heroIn}>
-        <motion.span className={s.heroKicker} initial={{ opacity: 0 }} animate={open ? { opacity: 1 } : undefined} transition={{ delay: 0.3 }}>
+      <motion.div className={s.heroIn} style={reduce ? undefined : { opacity: fade }}>
+        <motion.span className={s.heroKicker} initial={{ opacity: 0 }} animate={open ? { opacity: 1 } : undefined} transition={{ delay: 0.3, duration: 1 }}>
           {HERO.kicker}
         </motion.span>
         <h1 className={s.heroTitle} aria-label="FKD UP!">
-          {["F", "K", "D", " ", "U", "P", "!"].map((c, i) => (
-            <motion.span key={i} initial={{ y: "110%", rotate: 8 }} animate={open ? { y: "0%", rotate: 0 } : undefined} transition={{ delay: 0.35 + i * 0.06, duration: 0.9, ease: EASE }}>
-              {c}
-            </motion.span>
+          {["FKD", "UP", "!"].map((c, i) => (
+            <span key={c} className={s.heroWordBox}>
+              <motion.span className={s.heroWord} data-bang={c === "!" ? "" : undefined} initial={{ y: "105%" }} animate={open ? { y: "0%" } : undefined} transition={{ delay: 0.4 + i * 0.12, duration: 1.1, ease: EASE }}>
+                {c}
+              </motion.span>
+            </span>
           ))}
         </h1>
-        <div className={s.heroLow}>
+        <motion.div className={s.heroLow} initial={{ opacity: 0 }} animate={open ? { opacity: 1 } : undefined} transition={{ delay: 1.1, duration: 1 }}>
           <ul className={s.heroSpecs}>
             {HERO.specs.map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ul>
-          <div className={s.heroCard}>
-            <span className={s.heroCardHead}>{HERO.containsHead}</span>
-            <ul>
-              {HERO.contains.map((x, i) => (
-                <motion.li key={x} initial={{ opacity: 0, x: -10 }} animate={open ? { opacity: 1, x: 0 } : undefined} transition={{ delay: 1.1 + i * 0.35, duration: 0.5 }} data-last={i === HERO.contains.length - 1 ? "" : undefined}>
-                  {x}
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div className={s.heroStickers} aria-hidden="true">
-        <Sticker bounds={ref} rot={-12} kind="round" style={{ top: "15%", right: "7%" }}>
-          <b>R</b>
-          <small>Restricted</small>
-        </Sticker>
-        <Sticker bounds={ref} rot={7} kind="white" style={{ top: "11%", right: "22%" }}>
-          Class of 2027
-        </Sticker>
-        <Sticker bounds={ref} rot={-5} kind="red" style={{ top: "14%", left: "40%" }}>
-          Hard R is back
-        </Sticker>
-      </div>
-      <span className={s.heroHint} aria-hidden="true">
-        Peel the stickers. Scroll for the party.
+          <span className={s.heroPitch}>{HERO.pitch}</span>
+        </motion.div>
+      </motion.div>
+      <span className={s.heroCue} aria-hidden="true">
+        <i />
+        Scroll
       </span>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ photo pile */
+/* ------------------------------------------------------------------ the warning card */
 
-function rand(i: number, k: number) {
-  const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
-  return x - Math.floor(x);
-}
-
-function Pile() {
-  const box = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(16);
-  const [seed, setSeed] = useState(1);
-  const [top, setTop] = useState<Record<number, number>>({});
-  const z = useRef(100);
-  const [w, setW] = useState(1200);
-  useEffect(() => {
-    const on = () => setW(box.current?.clientWidth ?? 1200);
-    on();
-    window.addEventListener("resize", on);
-    return () => window.removeEventListener("resize", on);
-  }, []);
-  const small = w < 700;
-  const pw = small ? 150 : 260;
-  const ph = small ? 130 : 210;
-  const hgt = small ? 520 : 640;
-  const pos = (i: number) => ({
-    x: rand(i, seed) * Math.max(10, w - pw - 10),
-    y: rand(i, seed + 7) * Math.max(10, hgt - ph - 20),
-    r: (rand(i, seed + 3) - 0.5) * 30,
-  });
-  const take = (e: React.MouseEvent) => {
-    flash();
-    burst(e.clientX, e.clientY, 60);
-    setShown((n) => Math.min(PILE.length, n + 1));
-    z.current += 1;
-    setTop((t) => ({ ...t, [Math.min(PILE.length, shown + 1) - 1]: z.current }));
-  };
+function WarningCard() {
+  const { seen, play } = useWatch();
+  const byWarn = new Map(CLIPS.filter((c) => c.warn !== undefined).map((c) => [c.warn as number, c]));
+  const doneOnScreen = [...seen].filter((w) => byWarn.has(w)).length;
   return (
-    <section className={s.pileSec} aria-label="The night in photos">
-      <div className={s.pileHead}>
-        <h2>
-          The night,
-          <em> in photos.</em>
-        </h2>
-        <p>Every print is a frame from the finished film. Drag them around. Take another. Shake the pile.</p>
-        <div className={s.pileBtns}>
-          <button type="button" onClick={take}>
-            Take a photo
-          </button>
-          <button type="button" onClick={(e) => { setSeed((x) => x + 1); burst(e.clientX, e.clientY, 40); }}>
-            Shake the pile
-          </button>
-          <span>
-            {shown} of {PILE.length} shots
-          </span>
-        </div>
-      </div>
-      <div className={s.pile} ref={box} style={{ height: hgt }}>
-        {PILE.slice(0, shown).map((k, i) => {
-          const p = pos(i);
-          const t = Number(k.split("_")[2]);
-          return (
-            <motion.figure
-              key={k}
-              className={s.print}
-              style={{ width: pw, zIndex: top[i] ?? i + 1 }}
-              initial={{ x: p.x, y: -260, rotate: p.r * 2, opacity: 0 }}
-              animate={{ x: p.x, y: p.y, rotate: p.r, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 120, damping: 16, delay: i < 16 ? i * 0.04 : 0 }}
-              drag
-              dragConstraints={box}
-              dragMomentum
-              dragElastic={0.2}
-              whileDrag={{ scale: 1.08, rotate: 0 }}
-              onPointerDown={() => {
-                z.current += 1;
-                setTop((o) => ({ ...o, [i]: z.current }));
-              }}
-            >
-              <img src={`${V}/pile/${k}.jpg`} alt="" draggable={false} />
-              <span className={s.printStamp}>{`'26 12 11`}</span>
-              <figcaption>{`${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")} into the film`}</figcaption>
-            </motion.figure>
-          );
-        })}
+    <section className={s.warnSec} id="warning">
+      <div className={s.warnIn}>
+        <Reveal className={s.warnHead}>
+          <span className={s.mono}>{CONTAINS.note}</span>
+          <h2>
+            Warning. <em>{CONTAINS.head}:</em>
+          </h2>
+        </Reveal>
+        <ol className={s.warnList}>
+          {CONTAINS.list.map((x, i) => {
+            const c = byWarn.get(i);
+            const ok = seen.has(i);
+            return (
+              <Reveal key={x} delay={i * 0.05} y={10}>
+                <li data-ok={ok ? "" : undefined} data-has={c ? "" : undefined}>
+                  <span className={s.warnBox} aria-hidden="true">
+                    {ok ? <i /> : null}
+                  </span>
+                  <span className={s.warnTx}>{x}</span>
+                  {c ? (
+                    <button type="button" className={s.warnPlay} onClick={() => play(c)}>
+                      {ok ? `Verified at ${c.at}` : `Verify, ${c.at}`}
+                    </button>
+                  ) : (
+                    <span className={s.warnTheater}>In theaters</span>
+                  )}
+                </li>
+              </Reveal>
+            );
+          })}
+        </ol>
+        <p className={s.warnFoot}>
+          {doneOnScreen >= WARN_ON_SCREEN ? (
+            <b>{CONTAINS.done}</b>
+          ) : (
+            <>
+              The film opens on this card, read out line by line. <b>{WARN_ON_SCREEN} of the {WARN_TOTAL}</b> are on this page. Press verify to watch the scene with sound.
+            </>
+          )}
+        </p>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ 01 the film */
+/* ------------------------------------------------------------------ the lens */
 
-function Theater() {
-  const [cur, setCur] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const ref = useRef<HTMLVideoElement>(null);
-  const c = CLIPS[cur];
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || !playing) return;
-    v.muted = false;
-    v.currentTime = 0;
-    v.play().catch(() => setPlaying(false));
-  }, [cur, playing]);
+function Lens() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReduced();
+  const { play } = useWatch();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const r = useTransform(scrollYProgress, [0.04, 0.6], [16, 92]);
+  const clip = useTransform(r, (v) => `circle(${v}% at 50% 50%)`);
+  const tOp = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const bOp = useTransform(scrollYProgress, [0.6, 0.8], [0, 1]);
+  const horn = CLIPS[0];
   return (
-    <div className={s.theater}>
-      <div className={s.screen}>
-        <video ref={ref} key={c.k} src={clipSrc(c.k)} poster={clipPoster(c.k)} playsInline preload="none" controls={playing} onEnded={() => setPlaying(false)} />
-        {!playing && (
-          <button type="button" className={s.screenCover} onClick={(e) => { setPlaying(true); burst(e.clientX, e.clientY, 50); }} aria-label={`Play ${c.title} with sound`}>
-            <span className={s.screenAt}>From the film at {c.at}</span>
-            <span className={s.screenTitle}>{c.title}</span>
-            <span className={s.screenLine}>{c.line}</span>
-            <span className={s.play}>
-              <i aria-hidden="true" />
-              Play with sound
-            </span>
+    <div className={s.lens} ref={ref} style={reduce ? { height: "auto" } : undefined}>
+      <div className={s.lensStick}>
+        <motion.div className={s.lensMedia} style={reduce ? undefined : { clipPath: clip }}>
+          <video src={`${V5}/loop_horn.mp4`} poster={`${G}/horn.jpg`} autoPlay muted loop playsInline preload="auto" />
+        </motion.div>
+        <motion.div className={s.lensTop} style={reduce ? undefined : { opacity: tOp }}>
+          <span className={s.mono}>Line two of the warning card</span>
+          <p>Sexual situations that include unicorn-ing.</p>
+        </motion.div>
+        <motion.div className={s.lensLow} style={reduce ? undefined : { opacity: bOp }}>
+          <span className={s.mono}>Delivered at {horn.at}</span>
+          <h3>{horn.title}</h3>
+          <button type="button" className={s.btnPlay} onClick={() => play(horn)}>
+            <i aria-hidden="true" />
+            Play the scene with sound
           </button>
-        )}
+        </motion.div>
       </div>
-      <ol className={s.reel}>
-        {CLIPS.map((x, i) => (
-          <li key={x.k}>
-            <ClipTile c={x} i={i} on={i === cur} pick={() => { setCur(i); setPlaying(true); }} />
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
 
-function ClipTile({ c, i, on, pick }: { c: (typeof CLIPS)[number]; i: number; on: boolean; pick: () => void }) {
+/* ------------------------------------------------------------------ 01 the film */
+
+function Headliner({ c, rank }: { c: Clip; rank: number }) {
+  const { play, seen } = useWatch();
   const v = useRef<HTMLVideoElement>(null);
   const [hov, setHov] = useState(false);
   return (
     <button
       type="button"
-      className={s.tile}
-      data-on={on ? "" : undefined}
-      onClick={pick}
+      className={s.headliner}
+      onClick={() => play(c)}
       onMouseEnter={() => {
         setHov(true);
         v.current?.play().catch(() => {});
       }}
       onMouseLeave={() => {
         setHov(false);
-        if (v.current) {
-          v.current.pause();
-          v.current.currentTime = 0;
-        }
+        v.current?.pause();
       }}
     >
-      <span className={s.tileMedia}>
+      <span className={s.hlMedia}>
         <img src={clipPoster(c.k)} alt="" />
-        <video ref={v} src={hov ? clipSrc(c.k) : undefined} muted playsInline loop preload="none" data-show={hov ? "" : undefined} />
+        <video ref={v} className={s.g} src={hov ? clipSrc(c.k) : undefined} muted playsInline loop preload="none" data-show={hov ? "" : undefined} />
       </span>
-      <span className={s.tileTx}>
-        <span className={s.tileN}>{String(i + 1).padStart(2, "0")}</span>
-        <b>{c.title}</b>
-        <span className={s.tileMeta}>
-          {c.at} in, {c.dur}
+      <span className={s.hlTx}>
+        <span className={s.hlRank}>{String(rank).padStart(2, "0")}</span>
+        <span className={s.hlBody}>
+          <b>{c.title}</b>
+          <span>{c.line}</span>
+          <small>
+            From the film at {c.at}, {c.dur}
+            {c.warn !== undefined && seen.has(c.warn) ? ", verified" : ""}
+          </small>
+        </span>
+        <span className={s.hlPlay} aria-hidden="true">
+          <i />
         </span>
       </span>
     </button>
+  );
+}
+
+function Ranked() {
+  const { play, seen } = useWatch();
+  const [hov, setHov] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 300, damping: 32 });
+  const sy = useSpring(py, { stiffness: 300, damping: 32 });
+  const rest = CLIPS.slice(2);
+  return (
+    <div
+      className={s.ranked}
+      ref={box}
+      onPointerMove={(e) => {
+        const r = box.current?.getBoundingClientRect();
+        if (!r) return;
+        px.set(e.clientX - r.left);
+        py.set(e.clientY - r.top);
+      }}
+      onPointerLeave={() => setHov(null)}
+    >
+      <ol>
+        {rest.map((c, i) => (
+          <li key={c.k}>
+            <button type="button" className={s.rankRow} onClick={() => play(c)} onMouseEnter={() => setHov(c.k)} data-on={hov === c.k ? "" : undefined}>
+              <span className={s.rankN}>{String(i + 3).padStart(2, "0")}</span>
+              <img className={s.rankThumb} src={clipPoster(c.k)} alt="" loading="lazy" />
+              <span className={s.rankTitle}>{c.title}</span>
+              <span className={s.rankLine}>{c.line}</span>
+              <span className={s.rankAt}>
+                {c.at}
+                <small>{c.warn !== undefined ? (seen.has(c.warn) ? "Verified" : "On the warning card") : c.dur}</small>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <motion.div className={s.rankFloat} style={{ x: sx, y: sy }} data-show={hov ? "" : undefined} aria-hidden="true">
+        {rest.map((c) => (
+          <video key={c.k} className={s.g} src={hov === c.k ? clipSrc(c.k) : undefined} poster={clipPoster(c.k)} muted playsInline loop autoPlay preload="none" data-show={hov === c.k ? "" : undefined} />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+function Player({ c, onClose }: { c: Clip | null; onClose: () => void }) {
+  const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!c) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    document.body.style.overflow = "hidden";
+    v.current?.play().catch(() => {});
+    return () => {
+      window.removeEventListener("keydown", k);
+      document.body.style.overflow = "";
+    };
+  }, [c, onClose]);
+  if (!c) return null;
+  return (
+    <div className={s.player} role="dialog" aria-modal="true" aria-label={c.title} onClick={onClose} data-lenis-prevent>
+      <motion.div className={s.playerIn} onClick={(e) => e.stopPropagation()} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease: EASE }}>
+        <video ref={v} key={c.k} src={clipSrc(c.k)} poster={clipPoster(c.k)} controls playsInline autoPlay />
+        <div className={s.playerTx}>
+          <span className={s.mono}>From the film at {c.at}</span>
+          <b>{c.title}</b>
+          <button type="button" onClick={onClose}>
+            Close
+          </button>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -398,7 +451,7 @@ function Credits() {
   return (
     <div className={s.credits}>
       {CREDITS.map((x, i) => (
-        <Reveal key={x.k} delay={i * 0.04} className={s.credRow}>
+        <Reveal key={x.k} delay={i * 0.03} className={s.credRow}>
           <span>{x.k}</span>
           <b>{x.v}</b>
         </Reveal>
@@ -407,50 +460,29 @@ function Credits() {
   );
 }
 
-function Contains() {
-  return (
-    <div className={s.contains}>
-      <img src={`${V}/st_rays.jpg`} alt="" className={s.containsBg} />
-      <div className={s.containsIn}>
-        <span className={s.gateWarn}>Warning</span>
-        <h3>{CONTAINS.head}</h3>
-        <ul>
-          {CONTAINS.list.map((x, i) => (
-            <Reveal key={x} delay={i * 0.08} y={12}>
-              <li data-last={i === CONTAINS.list.length - 1 ? "" : undefined}>{x}</li>
-            </Reveal>
-          ))}
-        </ul>
-        <span className={s.containsNote}>{CONTAINS.note}</span>
-      </div>
-    </div>
-  );
-}
-
 function Film() {
-  const ref = useRef<HTMLElement>(null);
   return (
-    <section className={s.sec} id="film" ref={ref}>
+    <section className={s.chapter} id="film">
+      <Opener id="film" n={FILM.n} label={FILM.label} title={FILM.title} body={FILM.body} />
+      <Lens />
       <div className={s.wrap}>
-        <Head
-          n={FILM.n}
-          label={FILM.label}
-          title={FILM.title}
-          body={FILM.body}
-          stickers={
-            <Sticker bounds={ref} rot={9} kind="round" className={s.headSticker}>
-              <b>91</b>
-              <small>Minutes</small>
-            </Sticker>
-          }
-        />
-        <Reveal>
-          <Theater />
-        </Reveal>
-        <div className={s.filmLow}>
-          <Credits />
-          <Contains />
+        <div className={s.subRow}>
+          <span className={s.mono}>The two headliners</span>
         </div>
+        <div className={s.headliners}>
+          <Reveal>
+            <Headliner c={CLIPS[0]} rank={1} />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Headliner c={CLIPS[1]} rank={2} />
+          </Reveal>
+        </div>
+        <div className={s.subRow}>
+          <span className={s.mono}>And seven more, ranked</span>
+          <span className={s.monoDim}>Hover to preview. Click for sound.</span>
+        </div>
+        <Ranked />
+        <Credits />
       </div>
     </section>
   );
@@ -632,9 +664,9 @@ function Comps() {
 
 function Gap() {
   return (
-    <section className={s.sec} id="gap">
+    <section className={s.chapter} id="gap">
+      <Opener id="gap" n={GAP.n} label={GAP.label} title={GAP.title} body={GAP.body} />
       <div className={s.wrap}>
-        <Head n={GAP.n} label={GAP.label} title={GAP.title} body={GAP.body} />
         <Reveal>
           <ShareChart />
         </Reveal>
@@ -652,7 +684,6 @@ function Gap() {
         </div>
         <div className={s.leawood}>
           <Reveal className={s.leawoodQuote}>
-            <img src={`${V}/st_flag.jpg`} alt="" />
             <blockquote>
               <p>&ldquo;{GAP.quote.text}&rdquo;</p>
               <cite>{GAP.quote.who}</cite>
@@ -733,9 +764,17 @@ function Phone() {
 
 function Pulse() {
   return (
-    <section className={s.sec} id="pulse">
+    <section className={s.chapter} id="pulse">
+      <Opener id="pulse" n={PULSE.n} label={PULSE.label} title={PULSE.title} body={PULSE.body} />
       <div className={s.wrap}>
-        <Head n={PULSE.n} label={PULSE.label} title={PULSE.title} body={PULSE.body} />
+        <div className={s.statLine}>
+          {PULSE.stats.map((x) => (
+            <span key={x.label}>
+              <b>{x.v}</b>
+              {x.label}
+            </span>
+          ))}
+        </div>
         <div className={s.pulseGrid}>
           <Reveal className={s.themes}>
             <span className={s.chartLabel}>What people say killed the studio comedy</span>
@@ -748,7 +787,7 @@ function Pulse() {
                   </div>
                   <small>{t.d}</small>
                   <i>
-                    <motion.b initial={{ scaleX: 0 }} whileInView={{ scaleX: t.share / PULSE.themes[0].share }} viewport={{ once: true }} transition={{ duration: 1, delay: i * 0.08, ease: EASE }} />
+                    <motion.b initial={{ scaleX: 0 }} whileInView={{ scaleX: t.share / PULSE.themes[0].share }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease: EASE }} />
                   </i>
                 </li>
               ))}
@@ -767,18 +806,11 @@ function Pulse() {
                 <span>Reddit, {a.up}</span>
                 <p>{a.them}</p>
               </Reveal>
-              <Reveal y={16} delay={0.25 + i * 0.05} className={s.objUs}>
-                <span>Us</span>
+              <Reveal y={16} delay={0.2 + i * 0.05} className={s.objUs}>
+                <span>Our answer</span>
                 <p>{a.us}</p>
               </Reveal>
             </div>
-          ))}
-        </div>
-        <div className={s.statLine}>
-          {PULSE.stats.map((x) => (
-            <span key={x.label}>
-              <b>{x.v}</b> {x.label}
-            </span>
           ))}
         </div>
         <p className={s.chartSrc}>{PULSE.src}</p>
@@ -803,49 +835,27 @@ function Count({ to, on, dur = 2.4 }: { to: number; on: boolean; dur?: number })
 
 function Live() {
   const ref = useRef<HTMLDivElement>(null);
-  const hearts = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { margin: "-20% 0px" });
-  const [done, setDone] = useState(false);
-  const [ci, setCi] = useState(0);
-  useHearts(hearts, seen);
-  useEffect(() => {
-    if (!seen) return;
-    const t = setTimeout(() => {
-      setDone(true);
-      burstFrom(ref.current, 120);
-    }, 2600);
-    return () => clearTimeout(t);
-  }, [seen]);
-  useEffect(() => {
-    if (!seen) return;
-    const id = setInterval(() => setCi((x) => x + 1), 1400);
-    return () => clearInterval(id);
-  }, [seen]);
-  const vis = [0, 1, 2].map((k) => AUD.comments[(ci + k) % AUD.comments.length]);
+  const seen = useInView(ref, { once: true, margin: "-20% 0px" });
   return (
     <div className={s.live} ref={ref}>
-      <img src={`${V}/pile/p_19_2130.jpg`} alt="" className={s.liveBg} />
+      <video className={s.g} src={`${V5}/clip_stream.mp4`} poster={`${G}/clip_stream.jpg`} muted autoPlay loop playsInline preload="none" />
       <div className={s.liveShade} aria-hidden="true" />
       <div className={s.liveTop}>
         <span className={s.livePill}>Live</span>
         <span className={s.liveHandle}>{AUD.live.handle}</span>
-        <span className={s.liveCount}>
-          <Count to={2000000} on={seen} />
-          <small>{AUD.live.reachLabel}</small>
-        </span>
       </div>
-      <div className={s.liveHearts} ref={hearts} aria-hidden="true" />
-      <ul className={s.liveChat}>
-        {vis.map((c, k) => (
-          <motion.li key={`${ci}-${k}`} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: k * 0.05 }}>
-            <b>fkdupuniversity</b> {c}
-          </motion.li>
+      <div className={s.liveNum}>
+        <b>
+          <Count to={2000000} on={seen} dur={3} />
+          <em>+</em>
+        </b>
+        <span>{AUD.live.reachLabel}, {AUD.live.paid.toLowerCase()}</span>
+      </div>
+      <ul className={s.liveFacts}>
+        {AUD.comments.map((c) => (
+          <li key={c}>{c}</li>
         ))}
       </ul>
-      <motion.div className={s.liveWin} initial={{ scale: 0, rotate: -8 }} animate={done ? { scale: 1, rotate: -4 } : { scale: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14 }}>
-        2,000,000+ a month
-        <small>{AUD.live.paid}</small>
-      </motion.div>
     </div>
   );
 }
@@ -886,21 +896,10 @@ function Growth() {
 }
 
 function Audience() {
-  const ref = useRef<HTMLElement>(null);
   return (
-    <section className={s.sec} id="audience" ref={ref}>
+    <section className={s.chapter} id="audience">
+      <Opener id="audience" n={AUD.n} label={AUD.label} title={AUD.title} body={AUD.body} />
       <div className={s.wrap}>
-        <Head
-          n={AUD.n}
-          label={AUD.label}
-          title={AUD.title}
-          body={AUD.body}
-          stickers={
-            <Sticker bounds={ref} rot={-8} kind="white" className={s.headSticker}>
-              Dean&apos;s list
-            </Sticker>
-          }
-        />
         <Reveal>
           <Live />
         </Reveal>
@@ -931,7 +930,7 @@ function Audience() {
         </div>
         <Reveal className={s.improv}>
           <div className={s.improvImg}>
-            <img src="/fkd-up/ai_stage.jpg" alt="" />
+            <img src={`${G}/ai_stage.jpg`} alt="" />
             <span className={s.tag}>AI example image</span>
           </div>
           <div className={s.improvTx}>
@@ -961,21 +960,12 @@ function Lead() {
   return (
     <div className={s.lead}>
       <button type="button" className={s.leadCard} onMouseEnter={() => setFilm(true)} onMouseLeave={() => setFilm(false)} onClick={() => setFilm((f) => !f)} aria-label="Show the scene from the film">
-        <img src={LEAD.img2} alt="" data-show={film ? "" : undefined} />
-        <span className={s.leadTitleCard} data-hide={film ? "" : undefined}>
-          {LEAD.card.map((l, i) => (
-            <span key={l} data-big={i === 0 ? "" : undefined}>
-              {l}
-            </span>
-          ))}
-        </span>
+        <img src={LEAD.img} alt="" />
+        <video className={s.g} src={`${V5}/loop_dolphin.mp4`} muted autoPlay loop playsInline preload="none" data-show={film ? "" : undefined} />
         <span className={s.leadHint}>{film ? "From the film, 72:22" : "Hover for the scene"}</span>
       </button>
       <div className={s.leadTx}>
-        <span className={s.headTag}>
-          <b>01</b>
-          {LEAD.kicker}
-        </span>
+        <span className={s.mono}>{LEAD.kicker}</span>
         <h3>{LEAD.title}</h3>
         <p className={s.leadFrom}>{LEAD.from}</p>
         {LEAD.what.map((p) => (
@@ -991,7 +981,6 @@ function Lead() {
 }
 
 function Ideas() {
-  const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<string>("All");
   const [open, setOpen] = useState<Idea | null>(null);
   const list = phase === "All" ? IDEAS : IDEAS.filter((x) => x.phase === phase);
@@ -1002,9 +991,9 @@ function Ideas() {
     return () => window.removeEventListener("keydown", k);
   }, [open]);
   return (
-    <section className={s.sec} id="ideas" ref={ref}>
+    <section className={s.chapter} id="ideas">
+      <Opener id="ideas" n={IDEAS_HEAD.n} label={IDEAS_HEAD.label} title={IDEAS_HEAD.title} body={IDEAS_HEAD.body} />
       <div className={s.wrap}>
-        <Head n={IDEAS_HEAD.n} label={IDEAS_HEAD.label} title={IDEAS_HEAD.title} body={IDEAS_HEAD.body} />
         <Reveal>
           <Lead />
         </Reveal>
@@ -1016,27 +1005,18 @@ function Ideas() {
             </button>
           ))}
         </div>
-        <motion.div layout className={s.flyers}>
+        <motion.div layout className={s.cards}>
           {list.map((x, i) => (
-            <motion.button
-              layout
-              key={x.t}
-              type="button"
-              className={s.flyer}
-              style={{ rotate: ((i * 37) % 7) - 3 }}
-              whileHover={{ rotate: 0, y: -8, scale: 1.02 }}
-              onClick={() => setOpen(x)}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: EASE }}
-            >
-              <span className={s.tape} aria-hidden="true" />
-              <span className={s.flyerImg}>
+            <motion.button layout key={x.t} type="button" className={s.card} onClick={() => setOpen(x)} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.03, ease: EASE }}>
+              <span className={s.cardImg}>
                 <img src={x.img} alt="" loading="lazy" />
                 <span className={s.tag}>{x.src === "ai" ? "AI example image" : "From the film"}</span>
               </span>
-              <span className={s.flyerTx}>
-                <span className={s.flyerPhase}>{x.phase}</span>
+              <span className={s.cardTx}>
+                <span className={s.cardPhase}>
+                  <b>{String(IDEAS.indexOf(x) + 2).padStart(2, "0")}</b>
+                  {x.phase}
+                </span>
                 <b>{x.t}</b>
                 <small>{x.where}</small>
               </span>
@@ -1046,13 +1026,13 @@ function Ideas() {
       </div>
       {open && (
         <div className={s.modal} role="dialog" aria-modal="true" aria-label={open.t} onClick={() => setOpen(null)} data-lenis-prevent>
-          <motion.div className={s.modalIn} onClick={(e) => e.stopPropagation()} initial={{ opacity: 0, y: 30, rotate: -2 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 0.4, ease: EASE }}>
+          <motion.div className={s.modalIn} onClick={(e) => e.stopPropagation()} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }}>
             <div className={s.modalImg}>
-              {open.vid ? <video src={open.vid} poster={open.img} autoPlay muted loop playsInline /> : <img src={open.img} alt="" />}
+              {open.vid ? <video className={s.g} src={open.vid} poster={open.img} autoPlay muted loop playsInline /> : <img src={open.img} alt="" />}
               <span className={s.tag}>{open.src === "ai" ? (open.vid ? "AI example" : "AI example image") : "From the film"}</span>
             </div>
             <div className={s.modalTx}>
-              <span className={s.flyerPhase}>{open.phase}</span>
+              <span className={s.cardPhase}>{open.phase}</span>
               <h3>{open.t}</h3>
               <dl>
                 <dt>In the film</dt>
@@ -1085,11 +1065,11 @@ function Tiers() {
       {ROLLOUT.tiers.map((t, i) => (
         <Reveal key={t.h} delay={i * 0.08} className={s.tier}>
           <div className={s.tierMedia}>
-            <video src={TIER_VIDEO[i]} poster={t.img} autoPlay muted loop playsInline preload="none" />
+            <video className={s.g} src={TIER_VIDEO[i]} poster={t.img} autoPlay muted loop playsInline preload="none" />
             <span className={s.tag}>AI example</span>
           </div>
           <div className={s.tierTx}>
-            <span className={s.flyerPhase}>{t.tag}</span>
+            <span className={s.cardPhase}>{t.tag}</span>
             <h3>{t.h}</h3>
             <p>{t.b}</p>
             <ul>
@@ -1194,9 +1174,9 @@ function MapBlock() {
 
 function Rollout() {
   return (
-    <section className={s.sec} id="rollout">
+    <section className={s.chapter} id="rollout">
+      <Opener id="rollout" n={ROLLOUT.n} label={ROLLOUT.label} title={ROLLOUT.title} body={ROLLOUT.body} />
       <div className={s.wrap}>
-        <Head n={ROLLOUT.n} label={ROLLOUT.label} title={ROLLOUT.title} body={ROLLOUT.body} />
         <Tiers />
         <Reveal>
           <Clock />
@@ -1239,23 +1219,13 @@ function Budget() {
   }, [z.price, mv]);
   const lines = BUDGET.sizes[2].lines.map((l) => z.lines.find((x) => x.h === l.h) ?? { ...l, amt: 0, q: "Not included" });
   return (
-    <section className={s.sec} id="budget">
+    <section className={s.chapter} id="budget">
+      <Opener id="budget" n={BUDGET.n} label={BUDGET.label} title={BUDGET.title} body={BUDGET.body} />
       <div className={s.wrap}>
-        <Head n={BUDGET.n} label={BUDGET.label} title={BUDGET.title} body={BUDGET.body} />
         <Reveal className={s.builder}>
           <div className={s.sizes} role="tablist" aria-label="Launch size">
             {BUDGET.sizes.map((x, i) => (
-              <button
-                key={x.key}
-                type="button"
-                role="tab"
-                aria-selected={i === k}
-                data-on={i === k ? "" : undefined}
-                onClick={(e) => {
-                  setK(i);
-                  if (i > 0) burst(e.clientX, e.clientY, i === 2 ? 140 : 70);
-                }}
-              >
+              <button key={x.key} type="button" role="tab" aria-selected={i === k} data-on={i === k ? "" : undefined} onClick={() => setK(i)}>
                 <span>{x.tag}</span>
                 <b>{x.name}</b>
                 <small>{usd(x.price)}</small>
@@ -1280,7 +1250,7 @@ function Budget() {
                 { v: 50, l: "Markets covered" },
               ].map((c) => (
                 <div key={c.l}>
-                  <motion.b key={`${c.l}-${c.v}`} initial={{ y: -14, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+                  <motion.b key={`${c.l}-${c.v}`} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
                     {c.v}
                   </motion.b>
                   <span>{c.l}</span>
@@ -1328,11 +1298,10 @@ function Budget() {
 /* ------------------------------------------------------------------ 08 the ask */
 
 function Ask() {
-  const cta = useRef<HTMLAnchorElement>(null);
   return (
-    <section className={s.sec} id="ask">
+    <section className={s.chapter} id="ask">
+      <Opener id="ask" n={ASK.n} label={ASK.label} title={ASK.title} />
       <div className={s.wrap}>
-        <Head n={ASK.n} label={ASK.label} title={ASK.title} />
         <ol className={s.asks}>
           {ASK.items.map((a, i) => (
             <Reveal key={a.h} delay={i * 0.06}>
@@ -1391,11 +1360,12 @@ function Ask() {
         </div>
       </div>
       <div className={s.finale} id="talk">
-        <img src={`${V}/st_party.jpg`} alt="" className={s.finaleBg} />
+        <img src={`${G}/boom.jpg`} alt="" className={s.finaleBg} />
+        <div className={s.finaleShade} aria-hidden="true" />
         <div className={s.finaleIn}>
-          <span className={s.gateWarn}>Viewer discretion is advised</span>
+          <span className={s.mono}>Viewer discretion is advised</span>
           <p>{NEXT.line}</p>
-          <a ref={cta} href={MAIL} className={s.finaleCta} onMouseEnter={() => burstFrom(cta.current, 40)}>
+          <a href={MAIL} className={s.finaleCta}>
             Talk To Us
           </a>
           <a href={MAIL} className={s.finaleMail}>
@@ -1429,6 +1399,13 @@ export default function FkdUpClient() {
   const open = stored || unlocked;
   const reduce = useReduced();
   const active = useActive();
+  const [seen, setSeen] = useState<Set<number>>(new Set());
+  const [playing, setPlaying] = useState<Clip | null>(null);
+  const play = useCallback((c: Clip) => {
+    setPlaying(c);
+    if (c.warn !== undefined) setSeen((p) => new Set(p).add(c.warn as number));
+  }, []);
+  const close = useCallback(() => setPlaying(null), []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "" : "hidden";
@@ -1439,7 +1416,7 @@ export default function FkdUpClient() {
 
   useEffect(() => {
     if (!open || reduce) return;
-    const lenis = new Lenis({ lerp: 0.11, anchors: true });
+    const lenis = new Lenis({ lerp: 0.1, anchors: true });
     let raf = 0;
     const t = (time: number) => {
       lenis.raf(time);
@@ -1452,34 +1429,25 @@ export default function FkdUpClient() {
     };
   }, [open, reduce]);
 
-  const chants = useMemo(
-    () => ({
-      a: ["FKD UP University is now enrolling", "Hard R is back", "Laff Mobb presents", "Class of 2027", "Bring your friends"],
-      b: ["Sold like a concert", "Fifty markets", "One night", "Every Improv club", "Opening weekend"],
-      c: ["Me + Dolphin", "An anthropomorphic film", "Coming to AMC", "Viewer discretion is advised"],
-    }),
-    [],
-  );
-
   return (
-    <main className={s.page}>
-      <Gate open={open} onOpen={() => setOpen(true)} />
-      <Progress />
-      <TopBar active={active} />
-      <Hero open={open} />
-      <Chant items={chants.a} tilt={-2} />
-      <Pile />
-      <Film />
-      <Chant items={chants.c} tilt={2} reverse tone="white" />
-      <Gap />
-      <Pulse />
-      <Chant items={chants.a} tilt={-1.5} tone="black" />
-      <Audience />
-      <Ideas />
-      <Chant items={chants.b} tilt={2} reverse />
-      <Rollout />
-      <Budget />
-      <Ask />
-    </main>
+    <WatchCtx.Provider value={{ seen, play }}>
+      <main className={s.page}>
+        <div className={s.grain} aria-hidden="true" />
+        <Gate open={open} onOpen={() => setOpen(true)} />
+        <Progress />
+        <TopBar active={active} />
+        <Hero open={open} />
+        <WarningCard />
+        <Film />
+        <Gap />
+        <Pulse />
+        <Audience />
+        <Ideas />
+        <Rollout />
+        <Budget />
+        <Ask />
+        <Player c={playing} onClose={close} />
+      </main>
+    </WatchCtx.Provider>
   );
 }

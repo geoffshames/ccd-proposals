@@ -6,6 +6,8 @@
 
 export const PASSWORD = "MOBB";
 const V = "/fkd-up/v4";
+export const V5 = "/fkd-up/v5";
+const G = "/fkd-up/v5/g";
 
 export const NAV = [
   { id: "film", label: "The Film" },
@@ -25,7 +27,7 @@ export const GATE = {
 
 export const HERO = {
   reel: "/fkd-up/reel.mp4",
-  poster: "/fkd-up/reel_poster.jpg",
+  poster: `${G}/reel_poster.jpg`,
   kicker: "Laff Mobb Studios presents",
   specs: ["Hard R", "91 minutes", "Finished", "For AMC, 2027"],
   containsHead: "This proposal contains",
@@ -36,6 +38,7 @@ export const HERO = {
     "A $600,000 launch",
     "A grown man and an inflatable dolphin",
   ],
+  pitch: "A launch proposal for AMC and Leawood Films",
 };
 
 /* ---------- 01 the film ---------- */
@@ -43,26 +46,27 @@ export const HERO = {
 export const FILM = {
   n: "01",
   label: "The film",
-  title: ["Eight scenes.", "Sound on."],
+  title: ["Nine scenes.", "Sound on."],
   body: [
     "One night, one party, five versions of what happened. Avery plans to propose to Molly at a party thrown by Scotty, a game mogul's son with a mansion, a crooked moral compass and a thing for a place called Dolphinland. By 2 a.m. everyone is in a diner arguing about whose fault it was.",
-    "Every clip below is cut from the finished picture. Nothing is left to shoot, fix or finance.",
+    "Every clip below is cut from the finished picture, ranked by what a college crowd quotes on the way out. Nothing is left to shoot, fix or finance.",
   ],
 };
 
-export type Clip = { k: string; title: string; at: string; dur: string; line: string };
+export type Clip = { k: string; title: string; at: string; dur: string; line: string; warn?: number; still: string };
 export const CLIPS: Clip[] = [
-  { k: "dolphin", title: "Me + Dolphin", at: "72:01", dur: "0:56", line: "Scotty's phone has one video on it. The whole diner watches." },
-  { k: "goblin", title: "The goblin", at: "13:26", dur: "0:46", line: "Avery's video game character climbs out of his chest to stage an intervention." },
-  { k: "dickpic", title: "Sent to everyone", at: "39:23", dur: "0:38", line: "One photo, every contact in Scotty's phone." },
-  { k: "flag", title: "The speech", at: "34:44", dur: "0:44", line: "A flag, a crowd and a request that everyone take their clothes off." },
-  { k: "stream", title: "One million viewers", at: "54:52", dur: "0:52", line: "Jenny livestreams the bathroom. The internet shows up." },
-  { k: "tots", title: "Head on a stick", at: "70:08", dur: "0:34", line: "The goblin is back, and it wants Scotty's head." },
-  { k: "bobbi", title: "Side effects", at: "42:18", dur: "0:24", line: "Jenny's new streaming app comes with a warning." },
-  { k: "jesus", title: "Twelve followers", at: "43:31", dur: "0:24", line: "Jenny has almost 39,000 followers. Her mom has notes." },
+  { k: "horn", title: "The golden horn", at: "31:07", dur: "1:06", line: "Scotty finds out what unicorn-ing means. Gold horn, one glint, then BOOM.", warn: 1, still: `${G}/horn.jpg` },
+  { k: "dolphin", title: "Me + Dolphin", at: "72:01", dur: "0:56", line: "The only video on Scotty's phone plays to the whole diner. A grown man, an inflatable dolphin, total commitment.", warn: 8, still: `${G}/dolphin.jpg` },
+  { k: "stream", title: "One million viewers", at: "54:52", dur: "0:52", line: "Jenny livestreams the bathroom after the laxatives kick in. The counter hits a million.", still: `${G}/stream.jpg` },
+  { k: "flag", title: "The revolution", at: "34:44", dur: "0:44", line: "Naked, draped in the flag, telling the party to let his body guide them.", warn: 7, still: `${G}/flag.jpg` },
+  { k: "goblin", title: "The goblin", at: "13:26", dur: "0:46", line: "Avery's video game goblin climbs out of his chest to stage an intervention.", warn: 5, still: `${G}/goblin.jpg` },
+  { k: "dickpic", title: "Sent to everyone", at: "39:23", dur: "0:38", line: "One photo, every contact in Scotty's phone, and a proposal for a literal measuring contest.", still: `${G}/chat.jpg` },
+  { k: "shrimp", title: "Tastes like shrimp", at: "33:00", dur: "0:34", line: "Ivan wants his weed back. The baggie got used for something else. He tastes it anyway.", warn: 4, still: `${G}/shrimp.jpg` },
+  { k: "duet", title: "The duet", at: "26:07", dur: "0:36", line: "Big Rob and Morgan break into song at the party. The lyrics do not hold back.", warn: 2, still: `${G}/duet.jpg` },
+  { k: "jesus", title: "Twelve followers", at: "43:31", dur: "0:24", line: "Jenny has almost 39,000 followers. Her mom reminds her Jesus had twelve.", still: `${G}/clip_jesus.jpg` },
 ];
-export const clipSrc = (k: string) => `${V}/clip_${k}.mp4`;
-export const clipPoster = (k: string) => `${V}/clip_${k}.jpg`;
+export const clipSrc = (k: string) => `${V5}/clip_${k}.mp4`;
+export const clipPoster = (k: string) => `${G}/clip_${k}.jpg`;
 
 export const CREDITS = [
   { k: "A film by", v: "Laff Mobb Studios" },
@@ -79,6 +83,7 @@ export const CONTAINS = {
   head: "This film contains",
   list: [
     "An overcomplicated marriage proposal that goes wrong",
+    "Sexual situations that include unicorn-ing",
     "A musical number that comes out of nowhere",
     "People sitting in a diner discussing existential issues at 2 a.m.",
     "A small plastic baggie being used as a prophylactic",
@@ -88,6 +93,7 @@ export const CONTAINS = {
     "A grown man having sex with an inflatable dolphin",
   ],
   note: "From the film's opening card",
+  done: "Six of the nine are in the clips above. The other three play in a theater.",
 };
 
 /* ---------- 02 the gap ---------- */
@@ -208,87 +214,87 @@ export const LEAD = {
     "It plays before anyone knows FKD UP! exists. The internet tries to figure out what it is. At four weeks out, FKD UP University claims it, and the real trailer drops.",
   ],
   amc: "A teaser that earns attention on its own, and a reveal that turns that attention into ticket intent.",
-  img: `${V}/st_dolphin_card.jpg`,
-  img2: `${V}/st_dolphin.jpg`,
+  img: `${G}/st_dolphin_card.jpg`,
+  img2: `${G}/dolphin.jpg`,
 };
 
 export const IDEAS: Idea[] = [
   {
-    t: "This film contains", phase: "The reveal", img: "/fkd-up/idea_2.jpg", src: "ai",
+    t: "This film contains", phase: "The reveal", img: `${G}/idea_warn.jpg`, src: "ai",
     from: "The film opens on a deadpan content warning that lists its own scenes, one line at a time.",
     what: "The reveal runs as warnings. The trailer is the warning card. Posters and lobby standees each carry one line, and every campus gets one written for it.",
     amc: "A standee people photograph, and trailer time that reads as a joke rather than an ad.",
     where: "All fifty markets",
   },
   {
-    t: "Talk to your goblin", phase: "Enroll", img: `${V}/st_goblin.jpg`, src: "film",
+    t: "Talk to your goblin", phase: "Enroll", img: `${G}/goblin.jpg`, src: "film",
     from: "Avery's video game goblin bursts out of his chest in a bathroom and tells him his life is a fantasy.",
     what: "A face filter built from the film's own goblin. It climbs out of your chest and roasts whatever you just told it. Seeded through the meme page and the campus ambassadors.",
     amc: "The film's character in millions of feeds months before release, made by the audience itself.",
     where: "Online and every campus",
   },
   {
-    t: "The Dean's orientation", phase: "Rush week", img: "/fkd-up/idea_7.jpg", src: "ai",
+    t: "The Dean's orientation", phase: "Rush week", img: `${G}/idea_7.jpg`, src: "ai",
     from: "Dope As Yola hosts the campaign as the Dean of FKD UP University.",
     what: "Yola runs orientation: a live set on campus and at the local Improv, with enrollment at the door. Enrolled students get tickets first.",
     amc: "A list of ticket buyers in every market, sorted by nearest AMC.",
     where: "Marquee and lobby markets",
   },
   {
-    t: "Party in a box", phase: "Rush week", img: "/fkd-up/idea_3.jpg", src: "ai",
+    t: "Party in a box", phase: "Rush week", img: `${G}/idea_3.jpg`, src: "ai",
     from: "Jenny's party business is the engine of the plot. She is hired to save Scotty's dead party.",
     what: "The campus kit ships as a booking from Jenny's company. Ambassadors throw a real party with it, and the best party in each market wins a private screening.",
     amc: "Thirty-three campuses running their own events, each one ending at an AMC.",
     where: "Campus kit markets",
   },
   {
-    t: "Scotty's phone", phase: "Enroll", img: "/fkd-up/idea_9.jpg", src: "ai",
+    t: "Scotty's phone", phase: "Enroll", img: `${G}/idea_9.jpg`, src: "ai",
     from: "A photo from Scotty's phone goes to every contact in it, and the replies pour in.",
     what: "The text list is Scotty's phone. Subscribers get messages clearly meant for someone else, then the trailer, then their ticket link.",
     amc: "A direct line to buyers that doesn't depend on an algorithm.",
     where: "Text and email list",
   },
   {
-    t: "One million viewers", phase: "Opening weekend", img: `${V}/st_tub.jpg`, src: "film",
+    t: "One million viewers", phase: "Opening weekend", img: `${G}/stream.jpg`, src: "film",
     from: "Jenny livestreams the bathroom. The stream hits one million viewers and the app throws a party.",
     what: "Opening night is livestreamed from lobbies in all fifty markets. Every viewer milestone unlocks a ticket drop for the next showing.",
     amc: "Fifty lobbies on one stream, and a reason to buy for the second show.",
     where: "All fifty markets",
   },
   {
-    t: "The dolphin bucket", phase: "Opening weekend", img: "/fkd-up/idea_0.jpg", vid: `${V}/act_bucket.mp4`, src: "ai",
+    t: "The dolphin bucket", phase: "Opening weekend", img: `${G}/idea_0.jpg`, vid: `${V}/act_bucket.mp4`, src: "ai",
     from: "Dolphinland, Scotty's obsession, and the video that ends the film.",
     what: "A collectible popcorn bucket shaped like a pool-toy dolphin, sold only at AMC. Limited run, announced by the meme page with no explanation.",
     amc: "Concession revenue on every unit, and an object people post before they've seen the film.",
     where: "All fifty markets",
   },
   {
-    t: "The revolution begins", phase: "Opening weekend", img: `${V}/st_flag.jpg`, src: "film",
+    t: "The revolution begins", phase: "Opening weekend", img: `${G}/flag.jpg`, src: "film",
     from: "A flag-draped speech that ends with the whole party told to strip and join in.",
     what: "A lobby booth with the flag, the light rig and the speech on a prompter. Fans deliver it on camera. The best takes become week-two ads.",
     amc: "A lobby moment people line up for, and a free supply of content from paying customers.",
     where: "Lobby takeover markets",
   },
   {
-    t: "The driver", phase: "Opening weekend", img: "/fkd-up/idea_4.jpg", src: "ai",
+    t: "The driver", phase: "Opening weekend", img: `${G}/idea_4.jpg`, src: "ai",
     from: "A rideshare driver hears the whole night from the front seat and keeps none of it to herself.",
     what: "Free rides to AMC on opening weekend in marquee cities, driven by Improv comedians. Riders tell their worst party story on camera.",
     amc: "Groups delivered to the door, and clips from real customers.",
     where: "Marquee cities",
   },
   {
-    t: "Still my girlfriend", phase: "Opening weekend", img: "/fkd-up/idea_8.jpg", src: "ai",
-    from: "Avery's big proposal falls apart. He ends the night asking Molly if she'll keep being his girlfriend.",
-    what: "Opening night is couples night. Each lobby hosts one wildly overbuilt proposal setup, and anyone can use it to ask a much smaller question.",
-    amc: "A reason to come as a pair or a group on the night that counts most.",
-    where: "Lobby takeover markets",
+    t: "The golden horn", phase: "Rush week", img: `${G}/reveal.jpg`, src: "film",
+    from: "The film warns you about unicorn-ing in its opening card. Thirty-one minutes later it delivers: a gold horn, one glint, and BOOM.",
+    what: "Gold unicorn horns become the campaign's merch. Ambassadors hand them out at every campus party, and opening-night crowds get one at the door. No explanation until the reveal.",
+    amc: "A prop that turns every lobby photo into an ad, and a question people ask until they buy a ticket.",
+    where: "Campus kits and lobby takeovers",
   },
   {
-    t: "Head on a stick", phase: "Week two", img: `${V}/st_tots.jpg`, src: "film",
-    from: "The goblin turns up in a basket of tater tots at 2 a.m. and demands Scotty's head.",
-    what: "A ticket stub gets you tater tots at a partner diner near each marquee theater. Groups film their version of the night, and the best become week-two ads.",
-    amc: "A second-weekend push made from first-weekend audiences.",
-    where: "Marquee cities",
+    t: "Tastes like shrimp", phase: "Week two", img: `${G}/shrimp.jpg`, src: "film",
+    from: "Ivan tastes what is left in the baggie. It tastes like shrimp. Scotty is no longer vegan.",
+    what: "One weekend of shrimp-seasoned popcorn at AMC concessions, announced by the meme page with the clip. Nobody who has seen the film will order it without laughing.",
+    amc: "Concession revenue on a joke that only works after people have seen the film, which is the reason to come back with friends.",
+    where: "All fifty markets",
   },
 ];
 
@@ -302,9 +308,9 @@ export const ROLLOUT = {
     "A concert sells one night in one room, and people buy early because they don't want to miss it. We sell opening weekend the same way. Five marquee cities get a public stunt, filmed and cut into the ads for the other forty-five. Twelve get their AMC lobby dressed and staffed. The other thirty-three get a kit run by campus ambassadors.",
   ],
   tiers: [
-    { tag: "Tier 1", h: "Marquee stunts", b: "A public stunt in the city, filmed for every other market's ads.", list: ["Stunt build and permits", "Content crew and edit", "Improv comedians and talent", "Local paid social"], price: 50000, img: "/fkd-up/ai_street.jpg" },
-    { tag: "Tier 2", h: "Lobby takeovers", b: "The AMC lobby, dressed and staffed for opening weekend.", list: ["Speech booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"], price: 7500, img: "/fkd-up/ai_booth.jpg" },
-    { tag: "Tier 3", h: "Campus kits", b: "A party in a box, run by student ambassadors.", list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/ai_kit.jpg" },
+    { tag: "Tier 1", h: "Marquee stunts", b: "A public stunt in the city, filmed for every other market's ads.", list: ["Stunt build and permits", "Content crew and edit", "Improv comedians and talent", "Local paid social"], price: 50000, img: `${G}/ai_street.jpg` },
+    { tag: "Tier 2", h: "Lobby takeovers", b: "The AMC lobby, dressed and staffed for opening weekend.", list: ["Speech booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"], price: 7500, img: `${G}/ai_booth.jpg` },
+    { tag: "Tier 3", h: "Campus kits", b: "A party in a box, run by student ambassadors.", list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"], price: 2500, img: `${G}/ai_kit.jpg` },
   ],
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
   mapNote: "The full fifty-market list is matched to AMC locations once we're working together.",
