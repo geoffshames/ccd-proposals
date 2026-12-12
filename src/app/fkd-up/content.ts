@@ -252,7 +252,7 @@ export const IDEAS: Idea[] = [
   {
     t: "Party in a box", phase: "Rush week", img: "/fkd-up/v6/idea_box.jpg", src: "ai",
     from: "Jenny's party business is the engine of the plot. She is hired to save Scotty's dead party.",
-    what: "Everything the film's party needs, in one box: an inflatable dolphin, a disposable camera, lube, shot glasses, a gold unicorn horn you will not want to explain to your parents, and a baggie we left empty on purpose. Ambassadors throw a real party with it, the disposable camera rolls get posted, and the best party in each market wins a private screening.",
+    what: "Everything the film's party needs, in one box: an inflatable dolphin, a disposable camera, lube, shot glasses, tequila, a DO NOT DISTURB sign, a hangover kit, a gold unicorn horn you will not want to explain to your parents, and a baggie we left empty on purpose. Ambassadors throw a real party with it, the disposable camera rolls get posted, and the best party in each market wins a private screening.",
     amc: "Thirty-three campuses throwing the film's party for it, with unboxing videos that sell the tone before anyone sees a trailer. Every party ends at an AMC.",
     where: "Campus party markets",
   },
