@@ -1303,10 +1303,10 @@ function Ask() {
         </div>
       </div>
       <div className={s.finale} id="talk">
-        <img src={`${G}/o_1476.jpg`} alt="" className={s.finaleBg} />
+        <video src={`${V6}/loop_flag.mp4`} poster={`${G}/o_flag.jpg`} className={s.finaleBg} autoPlay muted loop playsInline preload="none" />
         <div className={s.finaleShade} aria-hidden="true" />
         <div className={s.finaleIn}>
-          <span className={s.mono}>Viewer discretion is advised</span>
+          <span className={s.mono}>Strip off your clothes and join the revolution</span>
           <p>{NEXT.line}</p>
           <a href={MAIL} className={s.finaleCta}>
             Talk To Us
