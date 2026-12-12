@@ -12,7 +12,7 @@ import Lenis from "lenis";
 import s from "./fkd.module.css";
 import {
   PASSWORD, NAV, GATE, HERO, FILM, CLIPS, clipSrc, clipPoster, CREDITS, CONTAINS, GAP, PULSE, AUD, IDEAS_HEAD, LEAD, IDEAS, IDEA_PHASES,
-  ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, V5, type Idea, type Clip,
+  ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, V5, V6, DEAL, type Idea, type Clip,
 } from "./content";
 import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
 
@@ -23,19 +23,18 @@ const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const usd = (n: number) => `$${fmt(n)}`;
 const noopSub = () => () => {};
 const V = "/fkd-up/v4";
-const G = `${V5}/g`;
+const G = V6;
 const WARN_TOTAL = CONTAINS.list.length;
 const WARN_ON_SCREEN = CLIPS.filter((c) => c.warn !== undefined).length;
 
-const OPENERS: Record<string, string> = {
-  film: `${G}/horn.jpg`,
-  gap: `${G}/flag.jpg`,
-  pulse: `${G}/chat.jpg`,
-  audience: `${G}/stream.jpg`,
-  ideas: `${G}/dolphin.jpg`,
-  rollout: `${G}/crowd.jpg`,
-  budget: `${G}/goblin.jpg`,
-  ask: `${G}/face.jpg`,
+const OPENERS: Record<string, { src: string; pos?: string }> = {
+  film: { src: `${G}/o_2952.jpg`, pos: "50% 45%" },
+  audience: { src: `${G}/o_1836.jpg`, pos: "40% 40%" },
+  gap: { src: `${G}/flag.jpg`, pos: "55% 50%" },
+  ideas: { src: `${G}/o_3132.jpg`, pos: "45% 40%" },
+  rollout: { src: `${G}/o_3012.jpg`, pos: "28% 40%" },
+  budget: { src: `${G}/o_1500.jpg`, pos: "52% 35%" },
+  ask: { src: `${G}/o_3672.jpg`, pos: "48% 40%" },
 };
 
 /* ------------------------------------------------------------------ shared state: the warning card */
@@ -68,7 +67,7 @@ function Opener({ id, n, label, title, body }: { id: string; n: string; label: s
   return (
     <>
       <div className={s.opener} ref={ref}>
-        <motion.img src={OPENERS[id]} alt="" className={s.openerImg} style={reduce ? undefined : { y, scale: sc }} />
+        <motion.img src={OPENERS[id].src} alt="" className={s.openerImg} style={reduce ? { objectPosition: OPENERS[id].pos } : { y, scale: sc, objectPosition: OPENERS[id].pos }} />
         <div className={s.openerShade} aria-hidden="true" />
         <div className={s.openerIn}>
           <Reveal className={s.openerTag}>
@@ -116,7 +115,7 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   };
   return (
     <div className={s.gate} data-open={open ? "" : undefined} aria-hidden={open}>
-      <img src={`${G}/reveal.jpg`} alt="" className={s.gateBg} />
+      <img src={`${G}/o_2952.jpg`} alt="" className={s.gateBg} />
       <div className={s.gateCard}>
         <span className={s.gateWarn}>{GATE.head}</span>
         <p>{GATE.body}</p>
@@ -242,6 +241,29 @@ function Hero({ open }: { open: boolean }) {
   );
 }
 
+/* ------------------------------------------------------------------ the deal */
+
+function Deal() {
+  return (
+    <section className={s.deal} aria-label={DEAL.head}>
+      <div className={s.wrap}>
+        <span className={s.mono}>{DEAL.head}</span>
+        <div className={s.dealGrid}>
+          {DEAL.cells.map((c, i) => (
+            <Reveal key={c.v} delay={i * 0.06} className={s.dealCell}>
+              <b>{c.v}</b>
+              <span>{c.l}</span>
+            </Reveal>
+          ))}
+        </div>
+        <a href="#ask" className={s.dealLink}>
+          See the ask
+        </a>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ the warning card */
 
 function WarningCard() {
@@ -310,7 +332,7 @@ function Lens() {
     <div className={s.lens} ref={ref} style={reduce ? { height: "auto" } : undefined}>
       <div className={s.lensStick}>
         <motion.div className={s.lensMedia} style={reduce ? undefined : { clipPath: clip }}>
-          <video src={`${V5}/loop_horn.mp4`} poster={`${G}/horn.jpg`} autoPlay muted loop playsInline preload="auto" />
+          <video src={`${V6}/loop_horn.mp4`} poster={`${G}/horn.jpg`} autoPlay muted loop playsInline preload="auto" />
         </motion.div>
         <motion.div className={s.lensTop} style={reduce ? undefined : { opacity: tOp }}>
           <span className={s.mono}>Line two of the warning card</span>
@@ -696,128 +718,49 @@ function Gap() {
             <small>{GAP.leawood.src}</small>
           </Reveal>
         </div>
+        <div className={s.pulseBlock}>
+          <div className={s.subRow}>
+            <span className={s.mono}>The audience is asking for it</span>
+            <span className={s.monoDim}>{PULSE.stats.map((x) => `${x.v} ${x.label}`).join(", ")}</span>
+          </div>
+          <div className={s.pulseGrid}>
+            <Reveal className={s.themes}>
+              <span className={s.chartLabel}>Why people say studio comedies disappeared</span>
+              <ul>
+                {PULSE.themes.map((t, i) => (
+                  <li key={t.t} data-k={t.k}>
+                    <div className={s.themeTop}>
+                      <b>{t.t}</b>
+                      <span>{t.share.toFixed(1)}%</span>
+                    </div>
+                    <small>{t.d}</small>
+                    <i>
+                      <motion.b initial={{ scaleX: 0 }} whileInView={{ scaleX: t.share / PULSE.themes[0].share }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease: EASE }} />
+                    </i>
+                  </li>
+                ))}
+              </ul>
+              <p className={s.chartSrc}>{PULSE.themesNote}</p>
+            </Reveal>
+            <div className={s.objList}>
+              <span className={s.chartLabel}>Three objections, answered</span>
+              {PULSE.answers.map((a, i) => (
+                <Reveal key={a.them} y={14} delay={i * 0.06} className={s.objItem}>
+                  <p className={s.objQ}>&ldquo;{a.them}&rdquo;</p>
+                  <small>Reddit, {a.up}</small>
+                  <p className={s.objA}>{a.us}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <p className={s.chartSrc}>{PULSE.src}</p>
+        </div>
       </div>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ 03 the pulse */
-
-function Phone() {
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { margin: "-20% 0px" });
-  const [n, setN] = useState(0);
-  const [typing, setTyping] = useState(false);
-  useEffect(() => {
-    if (!seen) return;
-    let alive = true;
-    let i = n;
-    const step = () => {
-      if (!alive) return;
-      setTyping(true);
-      setTimeout(() => {
-        if (!alive) return;
-        setTyping(false);
-        i = i >= PULSE.chat.length ? 1 : i + 1;
-        setN(i);
-        setTimeout(step, i >= PULSE.chat.length ? 4200 : 1500);
-      }, 1100);
-    };
-    const t = setTimeout(step, 400);
-    return () => {
-      alive = false;
-      clearTimeout(t);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen]);
-  const msgs = PULSE.chat.slice(0, n);
-  return (
-    <div className={s.phone} ref={ref}>
-      <div className={s.phoneTop}>
-        <span className={s.phoneAvatar}>?</span>
-        <div>
-          <b>where did comedies go</b>
-          <small>23 threads, 299 replies</small>
-        </div>
-      </div>
-      <div className={s.phoneBody}>
-        {msgs.map((m, i) => (
-          <motion.div key={`${i}-${m.q}`} className={s.bubble} initial={{ opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.35, ease: EASE }}>
-            <p>{m.q}</p>
-            <span className={s.bubbleUp}>&#9650; {m.up}</span>
-          </motion.div>
-        ))}
-        {typing && (
-          <div className={s.typing} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
-      </div>
-      <div className={s.phoneBar} aria-hidden="true">
-        <span>Reply to the thread</span>
-      </div>
-    </div>
-  );
-}
-
-function Pulse() {
-  return (
-    <section className={s.chapter} id="pulse">
-      <Opener id="pulse" n={PULSE.n} label={PULSE.label} title={PULSE.title} body={PULSE.body} />
-      <div className={s.wrap}>
-        <div className={s.statLine}>
-          {PULSE.stats.map((x) => (
-            <span key={x.label}>
-              <b>{x.v}</b>
-              {x.label}
-            </span>
-          ))}
-        </div>
-        <div className={s.pulseGrid}>
-          <Reveal className={s.themes}>
-            <span className={s.chartLabel}>What people say killed the studio comedy</span>
-            <ul>
-              {PULSE.themes.map((t, i) => (
-                <li key={t.t} data-k={t.k}>
-                  <div className={s.themeTop}>
-                    <b>{t.t}</b>
-                    <span>{t.share.toFixed(1)}%</span>
-                  </div>
-                  <small>{t.d}</small>
-                  <i>
-                    <motion.b initial={{ scaleX: 0 }} whileInView={{ scaleX: t.share / PULSE.themes[0].share }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease: EASE }} />
-                  </i>
-                </li>
-              ))}
-            </ul>
-            <p className={s.chartSrc}>{PULSE.themesNote}</p>
-          </Reveal>
-          <Reveal delay={0.1} className={s.phoneWrap}>
-            <Phone />
-          </Reveal>
-        </div>
-        <div className={s.objections}>
-          <h3 className={s.subHead}>Three objections, answered</h3>
-          {PULSE.answers.map((a, i) => (
-            <div key={a.them} className={s.objRow}>
-              <Reveal y={16} className={s.objThem}>
-                <span>Reddit, {a.up}</span>
-                <p>{a.them}</p>
-              </Reveal>
-              <Reveal y={16} delay={0.2 + i * 0.05} className={s.objUs}>
-                <span>Our answer</span>
-                <p>{a.us}</p>
-              </Reveal>
-            </div>
-          ))}
-        </div>
-        <p className={s.chartSrc}>{PULSE.src}</p>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ 04 the audience */
 
@@ -930,7 +873,7 @@ function Audience() {
         </div>
         <Reveal className={s.improv}>
           <div className={s.improvImg}>
-            <img src={`${G}/ai_stage.jpg`} alt="" />
+            <img src="/fkd-up/ai_stage.jpg" alt="" />
             <span className={s.tag}>AI example image</span>
           </div>
           <div className={s.improvTx}>
@@ -961,7 +904,7 @@ function Lead() {
     <div className={s.lead}>
       <button type="button" className={s.leadCard} onMouseEnter={() => setFilm(true)} onMouseLeave={() => setFilm(false)} onClick={() => setFilm((f) => !f)} aria-label="Show the scene from the film">
         <img src={LEAD.img} alt="" />
-        <video className={s.g} src={`${V5}/loop_dolphin.mp4`} muted autoPlay loop playsInline preload="none" data-show={film ? "" : undefined} />
+        <video className={s.g} src={`${V6}/loop_dolphin.mp4`} muted autoPlay loop playsInline preload="none" data-show={film ? "" : undefined} />
         <span className={s.leadHint}>{film ? "From the film, 72:22" : "Hover for the scene"}</span>
       </button>
       <div className={s.leadTx}>
@@ -1057,7 +1000,7 @@ function Ideas() {
 
 /* ------------------------------------------------------------------ 06 the rollout */
 
-const TIER_VIDEO = [`${V}/act_fountain.mp4`, `${V}/act_lobby.mp4`, `${V}/act_quad.mp4`];
+const TIER_VIDEO = [`${V6}/act_street.mp4`, `${V6}/act_lobby.mp4`, `${V}/act_quad.mp4`];
 
 function Tiers() {
   return (
@@ -1244,9 +1187,9 @@ function Budget() {
             </div>
             <div className={s.counts}>
               {[
-                { v: z.counts.stunts, l: "Marquee stunts" },
-                { v: z.counts.lobbies, l: "Lobby takeovers" },
-                { v: z.counts.kits, l: "Campus kits" },
+                { v: z.counts.stunts, l: "Marquee parties" },
+                { v: z.counts.lobbies, l: "Lobby parties" },
+                { v: z.counts.kits, l: "Campus parties" },
                 { v: 50, l: "Markets covered" },
               ].map((c) => (
                 <div key={c.l}>
@@ -1360,7 +1303,7 @@ function Ask() {
         </div>
       </div>
       <div className={s.finale} id="talk">
-        <img src={`${G}/boom.jpg`} alt="" className={s.finaleBg} />
+        <img src={`${G}/o_1476.jpg`} alt="" className={s.finaleBg} />
         <div className={s.finaleShade} aria-hidden="true" />
         <div className={s.finaleIn}>
           <span className={s.mono}>Viewer discretion is advised</span>
@@ -1437,11 +1380,11 @@ export default function FkdUpClient() {
         <Progress />
         <TopBar active={active} />
         <Hero open={open} />
+        <Deal />
         <WarningCard />
         <Film />
-        <Gap />
-        <Pulse />
         <Audience />
+        <Gap />
         <Ideas />
         <Rollout />
         <Budget />

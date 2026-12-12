@@ -37,9 +37,9 @@
 .red { color: var(--red); }
 
 /* the grade, for live video */
-.g { filter: grayscale(1) contrast(1.22) brightness(0.86); }
+.g { filter: contrast(1.05) saturate(1.08); }
 
-.grain { position: fixed; inset: -50%; z-index: 80; pointer-events: none; opacity: 0.075; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: grain 1.2s steps(6) infinite; }
+.grain { position: fixed; inset: -50%; z-index: 80; pointer-events: none; opacity: 0.035; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: grain 1.2s steps(6) infinite; }
 @keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -2%); } 60% { transform: translate(-2%, -4%); } 80% { transform: translate(4%, 2%); } 100% { transform: translate(0, 0); } }
 
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); position: relative; }
@@ -112,6 +112,16 @@
 .heroCue { position: absolute; right: var(--gut); top: 50%; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); writing-mode: vertical-rl; }
 .heroCue i { width: 1px; height: 56px; background: linear-gradient(var(--red), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ------------------------------------------------------------------ the deal */
+.deal { position: relative; padding: clamp(56px, 8vh, 96px) 0 clamp(24px, 4vh, 48px); background: var(--ink); }
+.dealGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; border-top: 1px solid var(--line2); }
+.dealCell { padding: 24px 24px 8px 0; display: grid; gap: 12px; align-content: start; }
+.dealCell + .dealCell { padding-left: 24px; border-left: 1px solid var(--line); }
+.dealCell b { font-family: var(--display); font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: 0.88; letter-spacing: -0.045em; }
+.dealCell:nth-child(3) b { color: var(--red); }
+.dealCell span { font-size: 15px; line-height: 1.5; color: var(--text2); max-width: 30ch; }
+.dealLink { display: inline-block; margin-top: 28px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--red); border-bottom: 1px solid rgba(253,55,55,0.5); padding-bottom: 4px; }
 
 /* ------------------------------------------------------------------ the warning card */
 .warnSec { position: relative; padding: var(--sec) var(--gut); background: var(--ink); }
@@ -637,4 +647,19 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .grain, .heroCue i, .mapPulse { animation: none !important; }
+}
+
+/* market: pulse merged */
+.pulseBlock { margin-top: clamp(56px, 8vh, 96px); }
+.objList { display: grid; gap: 0; align-content: start; }
+.objItem { padding: 22px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.objList .chartLabel { margin-bottom: 18px; }
+.objQ { font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
+.objItem small { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.objA { font-size: 15.5px; line-height: 1.55; color: var(--text2); border-left: 2px solid var(--red); padding-left: 16px; margin-top: 4px; }
+.pulseGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .dealGrid { grid-template-columns: 1fr 1fr; }
+  .dealCell, .dealCell + .dealCell { padding: 20px 14px 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .opener { height: 76svh; min-height: 520px; }
 }

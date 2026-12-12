@@ -7,18 +7,28 @@
 export const PASSWORD = "MOBB";
 const V = "/fkd-up/v4";
 export const V5 = "/fkd-up/v5";
-const G = "/fkd-up/v5/g";
+export const V6 = "/fkd-up/v6";
+const G = "/fkd-up/v6";
 
 export const NAV = [
   { id: "film", label: "The Film" },
-  { id: "gap", label: "The Gap" },
-  { id: "pulse", label: "The Pulse" },
   { id: "audience", label: "The Audience" },
-  { id: "ideas", label: "The Ideas" },
+  { id: "gap", label: "The Market" },
+  { id: "ideas", label: "The Party" },
   { id: "rollout", label: "The Rollout" },
   { id: "budget", label: "The Number" },
   { id: "ask", label: "The Ask" },
 ];
+
+export const DEAL = {
+  head: "The deal",
+  cells: [
+    { v: "91 min", l: "A finished hard-R college party comedy. Picture, sound and color locked." },
+    { v: "2M+", l: "College-age people reached every month by our meme page, with $0 spent." },
+    { v: "$600K", l: "Launches opening weekend as a party in all fifty college markets." },
+    { v: "2027", l: "A March, July or September window, released through Leawood Films on AMC screens." },
+  ],
+};
 
 export const GATE = {
   head: "Warning",
@@ -27,7 +37,7 @@ export const GATE = {
 
 export const HERO = {
   reel: "/fkd-up/reel.mp4",
-  poster: `${G}/reel_poster.jpg`,
+  poster: "/fkd-up/reel_poster.jpg",
   kicker: "Laff Mobb Studios presents",
   specs: ["Hard R", "91 minutes", "Finished", "For AMC, 2027"],
   containsHead: "This proposal contains",
@@ -99,8 +109,8 @@ export const CONTAINS = {
 /* ---------- 02 the gap ---------- */
 
 export const GAP = {
-  n: "02",
-  label: "The gap",
+  n: "03",
+  label: "The market",
   title: ["Hard-R comedy was the best return in Hollywood.", "Then the studios stopped making it."],
   body: [
     "From 1995 to 2008, comedy took close to a fifth of every ticket sold in North America. Since 2017 it has not cleared 13% once. The films that built that share were cheap: nine of the defining R-rated comedies cost between $11M and $40M and returned six to twenty-one times their budget.",
@@ -162,7 +172,7 @@ export const PULSE = {
 /* ---------- 04 the audience ---------- */
 
 export const AUD = {
-  n: "04",
+  n: "02",
   label: "The audience",
   title: ["We built the crowd first.", "They don't know there's a movie yet."],
   body: [
@@ -198,10 +208,10 @@ export type IdeaPhase = (typeof IDEA_PHASES)[number];
 export type Idea = { t: string; phase: IdeaPhase; img: string; vid?: string; src: "film" | "ai"; from: string; what: string; amc: string; where: string };
 
 export const IDEAS_HEAD = {
-  n: "05",
-  label: "The ideas",
-  title: ["Twelve ideas.", "Every one comes from a scene."],
-  body: ["The campaign tells the film's jokes, so the trailer, the stunts and the lobby all point at the same movie. Open any idea for the scene it comes from, the plan and what it does for AMC."],
+  n: "04",
+  label: "The party",
+  title: ["The launch is a party.", "Every idea comes from a scene."],
+  body: ["FKD UP! is one night at one party, so the launch throws one. Twelve ideas, each built on a scene from the film, take the party from campus to the AMC lobby on opening weekend. Open any idea for the scene it comes from, the plan and what it does for AMC."],
 };
 
 export const LEAD = {
@@ -214,7 +224,7 @@ export const LEAD = {
     "It plays before anyone knows FKD UP! exists. The internet tries to figure out what it is. At four weeks out, FKD UP University claims it, and the real trailer drops.",
   ],
   amc: "A teaser that earns attention on its own, and a reveal that turns that attention into ticket intent.",
-  img: `${G}/st_dolphin_card.jpg`,
+  img: "/fkd-up/v4/st_dolphin_card.jpg",
   img2: `${G}/dolphin.jpg`,
 };
 
@@ -227,28 +237,28 @@ export const IDEAS: Idea[] = [
     where: "All fifty markets",
   },
   {
-    t: "Talk to your goblin", phase: "Enroll", img: `${G}/goblin.jpg`, src: "film",
+    t: "Talk to your goblin", phase: "Enroll", img: `${G}/goblin_real.jpg`, src: "film",
     from: "Avery's video game goblin bursts out of his chest in a bathroom and tells him his life is a fantasy.",
     what: "A face filter built from the film's own goblin. It climbs out of your chest and roasts whatever you just told it. Seeded through the meme page and the campus ambassadors.",
     amc: "The film's character in millions of feeds months before release, made by the audience itself.",
     where: "Online and every campus",
   },
   {
-    t: "The Dean's orientation", phase: "Rush week", img: `${G}/idea_7.jpg`, src: "ai",
+    t: "The Dean's orientation", phase: "Rush week", img: "/fkd-up/idea_7.jpg", src: "ai",
     from: "Dope As Yola hosts the campaign as the Dean of FKD UP University.",
     what: "Yola runs orientation: a live set on campus and at the local Improv, with enrollment at the door. Enrolled students get tickets first.",
     amc: "A list of ticket buyers in every market, sorted by nearest AMC.",
-    where: "Marquee and lobby markets",
+    where: "Marquee and lobby party markets",
   },
   {
-    t: "Party in a box", phase: "Rush week", img: `${G}/idea_3.jpg`, src: "ai",
+    t: "Party in a box", phase: "Rush week", img: "/fkd-up/idea_3.jpg", src: "ai",
     from: "Jenny's party business is the engine of the plot. She is hired to save Scotty's dead party.",
     what: "The campus kit ships as a booking from Jenny's company. Ambassadors throw a real party with it, and the best party in each market wins a private screening.",
     amc: "Thirty-three campuses running their own events, each one ending at an AMC.",
-    where: "Campus kit markets",
+    where: "Campus party markets",
   },
   {
-    t: "Scotty's phone", phase: "Enroll", img: `${G}/idea_9.jpg`, src: "ai",
+    t: "Scotty's phone", phase: "Enroll", img: "/fkd-up/idea_9.jpg", src: "ai",
     from: "A photo from Scotty's phone goes to every contact in it, and the replies pour in.",
     what: "The text list is Scotty's phone. Subscribers get messages clearly meant for someone else, then the trailer, then their ticket link.",
     amc: "A direct line to buyers that doesn't depend on an algorithm.",
@@ -262,7 +272,7 @@ export const IDEAS: Idea[] = [
     where: "All fifty markets",
   },
   {
-    t: "The dolphin bucket", phase: "Opening weekend", img: `${G}/idea_0.jpg`, vid: `${V}/act_bucket.mp4`, src: "ai",
+    t: "The dolphin bucket", phase: "Opening weekend", img: "/fkd-up/idea_0.jpg", vid: `${V}/act_bucket.mp4`, src: "ai",
     from: "Dolphinland, Scotty's obsession, and the video that ends the film.",
     what: "A collectible popcorn bucket shaped like a pool-toy dolphin, sold only at AMC. Limited run, announced by the meme page with no explanation.",
     amc: "Concession revenue on every unit, and an object people post before they've seen the film.",
@@ -273,10 +283,10 @@ export const IDEAS: Idea[] = [
     from: "A flag-draped speech that ends with the whole party told to strip and join in.",
     what: "A lobby booth with the flag, the light rig and the speech on a prompter. Fans deliver it on camera. The best takes become week-two ads.",
     amc: "A lobby moment people line up for, and a free supply of content from paying customers.",
-    where: "Lobby takeover markets",
+    where: "Lobby party markets",
   },
   {
-    t: "The driver", phase: "Opening weekend", img: `${G}/idea_4.jpg`, src: "ai",
+    t: "The driver", phase: "Opening weekend", img: "/fkd-up/idea_4.jpg", src: "ai",
     from: "A rideshare driver hears the whole night from the front seat and keeps none of it to herself.",
     what: "Free rides to AMC on opening weekend in marquee cities, driven by Improv comedians. Riders tell their worst party story on camera.",
     amc: "Groups delivered to the door, and clips from real customers.",
@@ -287,7 +297,7 @@ export const IDEAS: Idea[] = [
     from: "The film warns you about unicorn-ing in its opening card. Thirty-one minutes later it delivers: a gold horn, one glint, and BOOM.",
     what: "Gold unicorn horns become the campaign's merch. Ambassadors hand them out at every campus party, and opening-night crowds get one at the door. No explanation until the reveal.",
     amc: "A prop that turns every lobby photo into an ad, and a question people ask until they buy a ticket.",
-    where: "Campus kits and lobby takeovers",
+    where: "Campus and lobby parties",
   },
   {
     t: "Tastes like shrimp", phase: "Week two", img: `${G}/shrimp.jpg`, src: "film",
@@ -301,21 +311,21 @@ export const IDEAS: Idea[] = [
 /* ---------- 06 the rollout ---------- */
 
 export const ROLLOUT = {
-  n: "06",
+  n: "05",
   label: "The rollout",
-  title: ["Fifty markets.", "Sold like a concert."],
+  title: ["Fifty markets.", "Fifty parties."],
   body: [
-    "A concert sells one night in one room, and people buy early because they don't want to miss it. We sell opening weekend the same way. Five marquee cities get a public stunt, filmed and cut into the ads for the other forty-five. Twelve get their AMC lobby dressed and staffed. The other thirty-three get a kit run by campus ambassadors.",
+    "Opening weekend is sold like the party nobody wants to miss. Five marquee cities get a public party, filmed and cut into the ads for the other forty-five. Twelve AMC lobbies become the party on opening night. The other thirty-three markets get a campus party thrown by student ambassadors, ending at the nearest AMC.",
   ],
   tiers: [
-    { tag: "Tier 1", h: "Marquee stunts", b: "A public stunt in the city, filmed for every other market's ads.", list: ["Stunt build and permits", "Content crew and edit", "Improv comedians and talent", "Local paid social"], price: 50000, img: `${G}/ai_street.jpg` },
-    { tag: "Tier 2", h: "Lobby takeovers", b: "The AMC lobby, dressed and staffed for opening weekend.", list: ["Speech booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"], price: 7500, img: `${G}/ai_booth.jpg` },
-    { tag: "Tier 3", h: "Campus kits", b: "A party in a box, run by student ambassadors.", list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"], price: 2500, img: `${G}/ai_kit.jpg` },
+    { tag: "Tier 1", h: "Marquee parties", b: "A public party in the city, filmed for every other market's ads.", list: ["Party build and permits", "Content crew and edit", "Improv comedians and DJs", "Local paid social"], price: 50000, img: "/fkd-up/ai_street.jpg" },
+    { tag: "Tier 2", h: "Lobby parties", b: "The AMC lobby becomes the party on opening night.", list: ["DJ, lights and lobby dressing", "Speech booth and photo wall", "Local comedian host", "Street team on opening weekend"], price: 7500, img: `${G}/ai_lobby.jpg` },
+    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/ai_kit.jpg" },
   ],
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
   mapNote: "The full fifty-market list is matched to AMC locations once we're working together.",
   clock: {
-    channels: ["Meme page and ambassadors", "Text and email list", "Creators and comedians", "The Improv network", "Paid media", "Stunts and lobbies"],
+    channels: ["Meme page and ambassadors", "Text and email list", "Creators and comedians", "The Improv network", "Paid media", "Marquee and lobby parties"],
     phases: [
       { n: "01", h: "Enroll", when: "Now to 12 weeks out", goal: "Grow the page and the list before anyone knows there is a film.", w: [5, 3, 2, 1, 0, 0], kpi: "Followers, list size, share rate" },
       { n: "02", h: "Rush week", when: "12 to 6 weeks out", goal: "Put the brand on campus in person.", w: [5, 3, 3, 4, 0, 2], kpi: "Students enrolled per campus" },
@@ -337,18 +347,18 @@ export const ROLLOUT = {
 /* ---------- 07 the number ---------- */
 
 export const BUDGET = {
-  n: "07",
+  n: "06",
   label: "The number",
   title: ["$600,000", "launches all fifty markets."],
-  body: ["Every size covers all fifty markets. The small is activations only. The large, which we recommend, adds a fifth stunt, five more lobbies, paid media and a content crew. The jumbo adds one more stunt, eight more lobbies and five extras we can include at little added cost."],
+  body: ["Every size covers all fifty markets. The small is activations only. The large, which we recommend, adds a fifth marquee party, five more lobby parties, paid media and a content crew. The jumbo adds one more marquee party, eight more lobby parties and five extras we can include at little added cost."],
   sizes: [
     {
       key: "small", name: "Small", price: 350000, tag: "Activations only",
       counts: { stunts: 4, lobbies: 7, kits: 39 },
       lines: [
-        { h: "Marquee stunts", q: "4 at $50,000", amt: 200000, c: 0 },
-        { h: "Lobby takeovers", q: "7 at $7,500", amt: 52500, c: 1 },
-        { h: "Campus kits", q: "39 at $2,500", amt: 97500, c: 2 },
+        { h: "Marquee parties", q: "4 at $50,000", amt: 200000, c: 0 },
+        { h: "Lobby parties", q: "7 at $7,500", amt: 52500, c: 1 },
+        { h: "Campus parties", q: "39 at $2,500", amt: 97500, c: 2 },
       ],
       bonus: [] as string[],
     },
@@ -356,9 +366,9 @@ export const BUDGET = {
       key: "large", name: "Large", price: 600000, tag: "Recommended",
       counts: { stunts: 5, lobbies: 12, kits: 33 },
       lines: [
-        { h: "Marquee stunts", q: "5 at $50,000", amt: 250000, c: 0 },
-        { h: "Lobby takeovers", q: "12 at $7,500", amt: 90000, c: 1 },
-        { h: "Campus kits", q: "33 at $2,500", amt: 82500, c: 2 },
+        { h: "Marquee parties", q: "5 at $50,000", amt: 250000, c: 0 },
+        { h: "Lobby parties", q: "12 at $7,500", amt: 90000, c: 1 },
+        { h: "Campus parties", q: "33 at $2,500", amt: 82500, c: 2 },
         { h: "Paid media", q: "Connected TV and late-night TV", amt: 100000, c: 3 },
         { h: "Content and creators", q: "Crews, comedians and creators", amt: 77500, c: 4 },
       ],
@@ -368,23 +378,23 @@ export const BUDGET = {
       key: "jumbo", name: "Jumbo", price: 700000, tag: "Most reach",
       counts: { stunts: 6, lobbies: 20, kits: 24 },
       lines: [
-        { h: "Marquee stunts", q: "6 at $50,000", amt: 300000, c: 0 },
-        { h: "Lobby takeovers", q: "20 at $7,500", amt: 150000, c: 1 },
-        { h: "Campus kits", q: "24 at $2,500", amt: 60000, c: 2 },
+        { h: "Marquee parties", q: "6 at $50,000", amt: 300000, c: 0 },
+        { h: "Lobby parties", q: "20 at $7,500", amt: 150000, c: 1 },
+        { h: "Campus parties", q: "24 at $2,500", amt: 60000, c: 2 },
         { h: "Paid media", q: "Connected TV and late-night TV", amt: 110000, c: 3 },
         { h: "Content and creators", q: "Crews, comedians and creators", amt: 80000, c: 4 },
       ],
       bonus: ["Yola live at five Improv clubs", "New ads cut from opening-weekend crowds", "Twelve-episode social series for AMC's channels", "First look at Laff Mobb's second film", "Live dashboard of every market's results"],
     },
   ],
-  extras: ["Every Improv channel, in kind", "@fkdupuniversity and its ambassadors", "Brand partners on stunt costs"],
+  extras: ["Every Improv channel, in kind", "@fkdupuniversity and its ambassadors", "Brand partners on party costs"],
   note: "Proposed by Crowd Control. Every size covers fifty markets.",
 };
 
 /* ---------- 08 the ask ---------- */
 
 export const ASK = {
-  n: "08",
+  n: "07",
   label: "The ask",
   title: ["The film is finished. The campaign is built.", "We need a distributor and a launch budget."],
   items: [
