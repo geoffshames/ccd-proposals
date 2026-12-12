@@ -21,7 +21,9 @@ export const A = {
 
 export const NAV = [
   { id: "film", label: "The Film" },
+  { id: "studio", label: "Studio" },
   { id: "audience", label: "Audience" },
+  { id: "improv", label: "Improv" },
   { id: "plan", label: "The Plan" },
   { id: "budget", label: "Budget" },
   { id: "markets", label: "Markets" },
@@ -29,11 +31,11 @@ export const NAV = [
 ];
 
 export const HERO = {
-  kicker: "For AMC / Laff Mobb Presents",
+  kicker: "For AMC / Laff Mobb Studios",
   title: "FKD UP!",
   date: "Prepared for AMC / December 2026",
-  line: "A finished hard-R comedy. A turnkey launch. One sign-off.",
-  sub: "The film is done, the audience is already gathering online, and the launch is planned market by market. Here's the whole thing on one page.",
+  line: "A finished hard-R comedy. The first film from a new comedy studio. A turnkey launch.",
+  sub: "FKD UP! is film one of a Laff Mobb Studios slate, backed by every Improv club in the country. The film is done, the audience is already gathering online, and the launch is planned market by market.",
   stats: [
     { value: 0, prefix: "", suffix: "", text: "2–3M", label: "free monthly impressions on @FKDUPUniversity, and climbing" },
     { value: 50, prefix: "", suffix: "", label: "college markets on day one" },
@@ -41,7 +43,7 @@ export const HERO = {
   ],
 };
 
-export const MARQUEE = ["Laff Mobb Presents", "FKD UP!", "Hard R", "College Markets", "Lobby Takeovers", "Campus Ambassadors", "Dope As Yola", "The Improv", "Opening Weekend", "@FKDUPUniversity", "Rinse and Repeat"];
+export const MARQUEE = ["Laff Mobb Studios", "FKD UP!", "Film One of Many", "Every Improv Club", "Hard R", "College Markets", "Lobby Takeovers", "Campus Ambassadors", "Dope As Yola", "The Improv", "Opening Weekend", "@FKDUPUniversity", "Rinse and Repeat"];
 
 export const FILM = {
   intro:
@@ -56,7 +58,8 @@ export const FILM = {
     { k: "The face", v: "Dope As Yola, comedian and one of the biggest names in cannabis culture, is the Dean of FKD UP University." },
     { k: "The brand", v: "@FKDUPUniversity, live since July 2026: a college party meme brand doing 2–3M impressions a month for free, built before the movie is ever revealed." },
     { k: "On campus", v: "About 100 campus ambassadors recruited so far, with more joining through Greek life and student orgs." },
-    { k: "Comedy partner", v: "The Improv comedy chain backs the film with email, on-site screens, social and comedians from its stages." },
+    { k: "The studio", v: "Laff Mobb Studios: a slate of low-budget, high-quality comedies. FKD UP! is the first." },
+    { k: "Comedy partner", v: "A full partnership with The Improv: every club in the chain and all of its marketing, from email to screens to stages." },
     { k: "The window", v: "Spring break (March), July or back to school (September) 2027. AMC's calendar picks." },
   ],
 };
@@ -64,6 +67,39 @@ export const FILM = {
 export const BANDS = {
   laugh: { img: A.quad, kicker: "The opportunity", line: "This crowd comes back every week. Give them a reason.", alt: "Students at an outdoor movie party on a campus quad at night" },
   street: { img: A.street, kicker: "Marquee markets", line: "Four stunts. Fifty markets of content.", alt: "A giant red cup stunt on a city street at night with a crowd filming" },
+};
+
+export const STUDIO = {
+  intro:
+    "FKD UP! isn't a one-off. It's the first release from Laff Mobb Studios, a comedy studio built the way Blumhouse built horror: low budgets, high quality and a steady line of films under one brand. AMC isn't picking up one movie. It's getting in on film one of a slate.",
+  pillars: [
+    { h: "A steady slate", b: "Low-budget, high-quality comedies released back to back, each built to pay off in a focused rollout like this one." },
+    { h: "Yola, again", b: "Dope As Yola returns as a recurring franchise. The next project already has a treatment." },
+    { h: "Finished films, picked up", b: "There are young comedy filmmakers with finished films and nowhere to sell them. Laff Mobb picks them up on fair revenue share and releases them under its banner." },
+    { h: "One marketing machine", b: "@FKDUPUniversity, the ambassadors and the Improv are built once and reused on every film after this, so each launch costs less." },
+    { h: "More than film", b: "TV, touring, merch and podcasts around the same comedians and the same brand." },
+    { h: "Built for theaters", b: "Every film is aimed at the young audience theaters most want back, with events in the room, not just ads." },
+  ],
+};
+
+export const IMPROV = {
+  intro:
+    "Laff Mobb has a full partnership with The Improv, the best-known name in American stand-up. The owner is a longtime partner of Arthur's, and every club and every marketing channel in the chain is open to FKD UP!.",
+  stats: [
+    { v: 0, text: "~27", label: "Improv clubs, every one of them open to us" },
+    { v: 0, text: "~4M", label: "people on the Improv email list" },
+    { v: 0, text: "All", label: "screens, billboards, social and stages" },
+  ],
+  assets: [
+    "Email and database pushes, geotargeted to each release market",
+    "On-site TV screens and billboards in every club",
+    "The Improv's social channels",
+    "Comedians from Improv stages for the stunts and lobby takeovers",
+    "Surprise FKD UP! tickets dropped at Improv shows",
+    "Live Yola shows at Improv clubs ahead of release",
+    "A link to the Improv on every FKD UP! asset, so the partnership feeds both ways",
+  ],
+  note: "Club count and list size as Laff Mobb gave them in June 2026.",
 };
 
 export const AUDIENCE = {
@@ -145,7 +181,7 @@ export const BUDGET = {
     { marquee: 5, label: "$400K", extra: "Washington DC" },
   ],
   extras: [
-    "The Improv's email lists, screens and social, in kind",
+    "Every Improv club's email, screens, social and stages, in kind",
     "@FKDUPUniversity: 2–3M free impressions a month, ambassadors and daily content",
     "Brand partners to take pieces of the stunt costs",
   ],
@@ -209,7 +245,7 @@ export const WHY_AMC = [
   { h: "Content in every market", b: "The marquee stunts create the footage that sells the film in all fifty." },
   { h: "Marketing already in motion", b: "@FKDUPUniversity already pulls 2–3M impressions a month for free, and the ambassadors and the Improv are working before AMC spends a dollar." },
   { h: "Measured market by market", b: "Every tier is tracked city by city, so you can see what works and put more behind it." },
-  { h: "A slate, not a one-off", b: "Laff Mobb plans a steady line of low-budget comedies, with Yola as a recurring franchise." },
+  { h: "A slate, not a one-off", b: "FKD UP! is film one of Laff Mobb Studios. The playbook, audience and partners carry into every film after it." },
 ];
 
 export const ASK = {
@@ -217,13 +253,15 @@ export const ASK = {
   items: [
     { h: "Distribute FKD UP!", b: "Release Laff Mobb Presents FKD UP! through AMC's new distribution arm, starting with the fifty college markets." },
     { h: "Fund the launch", b: "$350,000 for the market-by-market plan on this page, or $300K to $400K depending on how many marquee cities you want." },
+    { h: "Look at what's next", b: "First look at the Laff Mobb slate that follows, so a win on FKD UP! turns into a pipeline. (Proposed.)" },
     { h: "Pick the window", b: "Spring break, July or back to school 2027. Your calendar decides, and we build the countdown around it." },
   ],
   bring: [
     "A finished, ready-to-screen film",
     "@FKDUPUniversity, with 2–3M free impressions a month and climbing",
     "Campus ambassadors and a daily content team",
-    "The Improv partnership",
+    "Full access to every Improv club and its marketing",
+    "A slate of Laff Mobb comedies behind this one",
     "Crowd Control running the campaign end to end, with weekly reporting",
   ],
 };

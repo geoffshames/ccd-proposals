@@ -10,7 +10,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import s from "./fkd.module.css";
-import { PASSWORD, A, NAV, HERO, MARQUEE, FILM, BANDS, AUDIENCE, PLAN, BUDGET, KIT_MARKETS, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
+import { PASSWORD, A, NAV, HERO, MARQUEE, FILM, STUDIO, IMPROV, BANDS, AUDIENCE, PLAN, BUDGET, KIT_MARKETS, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -319,10 +319,6 @@ function Band({ b }: { b: BandData }) {
   );
 }
 
-/* ----------------------------------------------------------------------------
- * 01 The film
- * ------------------------------------------------------------------------- */
-
 function Film() {
   return (
     <section className={s.section} id="film">
@@ -366,13 +362,78 @@ function Film() {
 }
 
 /* ----------------------------------------------------------------------------
- * 02 Audience
+ * 02 The studio
+ * ------------------------------------------------------------------------- */
+
+function Studio() {
+  return (
+    <section className={s.section} id="studio">
+      <Head n="02" label="The studio" title="Film One of Many">
+        {STUDIO.intro}
+      </Head>
+      <Reveal>
+        <div className={`${s.why} ${s.why3}`}>
+          {STUDIO.pillars.map((p) => (
+            <div key={p.h}>
+              <h4>{p.h}</h4>
+              <p>{p.b}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * 04 The Improv
+ * ------------------------------------------------------------------------- */
+
+function Improv() {
+  return (
+    <section className={s.section} id="improv">
+      <Head n="04" label="The Improv" title="Every Improv Stage">
+        {IMPROV.intro}
+      </Head>
+      <Reveal>
+        <Stats items={IMPROV.stats} />
+      </Reveal>
+      <div className={`${s.grid2} ${s.sub}`}>
+        <Reveal>
+          <div style={{ position: "relative" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={A.stage} alt="" loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", border: "1px solid var(--line)", display: "block" }} />
+            <span className={s.mono} style={{ position: "absolute", left: 12, bottom: 10, fontSize: 10, opacity: 0.75 }}>
+              AI example image
+            </span>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <h3 className={s.h3} style={{ marginBottom: 18 }}>
+            What we can use
+          </h3>
+          <ul className={s.need}>
+            {IMPROV.assets.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+          <p className={s.mono} style={{ marginTop: 18, fontSize: 11, opacity: 0.6 }}>
+            {IMPROV.note}
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * 03 Audience
  * ------------------------------------------------------------------------- */
 
 function Audience() {
   return (
     <section className={s.section} id="audience">
-      <Head n="02" label="The audience" title="Already Watching">
+      <Head n="03" label="The audience" title="Already Watching">
         {AUDIENCE.intro}
       </Head>
       <Reveal>
@@ -437,7 +498,7 @@ function Timeline() {
 function Plan() {
   return (
     <section className={s.section} id="plan">
-      <Head n="03" label="The plan" title="Market by Market">
+      <Head n="05" label="The plan" title="Market by Market">
         {PLAN.intro}
       </Head>
       <div className={s.tiers}>
@@ -511,7 +572,7 @@ function Budget({ pick, setPick }: { pick: number; setPick: (n: number) => void 
   const count = marquee.length + LOBBY.markets.length + KIT_MARKETS.length;
   return (
     <section className={s.section} id="budget">
-      <Head n="04" label="The budget" title="One Number">
+      <Head n="06" label="The budget" title="One Number">
         {BUDGET.intro}
       </Head>
       <div className={s.budget}>
@@ -591,7 +652,7 @@ function Markets({ pick }: { pick: number }) {
   ];
   return (
     <section className={s.section} id="markets">
-      <Head n="05" label="The markets" title="Where It Plays">
+      <Head n="07" label="The markets" title="Where It Plays">
         {MARKETS.intro}
       </Head>
       <Reveal>
@@ -634,7 +695,7 @@ function Markets({ pick }: { pick: number }) {
 function Ask() {
   return (
     <section className={s.section} id="ask">
-      <Head n="06" label="The ask" title="Easy Yes">
+      <Head n="08" label="The ask" title="Easy Yes">
         {ASK.intro}
       </Head>
       <Reveal>
@@ -684,7 +745,7 @@ function Close() {
   return (
     <>
       <section className={s.section} id="team">
-        <Head n="07" label="The team" title="Who's Behind It" />
+        <Head n="09" label="The team" title="Who's Behind It" />
         <Reveal>
           <div className={s.team}>
             {TEAM.map((t) => (
@@ -703,7 +764,7 @@ function Close() {
       </section>
 
       <section className={s.section} id="why">
-        <Head n="08" label="Crowd Control" title="Why Crowd Control">
+        <Head n="10" label="Crowd Control" title="Why Crowd Control">
           {WHY.intro}
         </Head>
         {([
@@ -740,7 +801,7 @@ function Close() {
         </div>
         <section className={`${s.section} ${s.nextInner}`}>
           <Reveal>
-            <Label n="09">Next steps</Label>
+            <Label n="11">Next steps</Label>
             <h2 className={s.nextTitle}>Talk To Us</h2>
           </Reveal>
           <Reveal className={s.sub} style={{ marginTop: 34, maxWidth: 720 }}>
@@ -807,8 +868,11 @@ export default function FkdUpClient() {
       <Hero />
       <Marquee />
       <Film />
+      <Studio />
       <Band b={BANDS.laugh} />
       <Audience />
+      <div className={s.rule} />
+      <Improv />
       <div className={s.rule} />
       <Plan />
       <div className={s.rule} />
