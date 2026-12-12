@@ -24,9 +24,10 @@ export const NAV = [
   { id: "studio", label: "Studio" },
   { id: "audience", label: "Audience" },
   { id: "improv", label: "Improv" },
+  { id: "proof", label: "Proof" },
+  { id: "playbook", label: "Playbook" },
   { id: "plan", label: "The Plan" },
   { id: "budget", label: "Budget" },
-  { id: "markets", label: "Markets" },
   { id: "ask", label: "The Ask" },
 ];
 
@@ -100,6 +101,64 @@ export const IMPROV = {
     "A link to the Improv on every FKD UP! asset, so the partnership feeds both ways",
   ],
   note: "Club count and list size as Laff Mobb gave them in June 2026.",
+};
+
+export const KINETIC = ["FKD UP University is now enrolling", "Hard R is back", "Class of 2027", "Bring your friends"];
+
+export const PROOF = {
+  intro:
+    "Studios walked away from hard-R comedy. The audience never did. Here's the research, and what people are saying out loud right now.",
+  shift: {
+    title: "Comedy's share of the US box office",
+    bars: [
+      { k: "2008", v: 21 },
+      { k: "2022", v: 10 },
+    ],
+    src: "Roy Price, citing The Numbers",
+    line: "Half the comedies, same appetite. That gap is the opportunity.",
+  },
+  stats: [
+    { text: "$55M", label: "Scary Movie's opening weekend in June 2026. A hard-R comedy, number one in the country.", src: "TheWrap, June 9, 2026" },
+    { text: "72%", label: "of that opening crowd was 18 to 34, and 62% was under 30.", src: "TheWrap, June 9, 2026" },
+    { text: "29%", label: "of US movie tickets were bought by Latino moviegoers, who are 19% of the population.", src: "MPA via Axios, 2020 data" },
+    { text: "92%", label: "of moviegoers would rather go with other people. Gen Z goes with friends.", src: "Fandango moviegoing study, Spring 2026" },
+    { text: "#2", label: "comedy's rank among the genres people want more of.", src: "StatSignificant, 68,000-person survey, Aug 2025" },
+    { text: "102%", label: "average return on a comedy's budget.", src: "StatSignificant, Aug 2025" },
+  ],
+  listening: [
+    { where: "r/movies, Dec 28, 2025", big: "6.5K", head: "Why did all the Judd Apatow style films burn out so fast?", body: "6.5K upvotes and 1.7K comments. The thread blames studio math, not the audience, and most of it wants them back." },
+    { where: "Judd Apatow to Variety, Feb 2025", big: "$1B", head: "\"Make a billion dollars\"", body: "Apatow said a comedy as funny as The Hangover would make a billion dollars if it came out today." },
+    { where: "Opening weekend, June 2026", big: "$105M", head: "Gen Z showed up", body: "Scary Movie opened to $55M domestic and $105M worldwide, with a crowd that skewed young." },
+    { where: "@DopeAsYola on Instagram, Dec 2026", big: "91%", head: "Strangers are watching", body: "630K views in about two weeks, and 91% of them from people who don't follow him yet." },
+    { where: "@FKDUPUniversity, Dec 2026", big: "$0", head: "No ad spend, 2–3M a month", body: "The college party meme brand pulls 2–3M impressions a month without paying for any of it." },
+    { where: "FKD UP! campus network, 2026", big: "~100", head: "Ambassadors before the reveal", body: "About 100 campus ambassadors recruited through Greek life and student orgs, before anyone knows there's a movie." },
+  ],
+  themes: ["Nostalgia for Superbad and The Hangover", "Blame on studios, not audiences", "Movie nights with friends", "Horror proved low budgets win", "Wanted in theaters, not just streaming"],
+  note: "Each figure names its source. Public conversation read December 11, 2026.",
+};
+
+export const PLAYBOOK = {
+  intro:
+    "A year of FKD UP! planning, boiled down. It starts online, moves onto campus, then fills the theater. Every step feeds the next one, and every step is filmed.",
+  phases: [
+    { n: "01", h: "Enroll", when: "Now", b: "@FKDUPUniversity grows the meme brand and the email and SMS list. Yola posts FKD UP Fridays." },
+    { n: "02", h: "Rush week", when: "12 to 6 weeks out", b: "Campus ambassadors, Greek life social chairs and Yola comedy sets on campus. Every set is filmed and cut for social." },
+    { n: "03", h: "The reveal", when: "4 weeks out", b: "FKD UP University tells its fans there's a movie. Leaked footage and cryptic teasers, then the trailer." },
+    { n: "04", h: "Opening weekend", when: "Release", b: "Marquee stunts, lobby takeovers and campus kits in all fifty markets, pushed by AMC and every Improv club." },
+    { n: "05", h: "Rinse and repeat", when: "Week two on", b: "Recut the best moments, push the markets that work, and carry the whole machine into film two." },
+  ],
+  channels: [
+    { h: "Content engine", b: "Daily posts across TikTok, Instagram, YouTube Shorts and X: Yola clips, confessionals, campus chaos." },
+    { h: "Campus ambassadors", b: "The D-Gens: student reps who post, poster and run the kits in their market." },
+    { h: "Greek life", b: "Social chairs at chapters in every market, with merch kits and screening invites." },
+    { h: "Confession booths", b: "\"What's the most FKD UP thing you've done?\" on camera at shows and campus events. Every clip is content, every visitor joins the list." },
+    { h: "Geofencing", b: "Ads around campuses, Greek Row, college bars, Improv clubs and AMC theaters in each market." },
+    { h: "Email and SMS", b: "The Dean's List newsletter, roast-me texts and early ticket alerts." },
+    { h: "Creators and streamers", b: "Comedy and party creators, plus Kick and Twitch IRL streamers walking into FKD UP events live." },
+    { h: "Brand partners", b: "Late-night food, drink and streetwear partners to help fund stunts and merch." },
+    { h: "Contests", b: "Unhinged campus challenges every few months, with prizes and a mountain of UGC." },
+  ],
+  stickers: ["FKD UP!", "D-GEN", "DEAN'S LIST", "NOW ENROLLING", "RUSH WEEK", "HARD R", "CLASS OF 2027", "UP!"],
 };
 
 export const AUDIENCE = {

@@ -10,7 +10,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import s from "./fkd.module.css";
-import { PASSWORD, A, NAV, HERO, MARQUEE, FILM, STUDIO, IMPROV, BANDS, AUDIENCE, PLAN, BUDGET, KIT_MARKETS, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
+import { PASSWORD, A, NAV, HERO, MARQUEE, FILM, STUDIO, IMPROV, KINETIC, PROOF, PLAYBOOK, BANDS, AUDIENCE, PLAN, BUDGET, KIT_MARKETS, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -203,6 +203,23 @@ function Hero() {
         <img className={s.heroImgEl} src={A.hero} alt="A young crowd laughing in a packed, dark movie theater" />
       </motion.div>
       <div className={s.heroShade} />
+      <motion.div
+        className={s.badge}
+        aria-hidden="true"
+        initial={reduce ? false : { scale: 0, rotate: -90 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.9 }}
+      >
+        <motion.svg viewBox="0 0 200 200" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }}>
+          <defs>
+            <path id="fkBadge" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          </defs>
+          <text>
+            <textPath href="#fkBadge">NOW ENROLLING / FILM ONE OF MANY / LAFF MOBB STUDIOS / </textPath>
+          </text>
+        </motion.svg>
+        <span>UP!</span>
+      </motion.div>
       <div className={s.heroInner}>
         <Reveal>
           <div className={`${s.heroKicker} ${s.mono}`}>{HERO.kicker}</div>
@@ -498,7 +515,7 @@ function Timeline() {
 function Plan() {
   return (
     <section className={s.section} id="plan">
-      <Head n="05" label="The plan" title="Market by Market">
+      <Head n="07" label="The plan" title="Market by Market">
         {PLAN.intro}
       </Head>
       <div className={s.tiers}>
@@ -572,7 +589,7 @@ function Budget({ pick, setPick }: { pick: number; setPick: (n: number) => void 
   const count = marquee.length + LOBBY.markets.length + KIT_MARKETS.length;
   return (
     <section className={s.section} id="budget">
-      <Head n="06" label="The budget" title="One Number">
+      <Head n="08" label="The budget" title="One Number">
         {BUDGET.intro}
       </Head>
       <div className={s.budget}>
@@ -652,7 +669,7 @@ function Markets({ pick }: { pick: number }) {
   ];
   return (
     <section className={s.section} id="markets">
-      <Head n="07" label="The markets" title="Where It Plays">
+      <Head n="09" label="The markets" title="Where It Plays">
         {MARKETS.intro}
       </Head>
       <Reveal>
@@ -695,7 +712,7 @@ function Markets({ pick }: { pick: number }) {
 function Ask() {
   return (
     <section className={s.section} id="ask">
-      <Head n="08" label="The ask" title="Easy Yes">
+      <Head n="10" label="The ask" title="Easy Yes">
         {ASK.intro}
       </Head>
       <Reveal>
@@ -745,7 +762,7 @@ function Close() {
   return (
     <>
       <section className={s.section} id="team">
-        <Head n="09" label="The team" title="Who's Behind It" />
+        <Head n="11" label="The team" title="Who's Behind It" />
         <Reveal>
           <div className={s.team}>
             {TEAM.map((t) => (
@@ -764,7 +781,7 @@ function Close() {
       </section>
 
       <section className={s.section} id="why">
-        <Head n="10" label="Crowd Control" title="Why Crowd Control">
+        <Head n="12" label="Crowd Control" title="Why Crowd Control">
           {WHY.intro}
         </Head>
         {([
@@ -801,7 +818,7 @@ function Close() {
         </div>
         <section className={`${s.section} ${s.nextInner}`}>
           <Reveal>
-            <Label n="11">Next steps</Label>
+            <Label n="13">Next steps</Label>
             <h2 className={s.nextTitle}>Talk To Us</h2>
           </Reveal>
           <Reveal className={s.sub} style={{ marginTop: 34, maxWidth: 720 }}>
@@ -839,6 +856,252 @@ function Close() {
  * Page
  * ------------------------------------------------------------------------- */
 
+/* ----------------------------------------------------------------------------
+ * Kinetic band: two rows of giant type that slide against each other on scroll
+ * ------------------------------------------------------------------------- */
+
+function Kinetic() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReduced();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const x1 = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["4%", "-38%"]);
+  const x2 = useTransform(scrollYProgress, [0, 1], reduce ? ["-20%", "-20%"] : ["-40%", "2%"]);
+  const row = KINETIC.join("  /  ") + "  /  ";
+  return (
+    <section ref={ref} className={s.kinetic} aria-label={KINETIC[0]}>
+      <motion.div className={s.kRow} style={{ x: x1 }}>
+        {row}
+        {row}
+      </motion.div>
+      <motion.div className={`${s.kRow} ${s.kOutline}`} style={{ x: x2 }}>
+        {row}
+        {row}
+      </motion.div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * 05 Proof: research and social listening
+ * ------------------------------------------------------------------------- */
+
+function ShiftChart() {
+  const max = 25;
+  return (
+    <div className={s.shift}>
+      <div className={s.mono} style={{ color: "var(--muted)", marginBottom: 22 }}>
+        {PROOF.shift.title}
+      </div>
+      <div className={s.shiftBars}>
+        {PROOF.shift.bars.map((b, i) => (
+          <div key={b.k} className={s.shiftCol}>
+            <span className={s.shiftVal}>
+              <Counter value={b.v} suffix="%" />
+            </span>
+            <motion.span
+              className={s.shiftBar}
+              data-low={i === 1 ? "" : undefined}
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 1.1, delay: i * 0.35, ease: EASE }}
+              style={{ height: `${(b.v / max) * 100}%` }}
+            />
+            <span className={s.mono}>{b.k}</span>
+          </div>
+        ))}
+      </div>
+      <p className={s.shiftLine}>{PROOF.shift.line}</p>
+      <p className={s.mono} style={{ color: "var(--dim)", marginTop: 10 }}>
+        Source: {PROOF.shift.src}
+      </p>
+    </div>
+  );
+}
+
+function Proof() {
+  return (
+    <section className={s.section} id="proof">
+      <Head n="05" label="The proof" title="They Want It Back">
+        {PROOF.intro}
+      </Head>
+      <div className={s.proofTop}>
+        <Reveal>
+          <ShiftChart />
+        </Reveal>
+        <div className={s.proofStats}>
+          {PROOF.stats.map((st, i) => (
+            <Reveal key={st.text + st.label} delay={(i % 2) * 0.08}>
+              <motion.div className={s.pStat} whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+                <span className={s.pStatV}>{st.text}</span>
+                <span className={s.pStatL}>{st.label}</span>
+                <span className={s.pStatS}>{st.src}</span>
+              </motion.div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>
+            <span className={s.pulse} aria-hidden="true" />
+            Social listening
+          </h3>
+        </div>
+        <div className={s.themes}>
+          {PROOF.themes.map((t, i) => (
+            <motion.span
+              key={t}
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 3 + (i % 3), repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
+            >
+              {t}
+            </motion.span>
+          ))}
+        </div>
+      </Reveal>
+      <div className={s.listen}>
+        {PROOF.listening.map((l, i) => (
+          <Reveal key={l.head} delay={(i % 3) * 0.08} style={{ display: "flex" }}>
+            <motion.article
+              className={s.lCard}
+              whileHover={{ rotate: i % 2 ? 1.2 : -1.2, y: -8 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <span className={s.lBig}>{l.big}</span>
+              <span className={`${s.mono} ${s.red}`}>{l.where}</span>
+              <h4>{l.head}</h4>
+              <p>{l.body}</p>
+            </motion.article>
+          </Reveal>
+        ))}
+      </div>
+      <p className={s.mono} style={{ color: "var(--dim)", marginTop: 22 }}>
+        {PROOF.note}
+      </p>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * 06 Playbook: the marketing plan, plus a sticker wall to play with
+ * ------------------------------------------------------------------------- */
+
+const STICKER_POS = [
+  { l: "6%", t: "14%", r: -8 },
+  { l: "30%", t: "58%", r: 6 },
+  { l: "52%", t: "12%", r: -4 },
+  { l: "72%", t: "52%", r: 9 },
+  { l: "14%", t: "62%", r: 5 },
+  { l: "80%", t: "10%", r: -10 },
+  { l: "40%", t: "30%", r: 3 },
+  { l: "62%", t: "72%", r: -6 },
+];
+
+function Stickers() {
+  const wall = useRef<HTMLDivElement>(null);
+  return (
+    <div className={s.wall} ref={wall}>
+      <span className={`${s.mono} ${s.wallHint}`}>Go ahead, move them around</span>
+      {PLAYBOOK.stickers.map((t, i) => {
+        const p = STICKER_POS[i % STICKER_POS.length];
+        return (
+          <motion.button
+            type="button"
+            key={t}
+            className={s.sticker}
+            data-v={i % 3}
+            drag
+            dragConstraints={wall}
+            dragElastic={0.25}
+            whileDrag={{ scale: 1.15, rotate: 0, zIndex: 5 }}
+            whileHover={{ scale: 1.08 }}
+            initial={{ scale: 0, rotate: p.r * 3, opacity: 0 }}
+            whileInView={{ scale: 1, rotate: p.r, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ type: "spring", stiffness: 260, damping: 14, delay: i * 0.07 }}
+            style={{ left: p.l, top: p.t }}
+            aria-label={`Sticker: ${t}`}
+          >
+            {t}
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Playbook() {
+  return (
+    <section className={s.section} id="playbook">
+      <Head n="06" label="The playbook" title="Built To Go Viral">
+        {PLAYBOOK.intro}
+      </Head>
+      <div className={s.phases}>
+        {PLAYBOOK.phases.map((ph, i) => (
+          <Reveal key={ph.n} delay={i * 0.08} style={{ display: "flex" }}>
+            <motion.div className={s.phase} whileHover={{ y: -8 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+              <span className={s.phaseN}>{ph.n}</span>
+              <span className={`${s.mono} ${s.red}`}>{ph.when}</span>
+              <h4>{ph.h}</h4>
+              <p>{ph.b}</p>
+            </motion.div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className={s.sub}>
+        <Stickers />
+      </Reveal>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>Every channel, all at once</h3>
+        </div>
+        <div className={`${s.why} ${s.why3}`}>
+          {PLAYBOOK.channels.map((c) => (
+            <div key={c.h}>
+              <h4>{c.h}</h4>
+              <p>{c.b}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Confetti when the gate opens
+ * ------------------------------------------------------------------------- */
+
+function Confetti() {
+  const bits = useMemo(
+    () =>
+      Array.from({ length: 70 }, (_, i) => ({
+        x: ((i * 37) % 100) + (i % 7) * 0.4,
+        d: 1.6 + ((i * 13) % 10) / 6,
+        w: 6 + (i % 4) * 3,
+        r: (i * 47) % 360,
+        c: i % 3 === 0 ? "var(--paper)" : "var(--red)",
+        delay: ((i * 7) % 10) / 25,
+      })),
+    [],
+  );
+  return (
+    <div className={s.confetti} aria-hidden="true">
+      {bits.map((b, i) => (
+        <motion.span
+          key={i}
+          style={{ left: `${b.x}%`, width: b.w, height: b.w * 0.45, background: b.c }}
+          initial={{ y: "-10vh", rotate: b.r, opacity: 1 }}
+          animate={{ y: "110vh", rotate: b.r + 540, opacity: [1, 1, 0] }}
+          transition={{ duration: b.d, delay: b.delay, ease: "easeIn" }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function FkdUpClient() {
   const stored = useSyncExternalStore(
     noopSub,
@@ -853,6 +1116,7 @@ export default function FkdUpClient() {
   );
   const [unlocked, setOpen] = useState(false);
   const [pick, setPick] = useState(4);
+  const [party, setParty] = useState(false);
   const open = stored || unlocked;
   useEffect(() => {
     document.body.style.overflow = open ? "" : "hidden";
@@ -862,7 +1126,14 @@ export default function FkdUpClient() {
   }, [open]);
   return (
     <main className={s.page}>
-      <Gate open={open} onOpen={() => setOpen(true)} />
+      <Gate
+        open={open}
+        onOpen={() => {
+          setOpen(true);
+          setParty(true);
+        }}
+      />
+      {party && <Confetti />}
       <Progress />
       <TopBar />
       <Hero />
@@ -873,6 +1144,10 @@ export default function FkdUpClient() {
       <Audience />
       <div className={s.rule} />
       <Improv />
+      <Kinetic />
+      <Proof />
+      <div className={s.rule} />
+      <Playbook />
       <div className={s.rule} />
       <Plan />
       <div className={s.rule} />
