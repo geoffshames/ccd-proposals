@@ -514,7 +514,7 @@ export const SCENES = {
     "A grown man and an inflatable dolphin",
   ],
   containsNote: "From the film's own opening warning.",
-  story: "One night, one party, five versions of what happened. Avery plans to propose to Molly at a party thrown by Scotty, a game mogul's son with a mansion he calls Dolphin Land. By 2 a.m. everyone is in a diner arguing about whose fault it was.",
+  story: "One night, one party, five versions of what happened. Avery plans to propose to Molly at a party thrown by Scotty, a game mogul's son with a mansion and a fixation on a place called Dolphin Land. By 2 a.m. everyone is in a diner arguing about whose fault it was.",
 };
 
 /* ----------------------------------------------------------------------------
@@ -588,7 +588,7 @@ export const IDEAS_INTRO = {
 export const IDEAS: Idea[] = [
   {
     t: "The dolphin bucket", phase: "Opening weekend", img: "/fkd-up/idea_0.jpg", ai: true,
-    from: "Scotty's mansion is called Dolphin Land, and the film's last reveal is a video titled Me Plus Dolphin.",
+    from: "Scotty is fixated on a place called Dolphin Land, and the film's last reveal is a video on his phone titled Me Plus Dolphin.",
     what: "A collectible popcorn bucket shaped like a pool-toy dolphin, sold only at AMC. Limited run in the fifty markets, announced by the meme page with no explanation.",
     amc: "Concession revenue on every unit, and an object people post before they have seen the film.",
     where: "All fifty markets",
