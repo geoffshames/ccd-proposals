@@ -7,24 +7,21 @@
  * Film stills and clips are from the finished film; activation imagery is AI-generated and labeled.
  */
 
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import Lenis from "lenis";
 import s from "./fkd.module.css";
 import {
-  PASSWORD, A, NAV, HERO, CLAIMS, REEL, STILLS, FILM, BANDS, MOMENT, COMEDY_SHARE, COMEDY_TOP, COMPS, PROOF, CROWD, GROWTH, IMPROV, PARTY,
-  PLAN, PLAYBOOK, MARKETS, MARQUEE_DEMO, BUDGET, ASK, WHY_AMC, STUDIO, TEAM, WHY, NEXT, PULLED,
+  PASSWORD, A, NAV, HERO, CLAIMS, REEL, STILLS, FILM, MOMENT, COMEDY_SHARE, COMEDY_TOP, COMPS, PROOF, CROWD, GROWTH, IMPROV, SCENES, PULSE, IDEAS, IDEAS_INTRO, IDEA_PHASES, CLOCK, MEASURE, type Idea,
+  PLAN, MARKETS, MARQUEE_DEMO, BUDGET, ASK, WHY_AMC, STUDIO, TEAM, WHY, NEXT, PULLED,
 } from "./content";
 import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
-
-const Rack = lazy(() => import("./rack"));
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const usd = (n: number) => `$${fmt(n)}`;
 const MAIL = `mailto:${NEXT.email}?subject=${encodeURIComponent("FKD UP! x AMC")}`;
 const GATE_KEY = "fkd-up-amc-unlocked";
-const RUNTIME = 5463; // seconds: the film's real length
 
 const noopSub = () => () => {};
 function useReduced() {
@@ -189,31 +186,6 @@ function Progress() {
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
   return <motion.div className={s.progress} style={{ scaleX: x }} />;
-}
-
-function Hud({ active }: { active: string }) {
-  const { scrollYProgress } = useScroll();
-  const ref = useRef<HTMLSpanElement>(null);
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (!ref.current) return;
-    const t = Math.max(0, Math.min(1, p)) * RUNTIME;
-    const h = Math.floor(t / 3600);
-    const m = Math.floor((t % 3600) / 60);
-    const sec = Math.floor(t % 60);
-    const f = Math.floor((t % 1) * 24);
-    const p2 = (n: number) => String(n).padStart(2, "0");
-    ref.current.textContent = `${p2(h)}:${p2(m)}:${p2(sec)}:${p2(f)}`;
-  });
-  const i = NAV.findIndex((n) => n.id === active);
-  return (
-    <div className={s.hud} aria-hidden="true">
-      <i className={s.hudRec} />
-      <span className={s.hudTc} ref={ref}>
-        00:00:00:00
-      </span>
-      <span className={s.hudReel}>{i >= 0 ? `Reel ${String(i + 1).padStart(2, "0")} / ${NAV[i].label}` : "Cold open"}</span>
-    </div>
-  );
 }
 
 /* ----------------------------------------------------------------------------
@@ -420,18 +392,282 @@ function Film() {
   );
 }
 
-function VideoBand() {
-  const b = BANDS.concert;
+/* ----------------------------------------------------------------------------
+ * The film in its own words: sound-on scenes and the film's own warning
+ * ------------------------------------------------------------------------- */
+
+function Scenes() {
+  const [cur, setCur] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const ref = useRef<HTMLVideoElement>(null);
+  const c = SCENES.clips[cur];
+  const pick = (i: number) => {
+    setCur(i);
+    setPlaying(true);
+  };
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !playing) return;
+    v.currentTime = 0;
+    v.muted = false;
+    v.play().catch(() => setPlaying(false));
+  }, [cur, playing]);
   return (
-    <section className={s.band} aria-label={b.line}>
-      <video src={b.src} poster={b.poster} autoPlay muted loop playsInline preload="metadata" />
-      <div className={s.bandShade} />
-      <div className={s.bandIn}>
-        <Reveal>
-          <span className={`${s.mono} ${s.red}`}>{b.kicker}</span>
-          <div className={s.bandLine}>{b.line}</div>
-        </Reveal>
+    <section className={`${s.wrap} ${s.reel}`} aria-label="Scenes from the film">
+      <Editorial lede={SCENES.lede} body={[SCENES.body, SCENES.story]} />
+      <Reveal>
+        <div className={s.scn}>
+          <div className={s.scnStage}>
+            <video ref={ref} key={c.k} src={`/fkd-up/scene_${c.k}.mp4`} poster={`/fkd-up/scene_${c.k}.jpg`} playsInline controls={playing} preload="none" onEnded={() => setPlaying(false)} />
+            {!playing && (
+              <button type="button" className={s.scnPlay} onClick={() => setPlaying(true)} aria-label={`Play ${c.title} with sound`}>
+                <i aria-hidden="true" />
+                <span className={s.mono}>Play with sound</span>
+              </button>
+            )}
+            <span className={`${s.mono} ${s.scnTc}`}>From the film at {c.at}</span>
+          </div>
+          <ol className={s.scnList}>
+            {SCENES.clips.map((x, i) => (
+              <li key={x.k}>
+                <button type="button" data-on={i === cur ? "" : undefined} onClick={() => pick(i)}>
+                  <span className={`${s.mono} ${s.red}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <b>{x.title}</b>
+                  <em>{x.line}</em>
+                  <span className={`${s.mono} ${s.dim}`}>Becomes: {x.idea}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
+      <Reveal>
+        <div className={s.warn}>
+          <div>
+            <span className={`${s.mono} ${s.red}`}>Warning</span>
+            <h3>{SCENES.containsHead}</h3>
+            <span className={`${s.mono} ${s.dim}`}>{SCENES.containsNote}</span>
+          </div>
+          <ul>
+            {SCENES.contains.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * The pulse: what people say happened to the studio comedy
+ * ------------------------------------------------------------------------- */
+
+function Pulse() {
+  const [v, setV] = useState(0);
+  const [open, setOpen] = useState(0);
+  const max = PULSE.themes[0].share;
+  useEffect(() => {
+    const id = setInterval(() => setV((x) => (x + 1) % PULSE.voices.length), 4200);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <section className={`${s.wrap} ${s.reel}`} aria-label="Social listening">
+      <Editorial lede={PULSE.lede} body={PULSE.body} />
+      <Reveal>
+        <Nums items={PULSE.stats} />
+      </Reveal>
+      <Reveal>
+        <div className={s.pulse}>
+          <div className={s.panel}>
+            <div className={`${s.panelHead} ${s.mono}`}>
+              <span>{PULSE.themesHead}</span>
+              <span className={s.dim}>Share of upvotes</span>
+            </div>
+            <ul className={s.thm}>
+              {PULSE.themes.map((x) => (
+                <li key={x.t} data-tone={x.tone}>
+                  <span>{x.t}</span>
+                  <i>
+                    <motion.b initial={{ scaleX: 0 }} whileInView={{ scaleX: x.share / max }} viewport={{ once: true, margin: "-10% 0px" }} transition={{ duration: 0.9, ease: EASE }} />
+                  </i>
+                  <b>{x.share.toFixed(1)}%</b>
+                </li>
+              ))}
+            </ul>
+            <p className={`${s.mono} ${s.dim} ${s.fine}`}>{PULSE.themesNote}</p>
+          </div>
+          <div className={`${s.panel} ${s.voice}`} aria-live="off">
+            <div className={`${s.panelHead} ${s.mono}`}>
+              <span>In their words</span>
+              <span className={s.dim}>
+                {v + 1} of {PULSE.voices.length}
+              </span>
+            </div>
+            <motion.blockquote key={v} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
+              {PULSE.voices[v].q}
+            </motion.blockquote>
+            <span className={`${s.mono} ${s.red}`}>{PULSE.voices[v].up} upvotes, Reddit</span>
+            <div className={s.voiceDots}>
+              {PULSE.voices.map((_, i) => (
+                <button key={i} type="button" aria-label={`Quote ${i + 1}`} data-on={i === v ? "" : undefined} onClick={() => setV(i)} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </Reveal>
+      <Reveal>
+        <div className={s.ans}>
+          <h3>{PULSE.answersHead}</h3>
+          <div className={s.ansGrid}>
+            {PULSE.answers.map((x, i) => (
+              <button key={x.obj} type="button" data-on={i === open ? "" : undefined} onClick={() => setOpen(i)} onMouseEnter={() => setOpen(i)}>
+                <span className={`${s.mono} ${s.dim}`}>They say, {x.up}</span>
+                <b>{x.obj}</b>
+                <p>{x.a}</p>
+              </button>
+            ))}
+          </div>
+          <p className={`${s.mono} ${s.dim} ${s.fine}`}>{PULSE.src}</p>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Reel 05: the ideas. Each one comes from a scene.
+ * ------------------------------------------------------------------------- */
+
+function Ideas() {
+  const [phase, setPhase] = useState<string>("All");
+  const [open, setOpen] = useState<Idea | null>(null);
+  const list = phase === "All" ? IDEAS : IDEAS.filter((x) => x.phase === phase);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  return (
+    <section className={`${s.wrap} ${s.reel}`} id="ideas">
+      <Head n="05" label="The ideas" title="The Ideas" />
+      <Editorial lede={IDEAS_INTRO.lede} body={[IDEAS_INTRO.body]} />
+      <div className={s.flt} role="tablist" aria-label="Filter ideas by phase">
+        {["All", ...IDEA_PHASES].map((p) => (
+          <button key={p} type="button" role="tab" aria-selected={p === phase} data-on={p === phase ? "" : undefined} onClick={() => setPhase(p)}>
+            {p}
+            <span>{p === "All" ? IDEAS.length : IDEAS.filter((x) => x.phase === p).length}</span>
+          </button>
+        ))}
       </div>
+      <div className={s.ideas}>
+        {list.map((x) => (
+          <motion.button layout key={x.t} type="button" className={s.idea} onClick={() => setOpen(x)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={x.img} alt="" loading="lazy" />
+            <span className={`${s.mono} ${s.tag}`}>{x.ai ? "AI example image" : "From the film"}</span>
+            <div>
+              <span className={`${s.mono} ${s.red}`}>{x.phase}</span>
+              <b>{x.t}</b>
+              <em>{x.where}</em>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+      {open && (
+        <div className={s.modal} role="dialog" aria-modal="true" aria-label={open.t} onClick={() => setOpen(null)} data-lenis-prevent>
+          <div className={s.modalIn} onClick={(e) => e.stopPropagation()}>
+            <div className={s.modalImg}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={open.img} alt="" />
+              <span className={`${s.mono} ${s.tag}`}>{open.ai ? "AI example image" : "From the film"}</span>
+            </div>
+            <div className={s.modalTx}>
+              <span className={`${s.mono} ${s.red}`}>{open.phase}</span>
+              <h3>{open.t}</h3>
+              <dl>
+                <dt className={s.mono}>In the film</dt>
+                <dd>{open.from}</dd>
+                <dt className={s.mono}>What we do</dt>
+                <dd>{open.what}</dd>
+                <dt className={s.mono}>What AMC gets</dt>
+                <dd>{open.amc}</dd>
+                <dt className={s.mono}>Where</dt>
+                <dd>{open.where}</dd>
+              </dl>
+              <button type="button" className={`${s.mono} ${s.modalX}`} onClick={() => setOpen(null)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Clock() {
+  const [i, setI] = useState(2);
+  const p = CLOCK.phases[i];
+  const inPhase = IDEAS.filter((x) => x.phase === p.h);
+  return (
+    <div className={s.clock}>
+      <div className={s.clockHead}>
+        <h3>{CLOCK.head}</h3>
+        <span className={`${s.mono} ${s.dim}`}>{CLOCK.sub}</span>
+      </div>
+      <div className={s.clockTabs} role="tablist" aria-label="Campaign phases">
+        {CLOCK.phases.map((x, k) => (
+          <button key={x.n} type="button" role="tab" aria-selected={k === i} data-on={k === i ? "" : undefined} onClick={() => setI(k)}>
+            <span className={`${s.mono} ${s.red}`}>{x.n}</span>
+            <b>{x.h}</b>
+            <span className={`${s.mono} ${s.dim}`}>{x.when}</span>
+          </button>
+        ))}
+      </div>
+      <div className={s.clockBody}>
+        <div>
+          <p className={s.clockGoal}>{p.goal}</p>
+          <ul className={s.clockIdeas}>
+            {inPhase.map((x) => (
+              <li key={x.t}>{x.t}</li>
+            ))}
+          </ul>
+          <span className={`${s.mono} ${s.dim}`}>Measured by: {p.kpi}</span>
+        </div>
+        <ul className={s.wts}>
+          {CLOCK.channels.map((c, k) => (
+            <li key={c}>
+              <span>{c}</span>
+              <i>
+                <motion.b animate={{ scaleX: p.w[k] / 5 }} transition={{ duration: 0.5, ease: EASE }} />
+              </i>
+            </li>
+          ))}
+          <li className={`${s.mono} ${s.dim} ${s.fine}`}>{CLOCK.note}</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function Measure() {
+  return (
+    <section className={`${s.wrap} ${s.reel}`} aria-label="Measurement">
+      <div className={s.clockHead}>
+        <h3>{MEASURE.head}</h3>
+        <span className={`${s.mono} ${s.dim}`}>{MEASURE.sub}</span>
+      </div>
+      <ul className={s.msr}>
+        {MEASURE.items.map((x, i) => (
+          <li key={x.k}>
+            <span className={`${s.mono} ${s.red}`}>{String(i + 1).padStart(2, "0")}</span>
+            <b>{x.k}</b>
+            <p>{x.d}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -441,9 +677,14 @@ function VideoBand() {
  * ------------------------------------------------------------------------- */
 
 function ShareChart() {
-  const ref = useRef<SVGSVGElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReduced();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.55"] });
+  const drawn = useTransform(() => (reduce ? 1 : Math.max(0.001, Math.min(1, scrollYProgress.get()))));
+  const [head, setHead] = useState(reduce ? 29 : 0);
+  useMotionValueEvent(drawn, "change", (v) => setHead(Math.round(v * 29)));
   const [hover, setHover] = useState<number | null>(null);
+  const clipW = useTransform(() => 46 + drawn.get() * (1000 - 46 - 18) + 2);
   const W = 1000;
   const H = 400;
   const L = 46;
@@ -459,7 +700,7 @@ function ShareChart() {
   const avg = (a: [number, number][]) => a.reduce((t, [, v]) => t + v, 0) / a.length;
   const aE = avg(early);
   const aL = avg(late);
-  const cur = hover ?? 29;
+  const cur = hover ?? head;
   const [cy, cv] = COMEDY_SHARE[cur];
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -468,12 +709,12 @@ function ShareChart() {
     setHover(Math.max(0, Math.min(29, yr - 1995)));
   };
   return (
-    <div className={s.panel}>
+    <div className={s.panel} ref={ref}>
       <div className={`${s.panelHead} ${s.mono}`}>
         <span>Comedy&apos;s share of the domestic box office, 1995 to 2024</span>
         <span className={s.dim}>Source: The Numbers</span>
       </div>
-      <svg ref={ref} className={s.chart} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label="Line chart of comedy's share of the domestic box office from 1995 to 2024, falling from around 20 percent to around 10 percent">
+      <svg className={s.chart} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label="Line chart of comedy's share of the domestic box office from 1995 to 2024, falling from around 20 percent to around 10 percent">
         <g className={s.grid}>
           {[0, 5, 10, 15, 20, 25].map((v) => (
             <g key={v}>
@@ -489,7 +730,12 @@ function ShareChart() {
             </text>
           ))}
         </g>
-        <motion.path className={s.area} d={area} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : undefined} transition={{ duration: 1.2, delay: 1 }} />
+        <defs>
+          <clipPath id="fkdShareClip">
+            <motion.rect x={0} y={0} height={H} width={clipW} />
+          </clipPath>
+        </defs>
+        <path className={s.area} d={area} clipPath="url(#fkdShareClip)" />
         <line className={s.avg} x1={x(1995)} x2={x(2008)} y1={y(aE)} y2={y(aE)} />
         <text className={s.avgT} x={x(1995) + 6} y={y(aE) - 8}>
           1995 to 2008 average {aE.toFixed(1)}%
@@ -498,14 +744,14 @@ function ShareChart() {
         <text className={s.avgT} x={x(2024)} y={y(aL) + 20} textAnchor="end">
           2017 to 2024 average {aL.toFixed(1)}%
         </text>
-        <motion.path className={s.lineP} d={d} initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : undefined} transition={{ duration: 2.2, ease: EASE }} />
+        <path className={s.lineP} d={d} clipPath="url(#fkdShareClip)" />
         <line className={s.hair} x1={x(cy)} x2={x(cy)} y1={T} y2={y(0)} />
         <circle className={`${s.pt} ${s.ptOn}`} cx={x(cy)} cy={y(cv)} r={6} />
       </svg>
       <div className={s.tip}>
         <b>{cy}</b>
         <b className={s.red}>{cv.toFixed(1)}%</b>
-        <span className={`${s.mono} ${s.dim}`}>{COMEDY_TOP[cy] ? `Top comedy: ${COMEDY_TOP[cy]}` : cy === 2020 || cy === 2021 || cy === 2022 ? "Pandemic years" : "Move across the chart"}</span>
+        <span className={`${s.mono} ${s.dim}`}>{COMEDY_TOP[cy] ? `Top comedy: ${COMEDY_TOP[cy]}` : cy === 2020 || cy === 2021 || cy === 2022 ? "Pandemic years" : "Scroll to play it forward"}</span>
       </div>
     </div>
   );
@@ -750,28 +996,6 @@ function Crowd() {
  * Reel 05: the party. Real-time 3D.
  * ------------------------------------------------------------------------- */
 
-function Party() {
-  const ref = useRef<HTMLElement>(null);
-  const near = useInView(ref, { once: true, margin: "900px 0px" });
-  const active = useInView(ref, { margin: "0px" });
-  return (
-    <section className={s.party} id="party" ref={ref}>
-      <div className={s.partyCopy}>
-        <div>
-          <Slate n="05">The party</Slate>
-          <h2>{PARTY.lede}</h2>
-        </div>
-        <p className={s.mono}>{PARTY.body}</p>
-      </div>
-      {near ? (
-        <Suspense fallback={<div className={`${s.partyLoad} ${s.mono}`}>Setting the table</div>}>
-          <Rack active={active} />
-        </Suspense>
-      ) : null}
-    </section>
-  );
-}
-
 /* ----------------------------------------------------------------------------
  * Reel 06: the rollout
  * ------------------------------------------------------------------------- */
@@ -782,83 +1006,46 @@ const MARQUEE_XY: Record<string, [number, number]> = {
   Chicago: CITY_XY["Chicago"] as [number, number],
   Houston: CITY_XY["Sugar Land"] as [number, number],
 };
-// Deliberately not the market list: decoys spread across the country.
-const DECOYS: [number, number][] = [
-  [92, 250], [118, 300], [140, 180], [150, 285], [205, 395], [230, 240], [262, 330], [300, 205], [322, 290], [345, 385],
-  [372, 150], [398, 250], [420, 330], [440, 430], [462, 190], [488, 285], [505, 370], [528, 470], [548, 225], [570, 310],
-  [590, 400], [612, 255], [632, 345], [650, 440], [668, 300], [690, 385], [705, 255], [722, 330], [740, 420], [752, 290],
-  [770, 360], [782, 245], [798, 315], [806, 470], [815, 395], [826, 300], [838, 345], [848, 262], [770, 505], [884, 200],
-  [600, 470], [470, 480], [282, 400], [182, 270], [545, 150], [700, 440],
-];
-
 function MarketMap() {
   const [hover, setHover] = useState<string | null>(null);
-  const [dec, setDec] = useState<number | null>(null);
   return (
     <div className={s.map}>
       <div className={s.mapHud}>
-        <span className={`${s.mono} ${s.dim}`}>{hover ? "Marquee market" : dec !== null ? "Market" : "50 markets"}</span>
-        <b className={s.mapCity}>{hover ?? (dec !== null ? "Redacted" : MARKETS.intro.split(".")[0])}</b>
+        <span className={`${s.mono} ${s.dim}`}>{hover ? "Marquee market" : "Marquee markets"}</span>
+        <b className={s.mapCity}>{hover ?? MARKETS.head}</b>
         {hover ? (
           <>
             <span className={s.mapNum}>{fmt(MARQUEE_DEMO[hover])}</span>
-            <span className={`${s.mono} ${s.dim}`}>in the target demo</span>
+            <span className={`${s.mono} ${s.dim}`}>{MARKETS.demo}</span>
           </>
         ) : (
-          <span className={`${s.mono} ${s.dim}`}>{dec !== null ? "Named when we shake hands" : "Forty-six when we shake hands"}</span>
+          <span className={`${s.mono} ${s.dim}`}>{MARKETS.sub}</span>
         )}
       </div>
-      <svg className={s.mapSvg} viewBox="0 0 975 610" role="img" aria-label="Map of the United States with four named marquee markets and 46 unnamed markets">
+      <svg className={s.mapSvg} viewBox="0 0 975 610" role="img" aria-label="Map of the United States with the four named marquee markets: Los Angeles, New York, Chicago and Houston">
         <path d={US_NATION} className={s.mapNation} />
         <path d={US_STATES} className={s.mapStates} />
-        {DECOYS.map(([x, y], i) => (
-          <g key={i} onMouseEnter={() => setDec(i)} onMouseLeave={() => setDec(null)}>
-            <circle cx={x} cy={y} r={12} fill="transparent" />
-            <circle cx={x} cy={y} r={4.2} className={s.mapDot} data-on={dec === i ? "" : undefined} />
-          </g>
-        ))}
         {MARKETS.marquee.map((c) => {
           const [x, y] = MARQUEE_XY[c];
           const right = x > 700;
           return (
             <g key={c} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }}>
-              <circle cx={x} cy={y} r={20} fill="transparent" />
+              <circle cx={x} cy={y} r={24} fill="transparent" />
               <circle cx={x} cy={y} r={7} className={s.mapPulse} />
               <circle cx={x} cy={y} r={6} className={s.mapStar} />
               <text x={right ? x - 13 : x + 13} y={y - 11} textAnchor={right ? "end" : "start"} className={s.mapLbl}>
                 {c}
+              </text>
+              <text x={right ? x - 13 : x + 13} y={y + 8} textAnchor={right ? "end" : "start"} className={s.axis}>
+                {fmt(MARQUEE_DEMO[c])}
               </text>
             </g>
           );
         })}
       </svg>
       <div className={`${s.mono} ${s.mapLegend}`}>
-        <span>
-          <i data-k="m" /> Marquee stunt
-        </span>
-        <span>
-          <i /> Unnamed market
-        </span>
         <span>{MARKETS.note}</span>
       </div>
-    </div>
-  );
-}
-
-function Phases() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-20% 0px" });
-  return (
-    <div className={s.phases} ref={ref}>
-      <motion.div className={s.phaseRun} initial={{ width: 0 }} animate={inView ? { width: "100%" } : undefined} transition={{ duration: 2.4, ease: EASE }} />
-      {PLAYBOOK.phases.map((p) => (
-        <div className={s.phase} key={p.n}>
-          <span className={s.phaseN}>{p.n}</span>
-          <span className={`${s.mono} ${s.red}`}>{p.when}</span>
-          <h4>{p.h}</h4>
-          <p>{p.b}</p>
-        </div>
-      ))}
     </div>
   );
 }
@@ -894,26 +1081,12 @@ function Rollout() {
         ))}
       </div>
       <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>The countdown</h3>
-          <span className={`${s.mono} ${s.dim}`}>Counted back from opening weekend</span>
-        </div>
-        <Phases />
-      </Reveal>
-      <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>Every channel</h3>
-        </div>
-        <div className={s.tags}>
-          {PLAYBOOK.channels.map((c) => (
-            <span key={c}>{c}</span>
-          ))}
-        </div>
+        <Clock />
       </Reveal>
       <Reveal className={s.sub}>
         <div className={s.subHead}>
           <h3 className={s.h3}>The markets</h3>
-          <span className={`${s.mono} ${s.dim}`}>Target demo from the FKD UP! market list</span>
+          <span className={`${s.mono} ${s.dim}`}>People aged 17 to 30, from the FKD UP! market list</span>
         </div>
         <MarketMap />
         <p className={s.src} style={{ marginTop: 14 }}>
@@ -1226,16 +1399,17 @@ export default function FkdUpClient() {
       <Gate open={open} onOpen={() => setOpen(true)} />
       <Progress />
       <TopBar active={active} />
-      <Hud active={active} />
       <Hero />
       <Premise />
       <Film />
-      <VideoBand />
+      <Scenes />
       <Moment />
+      <Pulse />
       <Crowd />
-      <Party />
+      <Ideas />
       <Rollout />
       <Budget />
+      <Measure />
       <Ask />
       <Credits />
     </main>

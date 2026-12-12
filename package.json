@@ -9,9 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "@react-three/rapier": "^2.2.0",
     "@supabase/supabase-js": "^2.45.0",
     "@vercel/analytics": "^1.5.0",
     "@vercel/og": "^0.6.0",
@@ -23,15 +20,13 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "^4.0.0",
-    "server-only": "^0.0.1",
-    "three": "^0.187.0"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
     "tailwindcss": "^4",

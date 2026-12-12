@@ -398,3 +398,123 @@
   .claim { position: relative; }
   .hudRec, .mapPulse, .kScroll i { animation: none; }
 }
+
+/* ---------- scenes ---------- */
+.fine { font-size: 10px; line-height: 1.6; margin-top: 16px; letter-spacing: 0.06em; }
+.scn { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: clamp(28px, 5vh, 56px); }
+.scnStage { position: relative; background: #000; min-height: 300px; }
+.scnStage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.scnPlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0,0,0,0.62); color: var(--paper); transition: background 0.3s; }
+.scnPlay:hover { background: rgba(0,0,0,0.45); }
+.scnPlay i { width: 74px; height: 74px; border-radius: 50%; background: var(--red); position: relative; transition: transform 0.3s; }
+.scnPlay:hover i { transform: scale(1.08); }
+.scnPlay i::after { content: ""; position: absolute; left: 30px; top: 23px; border-left: 22px solid var(--paper); border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.scnTc { position: absolute; left: 14px; top: 12px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); background: rgba(0,0,0,0.55); padding: 5px 8px; pointer-events: none; }
+.scnList { display: grid; background: var(--bg, #0a0a0a); }
+.scnList li + li { border-top: 1px solid var(--line); }
+.page .scnList button { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 3px; width: 100%; height: 100%; text-align: left; padding: 16px 18px; border-left: 3px solid transparent; transition: background 0.25s, border-color 0.25s; }
+.page .scnList button > span:first-child { grid-row: span 3; padding-top: 4px; font-size: 10px; }
+.page .scnList button b { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: -0.01em; color: var(--paper); }
+.page .scnList button em { font-style: normal; font-size: 14px; color: var(--text2); line-height: 1.45; }
+.page .scnList button > span:last-child { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.page .scnList button:hover { background: rgba(255,255,255,0.03); }
+.page .scnList button[data-on] { background: rgba(253,55,55,0.08); border-left-color: var(--red); }
+.warn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(40px, 8vh, 96px); padding: clamp(28px, 5vw, 64px); border: 1px solid var(--line2); }
+.warn h3 { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 3.2rem); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.03em; margin: 10px 0 14px; color: var(--paper); }
+.warn ul { display: grid; }
+.warn li { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.4; color: var(--paper); padding: 13px 0; border-top: 1px solid var(--line); }
+.warn li:last-child { border-bottom: 1px solid var(--line); color: var(--red); }
+
+/* ---------- pulse ---------- */
+.pulse { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: clamp(28px, 5vh, 56px); }
+.thm { display: grid; gap: 14px; }
+.thm li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 58px; gap: 14px; align-items: center; font-size: 14.5px; color: var(--paper); }
+.thm li i { height: 12px; background: rgba(255,255,255,0.06); display: block; }
+.thm li i b { display: block; height: 100%; background: var(--paper); transform-origin: left; }
+.thm li[data-tone="biz"] i b { background: var(--red); }
+.thm li[data-tone="neg"] i b, .thm li[data-tone="aud"] i b { background: #8b8b93; }
+.thm li > b { font-family: var(--display); font-size: 1.05rem; text-align: right; }
+.voice { display: flex; flex-direction: column; min-height: 300px; }
+.voice blockquote { font-family: var(--display); font-size: clamp(1.3rem, 2.1vw, 1.9rem); line-height: 1.08; text-transform: uppercase; letter-spacing: -0.02em; color: var(--paper); margin: 10px 0 18px; flex: 1; }
+.voiceDots { display: flex; gap: 6px; margin-top: 18px; }
+.page .voiceDots button { width: 22px; height: 3px; background: rgba(255,255,255,0.18); transition: background 0.25s; }
+.page .voiceDots button[data-on] { background: var(--red); }
+.ans { margin-top: clamp(40px, 8vh, 90px); }
+.ans h3, .clockHead h3 { font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 2rem); text-transform: uppercase; letter-spacing: -0.02em; color: var(--paper); }
+.ansGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
+.page .ansGrid button { text-align: left; background: #0a0a0a; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px; border-top: 3px solid transparent; transition: background 0.3s, border-color 0.3s; }
+.page .ansGrid button > span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.page .ansGrid button b { font-family: var(--display); font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.05; text-transform: uppercase; letter-spacing: -0.02em; color: var(--muted); text-decoration: line-through; text-decoration-color: transparent; transition: color 0.3s, text-decoration-color 0.3s; }
+.page .ansGrid button p { font-size: 15px; line-height: 1.55; color: var(--text2); opacity: 0.45; transition: opacity 0.3s; }
+.page .ansGrid button[data-on] { background: #121214; border-top-color: var(--red); }
+.page .ansGrid button[data-on] b { color: var(--paper); text-decoration-color: var(--red); }
+.page .ansGrid button[data-on] p { opacity: 1; color: var(--paper); }
+
+/* ---------- ideas ---------- */
+.flt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(28px, 5vh, 52px); }
+.page .flt button { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; padding: 10px 14px; border: 1px solid var(--line2); color: var(--text2); display: flex; gap: 10px; align-items: center; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.page .flt button span { color: var(--muted); }
+.page .flt button:hover { border-color: var(--paper); color: var(--paper); }
+.page .flt button[data-on] { background: var(--red); border-color: var(--red); color: var(--paper); }
+.page .flt button[data-on] span { color: var(--paper); }
+.ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.page .idea { position: relative; aspect-ratio: 3 / 2; overflow: hidden; text-align: left; background: #111; display: block; }
+.idea img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.4s; filter: brightness(0.72); }
+.idea:hover img { transform: scale(1.05); filter: brightness(0.95); }
+.idea > div { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 16px 14px; background: linear-gradient(to top, rgba(0,0,0,0.92), rgba(0,0,0,0)); display: grid; gap: 4px; }
+.idea > div > span { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.idea b { font-family: var(--display); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; color: var(--paper); }
+.idea em { font-style: normal; font-size: 12.5px; color: var(--text2); }
+.tag { position: absolute; right: 8px; top: 8px; font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.8); padding: 4px 6px; }
+.modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px; overflow-y: auto; }
+.modalIn { width: min(1080px, 100%); background: #0e0e10; border: 1px solid var(--line2); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.modalImg { position: relative; min-height: 320px; }
+.modalImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modalTx { padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: 8px; }
+.modalTx > span { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+.modalTx h3 { font-family: var(--display); font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.03em; color: var(--paper); margin-bottom: 10px; }
+.modalTx dt { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.modalTx dd { font-size: 15px; line-height: 1.55; color: var(--paper); margin-top: 4px; }
+.page .modalX { align-self: flex-start; margin-top: 20px; border: 1px solid var(--line2); padding: 9px 14px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+.page .modalX:hover { background: var(--red); border-color: var(--red); }
+
+/* ---------- clock + measurement ---------- */
+.clockHead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.clockHead > span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.clockTabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); }
+.page .clockTabs button { text-align: left; padding: 16px 16px 18px; display: grid; gap: 5px; border-top: 3px solid transparent; transition: background 0.25s, border-color 0.25s; }
+.page .clockTabs button + button { border-left: 1px solid var(--line); }
+.page .clockTabs button > span { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.page .clockTabs button b { font-family: var(--display); font-size: clamp(0.95rem, 1.4vw, 1.25rem); text-transform: uppercase; letter-spacing: -0.01em; color: var(--muted); transition: color 0.25s; }
+.page .clockTabs button:hover b { color: var(--paper); }
+.page .clockTabs button[data-on] { background: #121214; border-top-color: var(--red); }
+.page .clockTabs button[data-on] b { color: var(--paper); }
+.clockBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); border: 1px solid var(--line); border-top: 0; padding: clamp(22px, 3vw, 40px); }
+.clockGoal { font-family: var(--display); font-size: clamp(1.25rem, 2.1vw, 1.8rem); line-height: 1.08; text-transform: uppercase; letter-spacing: -0.02em; color: var(--paper); }
+.clockIdeas { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; min-height: 34px; }
+.clockIdeas li { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--red); color: var(--paper); padding: 7px 10px; }
+.clockBody > div > span { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.wts { display: grid; gap: 13px; align-content: start; }
+.wts li:not(.fine) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: center; font-size: 14px; color: var(--paper); }
+.wts i { height: 10px; background: rgba(255,255,255,0.06); display: block; }
+.wts i b { display: block; height: 100%; background: var(--red); transform-origin: left; }
+.msr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.msr li { background: #0a0a0a; padding: 22px 20px 26px; display: grid; gap: 8px; align-content: start; }
+.msr li span { font-size: 10px; }
+.msr li b { font-family: var(--display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: -0.01em; color: var(--paper); }
+.msr li p { font-size: 14.5px; line-height: 1.5; color: var(--text2); }
+
+@media (max-width: 900px) {
+  .scn, .warn, .pulse, .modalIn, .clockBody { grid-template-columns: 1fr; }
+  .ansGrid, .msr { grid-template-columns: 1fr; }
+  .ideas { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .clockTabs { grid-template-columns: 1fr; }
+  .page .clockTabs button + button { border-left: 0; border-top: 1px solid var(--line); }
+  .page .clockTabs button { grid-template-columns: 28px 1fr auto; align-items: baseline; padding: 12px 14px; border-top-width: 1px; border-left: 3px solid transparent; }
+  .page .clockTabs button[data-on] { border-left-color: var(--red); border-top-color: var(--line); }
+  .thm li { grid-template-columns: 1fr 52px; }
+  .thm li i { grid-column: 1 / -1; grid-row: 2; }
+  .modalImg { min-height: 0; aspect-ratio: 3 / 2; }
+  .scnStage { min-height: 0; aspect-ratio: 8 / 3; }
+}
+@media (max-width: 520px) { .ideas { grid-template-columns: 1fr; } }

@@ -38,7 +38,7 @@ export const NAV = [
   { id: "film", label: "The Film", tc: 12 },
   { id: "moment", label: "The Moment", tc: 24 },
   { id: "crowd", label: "The Crowd", tc: 38 },
-  { id: "party", label: "The Party", tc: 52 },
+  { id: "ideas", label: "The Ideas", tc: 52 },
   { id: "rollout", label: "The Rollout", tc: 61 },
   { id: "budget", label: "The Number", tc: 74 },
   { id: "ask", label: "The Ask", tc: 83 },
@@ -47,13 +47,13 @@ export const NAV = [
 export const HERO = {
   kicker: "For AMC / Laff Mobb Studios",
   date: "Prepared for AMC / December 2026",
-  lineA: "Not a film.",
-  lineB: "A brand build.",
+  lineA: "A finished comedy.",
+  lineB: "An audience already waiting.",
   specs: ["Finished", "Hard R", "91 minutes", "Turnkey"],
   stats: [
-    { text: "2–3M", label: "free monthly impressions" },
+    { text: "2–3M", label: "people reached a month, unpaid" },
     { text: "50", label: "college markets" },
-    { text: "$600K", label: "to launch it" },
+    { text: "$600K", label: "launch budget" },
   ],
 };
 
@@ -63,9 +63,9 @@ export const CLAIMS = [
     img: "/fkd-up/still_3135.jpg",
     big: "10%",
     was: "from 21%",
-    a: "Comedy got cut in",
-    b: "half.",
-    body: "In 2008, comedies sold one in five movie tickets in North America. By 2024 it was one in ten. The audience didn't leave. The supply did.",
+    a: "Comedy lost half",
+    b: "its screens.",
+    body: "In 2008, comedies sold one in five movie tickets in North America. In 2024 it was one in ten. People did not stop wanting to laugh in a theater. Studios stopped releasing the films.",
     src: "Comedy's share of the domestic box office, 2008 and 2024. The Numbers.",
   },
   {
@@ -73,19 +73,19 @@ export const CLAIMS = [
     img: "/fkd-up/still_2955.jpg",
     big: "2–3M",
     was: "a month, free",
-    a: "The crowd came",
-    b: "first.",
-    body: "@FKDUPUniversity went live in July 2026 and now reaches two to three million people a month without a dollar of paid media. The film arrives to an audience that already thinks it's theirs.",
+    a: "The audience is",
+    b: "already here.",
+    body: "@FKDUPUniversity is a college party meme page we launched in July 2026. It reaches two to three million people a month with no paid media, and none of them have been told there is a movie yet.",
     src: "@FKDUPUniversity account analytics, December 2026.",
   },
   {
     n: "03",
     img: "/fkd-up/still_2055.jpg",
     big: "50",
-    was: "theaters committed",
+    was: "theaters offered",
     a: "Fifty theaters are",
-    b: "already in.",
-    body: "One of the three major chains has committed fifty college-market theaters to opening weekend. We'd rather open with AMC.",
+    b: "already offered.",
+    body: "Another major chain has offered fifty college-market theaters for opening weekend. We would rather open on AMC screens, through AMC's own label.",
     src: "Laff Mobb Studios, December 2026.",
   },
 ];
@@ -93,11 +93,11 @@ export const CLAIMS = [
 
 export const MARQUEE = ["Laff Mobb Studios", "FKD UP!", "Hard R", "Every Improv Club", "50 College Markets", "Dope As Yola", "Opening Weekend", "@FKDUPUniversity", "Film One of Many"];
 export const FILM = {
-  intro: "Shot, cut, scored and colored. Every frame here is the real film.",
+  intro: "Every frame and every line in this section is from the finished film.",
   lede: ["Ninety-one minutes.", "Finished."],
   body: [
     "Laff Mobb Presents FKD UP! is a hard-R comedy directed by Tony E. Valenzuela, made for a diverse 17 to 30 audience and built to be watched in a full room. It is locked: picture, sound, color and credits.",
-    "There is no production risk left in it. What plays on this page is what plays on your screens.",
+    "Nothing is left to shoot, fix or finance. The scenes on this page are the scenes that play on your screens.",
   ],
   loops: [
     { src: "/fkd-up/loop_0.mp4", poster: "/fkd-up/still_2955.jpg", big: "Done", line: "Finished. Ready to screen." },
@@ -111,8 +111,8 @@ export const FILM = {
     { k: "Director", v: "Tony E. Valenzuela" },
     { k: "Status", v: "Finished" },
     { k: "Window", v: "March, July or September 2027" },
-    { k: "Ticket", v: "One low price in every market" },
-    { k: "The face", v: "Dope As Yola, Dean of FKD UP University" },
+    { k: "Ticket price", v: "One low price in all fifty markets" },
+    { k: "Campaign host", v: "Dope As Yola, as the Dean of FKD UP University" },
   ],
   note: "Stills and clips from the finished film. Not for distribution.",
 };
@@ -123,8 +123,8 @@ export const BANDS = {
 
 export const STUDIO = {
   intro: "FKD UP! is film one. Laff Mobb is building the Blumhouse of comedy.",
-  body: "Low budgets, high quality and a steady line of releases under one banner. The audience, the ambassadors and the Improv partnership are built once and reused on every film after this one, so each launch costs less than the last.",
-  pillars: ["A steady slate", "Yola as a franchise", "Finished films, picked up", "One marketing machine", "TV, touring, merch, podcasts", "Built for theaters"],
+  body: "Low budgets, theatrical quality and a steady run of releases under one name. The meme page, the campus ambassadors and the Improv partnership are built once and carry every film after this one, so each launch costs less than the last.",
+  pillars: ["Several comedies a year", "Dope As Yola returns as the Dean", "Finished films acquired, not developed", "One audience for every release", "Tours, merch and podcasts between films", "Made for a full theater"],
 };
 
 export const IMPROV = {
@@ -172,11 +172,11 @@ export const PROOF = {
 
 export const PLAYBOOK = {
   phases: [
-    { n: "01", h: "Enroll", when: "Now", b: "The meme brand and the list grow." },
-    { n: "02", h: "Rush week", when: "12 to 6 weeks out", b: "Ambassadors, Greek life, Yola on campus." },
-    { n: "03", h: "The reveal", when: "4 weeks out", b: "Fans find out there's a movie." },
-    { n: "04", h: "Opening weekend", when: "Release", b: "All fifty markets, sold like a concert." },
-    { n: "05", h: "Repeat", when: "Week two on", b: "Recut the winners. Roll into film two." },
+    { n: "01", h: "Enroll", when: "Now", b: "The meme page and the email list keep growing." },
+    { n: "02", h: "Rush week", when: "12 to 6 weeks out", b: "Ambassadors, Greek life and Yola on campus." },
+    { n: "03", h: "The reveal", when: "4 weeks out", b: "The page tells its followers there is a movie." },
+    { n: "04", h: "Opening weekend", when: "Release", b: "All fifty markets open on one date." },
+    { n: "05", h: "Repeat", when: "Week two on", b: "Best crowd footage recut into week-two ads." },
   ],
   channels: ["Daily content", "Campus ambassadors", "Greek life", "Confession booths", "Geofencing", "Email and SMS", "Creators and streamers", "Brand partners", "Campus contests"],
 };
@@ -204,8 +204,8 @@ export const PLAN = {
   intro: "Three tiers. Every market gets something.",
   lede: ["Fifty markets.", "Sold like a concert."],
   body: [
-    "One date, one place and a party before it. Five marquee cities get a full stunt, filmed properly and cut into the ads for everyone else. A dozen cities get their AMC lobby dressed and staffed for opening weekend. The rest get a kit, shipped in bulk and run by campus ambassadors.",
-    "The Improv runs underneath all of it: every club's email list, screens, social and stages, in kind.",
+    "A concert sells one night in one room, and people buy early because they do not want to be the one who missed it. We sell opening weekend the same way. Five marquee cities get a full public stunt, filmed and cut into the ads for the other forty-five. Twelve cities get their AMC lobby dressed and staffed for opening weekend. The other thirty-three get a kit, run by our campus ambassadors.",
+    "The Improv supports every market at no cost: each club's email list, screens, social accounts and stage.",
   ],
   tiers: [
     {
@@ -213,7 +213,7 @@ export const PLAN = {
       img: "street" as const,
       tag: "Tier 1",
       h: "Marquee Stunts",
-      b: "Built for content. Filmed for all fifty.",
+      b: "A public stunt in the city, filmed for every market's ads.",
       list: ["Stunt build and permits", "Content crew and edit", "Improv comedians and talent", "Local paid social"],
       price: 50000,
       markets: ["Los Angeles", "New York", "Chicago", "Houston"],
@@ -223,7 +223,7 @@ export const PLAN = {
       img: "booth" as const,
       tag: "Tier 2",
       h: "Lobby Takeovers",
-      b: "Opening weekend, dressed and staffed.",
+      b: "The AMC lobby, dressed and staffed for opening weekend.",
       list: ["Confession booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"],
       price: 7500,
       markets: ["Cities named with AMC"],
@@ -233,7 +233,7 @@ export const PLAN = {
       img: "kit" as const,
       tag: "Tier 3",
       h: "Campus Kits",
-      b: "Shipped everywhere. Run by ambassadors.",
+      b: "A campus setup in a box, run by student ambassadors.",
       list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"],
       price: 2500,
       markets: ["College markets named with AMC"],
@@ -252,8 +252,8 @@ export const PLAN = {
 
 export const BUDGET = {
   intro: "Three sizes. Order the large.",
-  lede: ["$600,000", "launches all of it."],
-  body: "The small opens the film. The large adds a fifth stunt, five more lobby takeovers, paid media and a content crew. For $100,000 more the jumbo adds nine big activations and five things that cost us very little and are worth a lot to you.",
+  lede: ["$600,000", "launches all fifty markets."],
+  body: "Every size covers all fifty markets. The small is activations only. The large, which we recommend, adds a fifth stunt, five more lobby takeovers, paid media and a content crew. For $100,000 more, the jumbo adds one more stunt, eight more lobby takeovers and five extras we can include at little added cost.",
   sizes: [
     {
       key: "small",
@@ -288,7 +288,7 @@ export const BUDGET = {
       name: "Jumbo",
       price: 700000,
       tag: "Best value",
-      blurb: "Nine more big activations for $100K.",
+      blurb: "One more stunt and eight more lobbies for $100K.",
       lines: [
         { h: "Marquee stunts", q: "6 × $50,000", amt: 300000 },
         { h: "Lobby takeovers", q: "20 × $7,500", amt: 150000 },
@@ -298,10 +298,10 @@ export const BUDGET = {
       ],
       bonus: [
         "Yola live at five Improv clubs",
-        "Second-weekend recut wave",
-        "Twelve-episode AMC series",
+        "New ads cut from opening-weekend crowds",
+        "Twelve-episode social series for AMC's channels",
         "First look at Laff Mobb film two",
-        "Live market dashboard",
+        "Live dashboard of every market's results",
       ],
     },
   ],
@@ -313,20 +313,23 @@ export const BUDGET = {
 
 export const MARKETS = {
   intro: "Four named. Forty-six when we shake hands.",
+  head: "Four of fifty",
+  sub: "The other forty-six are named with AMC",
+  demo: "people aged 17 to 30 near a theater",
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
-  note: "Positions of unnamed markets are scrambled.",
+  note: "The full fifty-market list is matched to AMC locations once we are working together.",
 };
 
 export const WHY_AMC = ["No production risk", "The audience theaters want back", "Content from every market", "Marketing already running", "Measured city by city", "A slate behind it"];
 
 export const ASK = {
   intro: "The film is done. Fund the launch.",
-  lede: ["It's turnkey.", "All you have to do is fund it."],
+  lede: ["The film is finished and the campaign is built.", "We need a distributor and a launch budget."],
   items: [
     { h: "Distribute FKD UP!", b: "Through AMC's new distribution arm." },
     { h: "Fund the launch", b: "$600,000. $700,000 for the jumbo." },
     { h: "Pick the window", b: "March, July or September 2027." },
-    { h: "Get in the room", b: "One hour. We screen it for your team." },
+    { h: "Watch it with us", b: "One hour. We screen the film for your team." },
   ],
 };
 
@@ -415,7 +418,7 @@ export const COMPS = [
 ];
 
 export const MOMENT = {
-  lede: ["Hard-R comedy used to be the best trade in Hollywood.", "Then the studios stopped placing it."],
+  lede: ["Hard-R comedy was the best return in Hollywood.", "Then the studios stopped making it."],
   body: [
     "From 1995 to 2008 comedy averaged close to a fifth of every ticket sold in North America. From 2017 on it has not cleared 13% once. The films that built that share were cheap: nine of the defining R-rated comedies of the era cost between $11M and $40M and returned between six and twenty-one times their budget worldwide.",
     "The audience those films were made for is the one coming back to theaters fastest. Gen Z went from 4.9 visits a year to 6.1 in twelve months, and the two biggest surprises of 2026 were both built by creators with an online audience before they had a release date.",
@@ -457,10 +460,10 @@ export const GROWTH = [
 ];
 
 export const CROWD = {
-  lede: ["We built the audience", "before we told anyone there was a movie."],
+  lede: ["We built the audience first.", "They do not know there is a movie yet."],
   body: [
-    "FKD UP University is a college party meme brand: submitted clips, campus chaos and Dope As Yola as the Dean. It launched in July 2026. One found clip in September did 103,000 views and 11,000 shares in 24 hours, and 98.7% of the people who saw it had never followed the account.",
-    "That is the mechanic the release runs on. The page reaches strangers, the strangers share, and every market we open already has people in it who know the name.",
+    "FKD UP University is a college party meme page: clips students send in, campus chaos, and Dope As Yola as the Dean. It launched in July 2026. One clip in September reached 103,000 views and 11,000 shares in 24 hours, and 98.7% of the people who saw it did not follow the account.",
+    "That is how the release spreads. The page reaches people who have never heard of it, they share it, and by opening weekend every market already has people who know the name.",
   ],
   post: [
     { v: "103K", label: "views in 24 hours" },
@@ -486,7 +489,216 @@ export const CROWD = {
 
 export const MARQUEE_DEMO: Record<string, number> = { "New York": 290216, Chicago: 219981, "Los Angeles": 183219, Houston: 175189 };
 
-export const PARTY = {
-  lede: "Every campus kit ships with a table.",
-  body: "Click where you want the ball to land.",
+/* ----------------------------------------------------------------------------
+ * The film in its own words. Lines are from the finished film.
+ * ------------------------------------------------------------------------- */
+
+export const SCENES = {
+  lede: ["Four scenes.", "Sound on."],
+  body: "The film is the pitch, so here it is. Each clip is cut straight from the finished picture, and each one is the source of a campaign idea further down.",
+  clips: [
+    { k: "warning", at: "00:14", title: "The opening warning", line: "The film opens with a content warning about itself.", idea: "This film contains" },
+    { k: "followers", at: "43:31", title: "Jenny and her mom", line: "Jenny has almost 39,000 followers. Her mom has notes.", idea: "Almost 39,000" },
+    { k: "driver", at: "38:36", title: "The driver", line: "A rideshare driver who hears everything and keeps none of it.", idea: "The driver" },
+    { k: "dolphins", at: "45:21", title: "Scotty's party", line: "A rich kid, an empty mansion and a dolphin problem.", idea: "A shitload of dolphins" },
+  ],
+  containsHead: "This film contains",
+  contains: [
+    "An overcomplicated marriage proposal that goes wrong",
+    "A musical number that comes out of nowhere",
+    "People sitting in a diner discussing existential issues at 2 a.m.",
+    "A small plastic baggie being used as a prophylactic",
+    "A random act of heroism by a minor character that saves everyone",
+    "The painfully obvious product placement that takes you out of the moment",
+    "A main character delivering a speech while naked and holding the American flag",
+    "A grown man and an inflatable dolphin",
+  ],
+  containsNote: "From the film's own opening warning.",
+  story: "One night, one party, five versions of what happened. Avery plans to propose to Molly at a party thrown by Scotty, a game mogul's son with a mansion he calls Dolphin Land. By 2 a.m. everyone is in a diner arguing about whose fault it was.",
+};
+
+/* ----------------------------------------------------------------------------
+ * The pulse. Reddit threads pulled and read December 11, 2026.
+ * ------------------------------------------------------------------------- */
+
+export const PULSE = {
+  lede: ["People keep asking where these films went.", "They blame the business, not the jokes."],
+  body: [
+    "We pulled 23 Reddit threads from 2026 asking some version of one question: why does nobody make raunchy comedies anymore? The biggest has 1,316 comments. We read the 299 top replies, which carry 14,943 upvotes between them.",
+    "Nearly half of those upvotes sit on one explanation: the money left. DVD sales used to cover a comedy that missed in theaters, and streaming ended that. Very few people say the jokes stopped working.",
+  ],
+  stats: [
+    { v: "23", label: "threads asking where comedies went" },
+    { v: "299", label: "top replies read" },
+    { v: "14,943", label: "upvotes on those replies" },
+    { v: "1,316", label: "comments on the largest thread" },
+  ],
+  themesHead: "What people say killed the studio comedy",
+  themes: [
+    { t: "The money left: streaming ended DVD income", share: 47.4, tone: "biz" },
+    { t: "Franchises and superheroes took the release slots", share: 26.8, tone: "biz" },
+    { t: "Comedy moved to phones and creators", share: 8.2, tone: "aud" },
+    { t: "Studios got nervous about the jokes", share: 7.0, tone: "aud" },
+    { t: "Laughing in a full theater is the part they miss", share: 4.4, tone: "pos" },
+    { t: "The old ones aged badly", share: 1.1, tone: "neg" },
+  ],
+  themesNote: "Share of upvotes on 299 top replies across 23 threads, January to November 2026, grouped by keyword. A reply can count toward more than one theme.",
+  voices: [
+    { q: "In general, comedy films are dead right now.", up: "3,622" },
+    { q: "Home video sales made comedies profitable. Streaming killed this.", up: "448" },
+    { q: "Mid budget movies are really hard to get made now", up: "296" },
+    { q: "They don't even make comedies full-stop anymore.", up: "106" },
+    { q: "They do. They just all go straight to streaming.", up: "100" },
+    { q: "Gen Z doesn't like stuff like that.", up: "664" },
+  ],
+  answersHead: "Three objections, answered",
+  answers: [
+    {
+      obj: "The business model is gone.",
+      up: "47% of upvotes",
+      a: "It is gone for a studio that has to finance, market and split the ticket. This film is already paid for. AMC releases it on its own screens and keeps the concessions.",
+    },
+    {
+      obj: "Gen Z doesn't want this.",
+      up: "664 upvotes",
+      a: "Gen Z theater visits rose 25% in a year, and 72% of Scary Movie's $55M opening was 18 to 34. Our page reaches two to three million of them a month.",
+    },
+    {
+      obj: "Those jokes aged badly.",
+      up: "1,416 upvotes",
+      a: "The old ones did. This one was written now, with a diverse cast, and the joke is on the rich kid with the dolphin.",
+    },
+  ],
+  src: "Reddit: r/NoStupidQuestions, r/movies, r/Millennials, r/decadeology, r/generationology and others. Pulled December 11, 2026.",
+};
+
+/* ----------------------------------------------------------------------------
+ * Campaign ideas. Each one comes from a scene in the film.
+ * ------------------------------------------------------------------------- */
+
+export const IDEA_PHASES = ["Enroll", "Rush week", "The reveal", "Opening weekend", "Week two"] as const;
+export type IdeaPhase = (typeof IDEA_PHASES)[number];
+export type Idea = { t: string; phase: IdeaPhase; img: string; ai: boolean; from: string; what: string; amc: string; where: string };
+
+export const IDEAS_INTRO = {
+  lede: ["Twelve ideas.", "Every one comes from a scene."],
+  body: "A campaign for this film should be as specific as the film. Each idea below starts with something that happens on screen, so the marketing and the movie tell the same jokes. Open any card for the scene, the plan and what it does for AMC.",
+};
+
+export const IDEAS: Idea[] = [
+  {
+    t: "The dolphin bucket", phase: "Opening weekend", img: "/fkd-up/idea_0.jpg", ai: true,
+    from: "Scotty's mansion is called Dolphin Land, and the film's last reveal is a video titled Me Plus Dolphin.",
+    what: "A collectible popcorn bucket shaped like a pool-toy dolphin, sold only at AMC. Limited run in the fifty markets, announced by the meme page with no explanation.",
+    amc: "Concession revenue on every unit, and an object people post before they have seen the film.",
+    where: "All fifty markets",
+  },
+  {
+    t: "This film contains", phase: "The reveal", img: "/fkd-up/idea_2.jpg", ai: true,
+    from: "The film opens with a content warning that lists its own scenes, one deadpan line at a time.",
+    what: "The whole reveal runs as warnings. The trailer is the warning. Posters and lobby standees each carry one line. Every market gets one written for its own campus.",
+    amc: "A lobby standee people photograph, and trailer placement that reads as a joke and not an ad.",
+    where: "All fifty markets",
+  },
+  {
+    t: "A shitload of dolphins", phase: "The reveal", img: "/fkd-up/idea_1.jpg", ai: true,
+    from: "Scotty, looking at his empty party: he should have rented a whole shitload of dolphins.",
+    what: "Hundreds of inflatable dolphins appear overnight in one public spot in each marquee city. No branding for 24 hours. Then the page claims it and the trailer drops.",
+    amc: "The filmed stunt becomes the paid ad in every other market.",
+    where: "Marquee cities",
+  },
+  {
+    t: "Almost 39,000", phase: "Enroll", img: "/fkd-up/scene_followers.jpg", ai: false,
+    from: "Jenny runs Jenny's Party Girl Parties and tells everyone she has almost 39,000 followers.",
+    what: "Jenny's account exists for real and starts well short of 39,000. The meme page makes getting her there a campus cause. When she crosses it, she announces the movie.",
+    amc: "A second account with its own audience, built before a dollar of paid media.",
+    where: "Online, then every campus",
+  },
+  {
+    t: "Jenny's Party Girl Parties", phase: "Rush week", img: "/fkd-up/idea_3.jpg", ai: true,
+    from: "Jenny's party-planning company is the engine of the film's plot. She is hired to save Scotty's party for $15,000.",
+    what: "The campus kit ships as a Jenny's Party Girl Parties booking. Ambassadors throw a real party with it, and the best one in each market wins a private screening.",
+    amc: "Thirty-three campuses running their own events, each one ending at an AMC.",
+    where: "Campus kit markets",
+  },
+  {
+    t: "The Dean's orientation", phase: "Rush week", img: "/fkd-up/idea_7.jpg", ai: true,
+    from: "Dope As Yola hosts the campaign as the Dean of FKD UP University.",
+    what: "Yola runs orientation: a live set on campus and at the local Improv, with enrollment at the door. Enrolling puts students on the list that gets tickets first.",
+    amc: "A ticket-buying list in each market, sorted by nearest AMC.",
+    where: "Marquee and lobby markets",
+  },
+  {
+    t: "Top three reasons", phase: "The reveal", img: "/fkd-up/still_4755.jpg", ai: false,
+    from: "Morgan films a sweet top-three video about true love while a friend translates what she actually means.",
+    what: "A creator format lifted from the scene: a sincere top three with a second voice cutting in to say the quiet part. Seeded with comedians from the Improv network.",
+    amc: "A repeatable format that carries the title into feeds the meme page does not reach.",
+    where: "Creators and Improv comedians",
+  },
+  {
+    t: "Scotty's phone", phase: "Enroll", img: "/fkd-up/idea_9.jpg", ai: true,
+    from: "Scotty's phone ends up in the wrong hands and something gets sent to every contact in it.",
+    what: "The text list is Scotty's phone. Subscribers get messages that were clearly meant for someone else, then the trailer, then their ticket link.",
+    amc: "A direct line to buyers that does not depend on an algorithm.",
+    where: "Email and text list",
+  },
+  {
+    t: "The driver", phase: "Opening weekend", img: "/fkd-up/idea_4.jpg", ai: true,
+    from: "A rideshare driver hears the whole night from the back seat. She says she is basically a therapist, except untrained and unable to keep a secret.",
+    what: "Free rides to AMC on opening weekend in marquee cities, driven by Improv comedians. Riders tell the driver their worst party story on camera. In lobbies, the same back seat is the photo booth.",
+    amc: "Groups delivered to the door, and a steady supply of clips from real customers.",
+    where: "Marquee and lobby markets",
+  },
+  {
+    t: "Still my girlfriend", phase: "Opening weekend", img: "/fkd-up/idea_8.jpg", ai: true,
+    from: "Avery's surprise proposal falls apart. He ends the night asking Molly if she will keep being his girlfriend.",
+    what: "Opening night is couples night. The lobby hosts one wildly overbuilt proposal setup, and anyone can use it to ask a much smaller question.",
+    amc: "A reason to come as a pair or a group on the first night, when it counts most.",
+    where: "Lobby takeover markets",
+  },
+  {
+    t: "What happened last night", phase: "Week two", img: "/fkd-up/idea_5.jpg", ai: true,
+    from: "The film is told from a diner booth at 2 a.m., with each character giving a different version of the same party.",
+    what: "A ticket stub gets you tater tots at a partner diner near each marquee theater. Groups film their own version of the night, and the best ones become week-two ads.",
+    amc: "A second-weekend push made from first-weekend audiences.",
+    where: "Marquee cities",
+  },
+  {
+    t: "Margaritas for Jesus", phase: "Week two", img: "/fkd-up/idea_6.jpg", ai: true,
+    from: "Jenny's mom has a standing pregame before church. She calls it Margaritas for Jesus.",
+    what: "A Sunday matinee with a drink special at AMC locations that have a bar. The one screening you can bring your mom to, if your mom is like Jenny's.",
+    amc: "Bar revenue on the slowest part of the weekend.",
+    where: "AMC locations with a bar",
+  },
+];
+
+/* ----------------------------------------------------------------------------
+ * The campaign clock: what leads in each phase. Weights are relative, 0 to 5.
+ * ------------------------------------------------------------------------- */
+
+export const CLOCK = {
+  head: "The campaign clock",
+  sub: "Pick a phase to see what leads it.",
+  channels: ["Meme page and ambassadors", "Text and email list", "Creators and comedians", "The Improv network", "Paid media", "Stunts and lobbies"],
+  phases: [
+    { n: "01", h: "Enroll", when: "Now to 12 weeks out", goal: "Grow the page and the list before anyone knows there is a film.", w: [5, 3, 2, 1, 0, 0], kpi: "Followers, list size, share rate" },
+    { n: "02", h: "Rush week", when: "12 to 6 weeks out", goal: "Put the brand on campus in person.", w: [5, 3, 3, 4, 0, 2], kpi: "Students enrolled per campus" },
+    { n: "03", h: "The reveal", when: "4 weeks out", goal: "Tell the audience there is a movie, and make it news.", w: [5, 5, 4, 3, 3, 5], kpi: "Trailer views, pre-sales by market" },
+    { n: "04", h: "Opening weekend", when: "Release", goal: "Fill fifty theaters on one date.", w: [4, 5, 4, 4, 5, 5], kpi: "Tickets and per-screen average by market" },
+    { n: "05", h: "Week two", when: "Days 8 to 21", goal: "Turn first-weekend crowds into second-weekend ads.", w: [4, 4, 3, 2, 4, 2], kpi: "Second-weekend hold" },
+  ],
+  note: "Weights are relative effort by phase, not budget.",
+};
+
+export const MEASURE = {
+  head: "What AMC sees",
+  sub: "One dashboard, by market and by week.",
+  items: [
+    { k: "Tickets by market", d: "Daily sales per theater against the market's tier and spend." },
+    { k: "Cost per ticket", d: "By tier, so the second film puts money where it worked." },
+    { k: "Pre-sales from the list", d: "Tickets bought through the text and email list before opening." },
+    { k: "Per-screen average", d: "Each market against the other forty-nine." },
+    { k: "Content produced", d: "Clips from stunts, lobbies and riders, and what each one reached." },
+    { k: "Second-weekend hold", d: "The number that says whether word of mouth is working." },
+  ],
 };
