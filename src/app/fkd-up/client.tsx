@@ -1,23 +1,30 @@
 "use client";
 
 /**
- * FKD UP! x AMC: launch pitch for AMC's new distribution arm, from Laff Mobb Studios and Crowd Control Digital.
+ * FKD UP! x AMC: the pitch as a screening. Laff Mobb Studios and Crowd Control Digital.
+ * Scroll is the runtime: a timecode runs to the film's real length and names the reel on screen.
  * CCD brand system only (#0A0A0A / #FAFAFA / #FD3737, N27 display, Work Sans, Geist Mono).
- * Styles start from the Panchiko page and add a few blocks of their own (see the end of fkd.module.css).
  * Film stills and clips are from the finished film; activation imagery is AI-generated and labeled.
  */
 
-import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import Lenis from "lenis";
 import s from "./fkd.module.css";
-import { PASSWORD, A, NAV, MARQUEE, FILM, STUDIO, IMPROV, KINETIC, PROOF, PLAYBOOK, BANDS, AUDIENCE, PLAN, BUDGET, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
-import { Cups, Darts, FilmStrip, KnockoutHero, Pitch, RatedProvider, RatingSwitch, RedactedMap, Sizes, T } from "./set";
+import {
+  PASSWORD, A, NAV, HERO, CLAIMS, REEL, STILLS, FILM, BANDS, MOMENT, COMEDY_SHARE, COMEDY_TOP, COMPS, PROOF, CROWD, GROWTH, IMPROV, PARTY,
+  PLAN, PLAYBOOK, MARKETS, MARQUEE_DEMO, BUDGET, ASK, WHY_AMC, STUDIO, TEAM, WHY, NEXT, PULLED,
+} from "./content";
+import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
+
+const Rack = lazy(() => import("./rack"));
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const usd = (n: number) => `$${fmt(n)}`;
 const MAIL = `mailto:${NEXT.email}?subject=${encodeURIComponent("FKD UP! x AMC")}`;
 const GATE_KEY = "fkd-up-amc-unlocked";
+const RUNTIME = 5463; // seconds: the film's real length
 
 const noopSub = () => () => {};
 function useReduced() {
@@ -25,74 +32,65 @@ function useReduced() {
   const mounted = useSyncExternalStore(noopSub, () => true, () => false);
   return mounted ? !!pref : false;
 }
+const ramp = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
-function Reveal({ children, delay = 0, y = 26, className, style }: { children: ReactNode; delay?: number; y?: number; className?: string; style?: CSSProperties }) {
+function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReduced();
   return (
-    <motion.div
-      className={className}
-      style={style}
-      initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ duration: 0.9, ease: EASE, delay }}
-    >
+    <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-8% 0px" }} transition={{ duration: 0.9, ease: EASE, delay }}>
       {children}
     </motion.div>
   );
 }
 
-function Counter({ value, prefix = "", suffix = "" }: { value: number; prefix?: string; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const reduce = useReduced();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const c = animate(0, value, { duration: 1.8, ease: EASE, onUpdate: setN });
-    return () => c.stop();
-  }, [inView, reduce, value]);
+function Slate({ n, children }: { n: string; children: ReactNode }) {
   return (
-    <span ref={ref}>
-      {prefix}
-      {fmt(reduce ? value : n)}
-      {suffix}
-    </span>
-  );
-}
-
-function Label({ n, children }: { n: string; children: ReactNode }) {
-  return (
-    <div className={`${s.label} ${s.mono}`}>
-      <b>{n}</b>
+    <div className={`${s.slate} ${s.mono}`}>
+      <b>Reel {n}</b>
+      <i />
       {children}
     </div>
   );
 }
 
-function Head({ n, label, title, children }: { n: string; label: string; title: string; children?: ReactNode }) {
+function Head({ n, label, title }: { n: string; label: string; title: string }) {
   return (
-    <div className={s.sectionHead}>
+    <Reveal className={s.head}>
+      <Slate n={n}>{label}</Slate>
+      <h2 className={s.h2}>{title}</h2>
+    </Reveal>
+  );
+}
+
+function Editorial({ lede, body }: { lede: string[]; body: string[] }) {
+  return (
+    <div className={s.ed}>
       <Reveal>
-        <Label n={n}>{label}</Label>
-        <h2 className={s.h2}>{title}</h2>
+        <p className={s.lede}>
+          {lede[0]}
+          <em>{lede[1]}</em>
+        </p>
       </Reveal>
-      {children && (
-        <Reveal delay={0.1}>
-          <div className={s.intro}>{children}</div>
-        </Reveal>
-      )}
+      <Reveal delay={0.1} className={s.body}>
+        {body.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
+        ))}
+      </Reveal>
     </div>
   );
 }
 
-function Stats({ items }: { items: { v: number; label: string; prefix?: string; suffix?: string; text?: string }[] }) {
+function Nums({ items, n }: { items: { v: string; label: string; was?: string; src?: string }[]; n?: 3 }) {
   return (
-    <div className={s.stats}>
-      {items.map((st) => (
-        <div key={st.label}>
-          <span className={s.statV}>{st.text ?? <Counter value={st.v} prefix={st.prefix} suffix={st.suffix} />}</span>
-          <span className={s.statL}>{st.label}</span>
+    <div className={s.nums} data-n={n}>
+      {items.map((it) => (
+        <div key={it.label}>
+          <span className={s.numV}>
+            {it.v}
+            {it.was ? <small>{it.was}</small> : null}
+          </span>
+          <span className={s.numL}>{it.label}</span>
+          {it.src ? <span className={`${s.src} ${s.numS}`}>{it.src}</span> : null}
         </div>
       ))}
     </div>
@@ -100,7 +98,7 @@ function Stats({ items }: { items: { v: number; label: string; prefix?: string; 
 }
 
 /* ----------------------------------------------------------------------------
- * Gate and chrome
+ * Chrome: gate, top bar, progress, timecode
  * ------------------------------------------------------------------------- */
 
 function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
@@ -124,17 +122,15 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
       <div className={`${s.gateRow} ${s.mono}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control" />
-        <span>Private</span>
+        <span>Private screening</span>
       </div>
       <div className={s.gateMid}>
         <div className={s.gateTitle}>FKD UP!</div>
         <div className={s.gateBar} />
-        <p className={s.intro} style={{ marginBottom: 26 }}>
-          Admissions office. Enter the password to continue.
-        </p>
+        <p className={s.gateNote}>Enter the password to start the screening.</p>
         <form className={s.gateForm} onSubmit={submit} autoComplete="off">
           <input type="password" placeholder="Password" aria-label="Password" value={v} onChange={(e) => setV(e.target.value)} />
-          <button type="submit">Enter</button>
+          <button type="submit">Roll</button>
         </form>
         <div className={`${s.gateErr} ${s.mono}`} data-show={err ? "" : undefined}>
           Incorrect password
@@ -148,22 +144,26 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   );
 }
 
-function TopBar() {
-  const [solid, setSolid] = useState(false);
-  const [active, setActive] = useState<string>("");
+function useActive() {
+  const [active, setActive] = useState("");
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
     NAV.forEach((n) => {
       const el = document.getElementById(n.id);
       if (el) io.observe(el);
     });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      io.disconnect();
-    };
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
+function TopBar({ active }: { active: string }) {
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, []);
   return (
     <header className={`${s.topbar} ${solid ? s.topbarSolid : ""}`}>
@@ -171,19 +171,16 @@ function TopBar() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control" />
       </a>
-      <nav className={s.navLinks} aria-label="Sections">
+      <nav className={s.navLinks} aria-label="Reels">
         {NAV.map((n) => (
           <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? "true" : undefined}>
             {n.label}
           </a>
         ))}
       </nav>
-      <div className={s.navRight}>
-        <RatingSwitch />
-        <a className={s.navCta} href="#next">
-          Talk To Us
-        </a>
-      </div>
+      <a className={s.navCta} href="#next">
+        Talk To Us
+      </a>
     </header>
   );
 }
@@ -194,167 +191,245 @@ function Progress() {
   return <motion.div className={s.progress} style={{ scaleX: x }} />;
 }
 
-function Marquee() {
-  const reduce = useReduced();
-  const x = useMotionValue(0);
-  const track = useRef<HTMLDivElement>(null);
-  useAnimationFrame((_, delta) => {
-    if (reduce || !track.current) return;
-    const half = track.current.scrollWidth / 2;
-    let next = x.get() - delta * 0.05;
-    if (-next >= half) next += half;
-    x.set(next);
+function Hud({ active }: { active: string }) {
+  const { scrollYProgress } = useScroll();
+  const ref = useRef<HTMLSpanElement>(null);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!ref.current) return;
+    const t = Math.max(0, Math.min(1, p)) * RUNTIME;
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const sec = Math.floor(t % 60);
+    const f = Math.floor((t % 1) * 24);
+    const p2 = (n: number) => String(n).padStart(2, "0");
+    ref.current.textContent = `${p2(h)}:${p2(m)}:${p2(sec)}:${p2(f)}`;
   });
-  const row = [...MARQUEE, ...MARQUEE];
+  const i = NAV.findIndex((n) => n.id === active);
   return (
-    <div className={s.marquee} aria-hidden="true">
-      <motion.div className={s.marqueeTrack} ref={track} style={{ x }}>
-        {[...row, ...row].map((t, i) => (
-          <span className={s.marqueeItem} key={i}>
-            {t}
-            <i className={s.marqueeDot} />
-          </span>
-        ))}
-      </motion.div>
+    <div className={s.hud} aria-hidden="true">
+      <i className={s.hudRec} />
+      <span className={s.hudTc} ref={ref}>
+        00:00:00:00
+      </span>
+      <span className={s.hudReel}>{i >= 0 ? `Reel ${String(i + 1).padStart(2, "0")} / ${NAV[i].label}` : "Cold open"}</span>
     </div>
   );
 }
 
-type BandData = { img: string; kicker: string; line: string; alt: string };
+/* ----------------------------------------------------------------------------
+ * Cold open: the film plays inside the title, then the title opens
+ * ------------------------------------------------------------------------- */
 
-function Words({ text, className }: { text: string; className?: string }) {
+function Hero() {
   const reduce = useReduced();
-  const words = text.split(" ");
+  const ref = useRef<HTMLElement>(null);
+  const g = useRef<SVGGElement>(null);
+  const text = useRef<SVGTextElement>(null);
+  const origin = useRef({ x: 0, y: 0 });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const maskOp = useTransform(() => 1 - ramp(scrollYProgress.get(), 0.36, 0.5));
+  const introOp = useTransform(() => 1 - ramp(scrollYProgress.get(), 0, 0.08));
+  const shadeOp = useTransform(() => ramp(scrollYProgress.get(), 0.46, 0.62));
+  const copyOp = useTransform(() => ramp(scrollYProgress.get(), 0.52, 0.68));
+  const copyY = useTransform(() => 44 - ramp(scrollYProgress.get(), 0.52, 0.68) * 44);
+
+  useEffect(() => {
+    const measure = () => {
+      if (!text.current) return;
+      const b = text.current.getBBox();
+      // the stem of the D: a solid stroke to fall through
+      origin.current = { x: b.x + b.width * 0.385, y: b.y + b.height * 0.5 };
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!g.current) return;
+    const k = 1 + ramp(p, 0, 0.5) ** 2.2 * 34;
+    const { x, y } = origin.current;
+    g.current.setAttribute("transform", `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`);
+  });
+
   return (
-    <motion.span
-      className={className}
-      aria-label={text}
-      initial={reduce ? "show" : "hide"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-8% 0px" }}
-      variants={{ hide: {}, show: { transition: { staggerChildren: 0.06 } } }}
-    >
-      {words.map((w, i) => (
-        <Fragment key={`${w}-${i}`}>
-          <span className={s.wWrap} aria-hidden="true">
-            <motion.span className={s.wIn} variants={{ hide: { y: "110%" }, show: { y: "0%", transition: { duration: 0.9, ease: EASE } } }}>
-              {w}
-            </motion.span>
+    <section className={s.kHero} ref={ref} id="top">
+      <div className={s.kSticky}>
+        <video className={s.kVideo} src={REEL.src} poster={REEL.poster} autoPlay muted loop playsInline preload="auto" />
+        <svg className={s.kSvg} aria-hidden="true">
+          <defs>
+            <mask id="fkd-title" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <rect width="100%" height="100%" fill="#fff" />
+              <g ref={g}>
+                <text ref={text} x="50%" y="50%" textAnchor="middle" dominantBaseline="central" className={s.kText} fill="#000">
+                  FKD UP!
+                </text>
+              </g>
+            </mask>
+          </defs>
+          <motion.rect width="100%" height="100%" fill="#0a0a0a" mask="url(#fkd-title)" style={{ opacity: reduce ? 0 : maskOp }} />
+        </svg>
+        <motion.div className={s.kIntro} style={{ opacity: introOp }}>
+          <span className={s.mono}>{HERO.kicker}</span>
+          <span className={`${s.mono} ${s.kScroll}`}>
+            Scroll to start
+            <i />
           </span>
-          {i < words.length - 1 ? " " : null}
-        </Fragment>
-      ))}
-    </motion.span>
+        </motion.div>
+        <motion.div className={s.kShade} style={{ opacity: reduce ? 1 : shadeOp }} />
+        <motion.div className={s.kCopy} style={reduce ? undefined : { opacity: copyOp, y: copyY }}>
+          <h1 className={s.kLine}>
+            <span className={s.srOnly}>FKD UP! </span>
+            {HERO.lineA}
+            <em>{HERO.lineB}</em>
+          </h1>
+          <div className={s.specs}>
+            {HERO.specs.map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </div>
+          <div className={s.kStats}>
+            {HERO.stats.map((st) => (
+              <div key={st.label}>
+                <b>{st.text}</b>
+                <span>{st.label}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 }
 
-function Band({ b }: { b: BandData }) {
-  const reduce = useReduced();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-10%", "10%"]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1.1, 1.1, 1.1] : [1.22, 1.1, 1.18]);
+/* ----------------------------------------------------------------------------
+ * Reel 01: the premise. Three panels that stack over each other.
+ * ------------------------------------------------------------------------- */
+
+function Premise() {
   return (
-    <section className={s.xBand} ref={ref} aria-label={b.line}>
-      <motion.div className={s.xBandMedia} style={{ y, scale }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={b.img} alt={b.alt} loading="lazy" />
-      </motion.div>
-      <div className={s.xBandShade} />
-      <div className={s.xBandInner}>
-        <Reveal>
-          <div className={`${s.mono} ${s.xBandKicker}`}>{b.kicker}</div>
-        </Reveal>
-        <Words text={b.line} className={s.xBandLine} />
-      </div>
-      <span className={`${s.mono} ${s.xBandAi}`}>AI example image</span>
+    <section className={s.premise} id="premise" aria-label="The premise">
+      {CLAIMS.map((c) => (
+        <article className={s.claim} key={c.n}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={c.img} alt="" loading="lazy" />
+          <div className={s.claimShade} />
+          <div className={s.claimIn}>
+            <div>
+              <Slate n="01">The premise / {c.n} of 03</Slate>
+              <h2 className={s.claimH}>
+                {c.a} <em>{c.b}</em>
+              </h2>
+              <p className={s.claimP}>{c.body}</p>
+              <p className={s.src}>{c.src}</p>
+            </div>
+            <div className={s.claimBig}>
+              {c.big}
+              <span className={s.mono}>{c.was}</span>
+            </div>
+          </div>
+        </article>
+      ))}
     </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Reel 02: the film. A pinned strip of real frames that runs sideways.
+ * ------------------------------------------------------------------------- */
+
+function FilmStrip() {
+  const reduce = useReduced();
+  const wrap = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const max = useRef(0);
+  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
+  useEffect(() => {
+    const m = () => {
+      if (track.current) max.current = Math.max(0, track.current.scrollWidth - window.innerWidth);
+    };
+    m();
+    const t = setTimeout(m, 600);
+    window.addEventListener("resize", m);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", m);
+    };
+  }, []);
+  const x = useTransform(() => (reduce ? 0 : -ramp(scrollYProgress.get(), 0.04, 0.96) * max.current));
+  return (
+    <div className={s.strip} ref={wrap}>
+      <div className={s.stripSticky}>
+        <div className={`${s.wrap} ${s.stripHead}`} style={{ width: "100%" }}>
+          <div>
+            <Slate n="02">The film</Slate>
+            <h2 className={s.h2}>The Film</h2>
+          </div>
+          <p className={`${s.mono} ${s.dim}`}>{FILM.intro}</p>
+        </div>
+        <div>
+          <div className={s.perf} />
+          <motion.div className={s.stripTrack} ref={track} style={{ x, paddingBlock: 14 }}>
+            {FILM.loops.map((l, i) => (
+              <div className={s.fr} data-wide="" key={l.src}>
+                <video src={l.src} poster={l.poster} autoPlay muted loop playsInline preload="metadata" />
+                <span className={`${s.mono} ${s.frNo}`}>Clip {String(i + 1).padStart(2, "0")}</span>
+                <span className={s.frTag}>
+                  <b>{l.big}</b>
+                  <span className={s.mono}>{l.line}</span>
+                </span>
+              </div>
+            ))}
+            {STILLS.map((src, i) => (
+              <div className={s.fr} key={src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt={`Still from FKD UP!, frame ${i + 1}`} loading="lazy" />
+                <span className={`${s.mono} ${s.frNo}`}>Frame {String(i + 1).padStart(2, "0")}</span>
+              </div>
+            ))}
+          </motion.div>
+          <div className={s.perf} />
+        </div>
+        <div className={`${s.wrap} ${s.stripFoot} ${s.mono}`} style={{ width: "100%" }}>
+          <span>Keep scrolling</span>
+          <span>{FILM.note}</span>
+        </div>
+      </div>
+    </div>
   );
 }
 
 function Film() {
   return (
-    <section className={s.section} id="film">
-      <Head n="01" label="The film" title="The Film">
-        <T v={FILM.intro} />
-      </Head>
+    <section id="film">
       <FilmStrip />
-      <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>At a glance</h3>
-        </div>
-        <ul className={s.facts}>
-          {FILM.facts.map((f) => (
-            <li key={f.k}>
-              <b>{f.k}</b>
-              <span>{f.v}</span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------------------
- * 02 The studio
- * ------------------------------------------------------------------------- */
-
-function Studio() {
-  return (
-    <section className={s.section} id="studio">
-      <Head n="03" label="The studio" title="The Studio">
-        {STUDIO.intro}
-      </Head>
-      <Reveal>
-        <div className={`${s.why} ${s.why3}`}>
-          {STUDIO.pillars.map((p) => (
-            <div key={p.h}>
-              <h4>{p.h}</h4>
-              <p>{p.b}</p>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------------------
- * 04 The Improv
- * ------------------------------------------------------------------------- */
-
-function Improv() {
-  return (
-    <section className={s.section} id="improv">
-      <Head n="02" label="The Improv" title="The Improv">
-        {IMPROV.intro}
-      </Head>
-      <Reveal>
-        <Stats items={IMPROV.stats} />
-      </Reveal>
-      <div className={`${s.grid2} ${s.sub}`}>
+      <div className={`${s.wrap} ${s.reel}`} style={{ paddingTop: "clamp(40px, 8vh, 90px)" }}>
+        <Editorial lede={FILM.lede} body={FILM.body} />
         <Reveal>
-          <div style={{ position: "relative" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={A.stage} alt="" loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", border: "1px solid var(--line)", display: "block" }} />
-            <span className={s.mono} style={{ position: "absolute", left: 12, bottom: 10, fontSize: 10, opacity: 0.75 }}>
-              AI example image
-            </span>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            What we can use
-          </h3>
-          <ul className={s.need}>
-            {IMPROV.assets.map((n) => (
-              <li key={n}>{n}</li>
+          <ul className={s.spec}>
+            {FILM.facts.map((f) => (
+              <li key={f.k}>
+                <b>{f.k}</b>
+                <span>{f.v}</span>
+              </li>
             ))}
           </ul>
-          <p className={s.mono} style={{ marginTop: 18, fontSize: 11, opacity: 0.6 }}>
-            {IMPROV.note}
-          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function VideoBand() {
+  const b = BANDS.concert;
+  return (
+    <section className={s.band} aria-label={b.line}>
+      <video src={b.src} poster={b.poster} autoPlay muted loop playsInline preload="metadata" />
+      <div className={s.bandShade} />
+      <div className={s.bandIn}>
+        <Reveal>
+          <span className={`${s.mono} ${s.red}`}>{b.kicker}</span>
+          <div className={s.bandLine}>{b.line}</div>
         </Reveal>
       </div>
     </section>
@@ -362,42 +437,309 @@ function Improv() {
 }
 
 /* ----------------------------------------------------------------------------
- * 03 Audience
+ * Reel 03: the moment. Market data.
  * ------------------------------------------------------------------------- */
 
-function Audience() {
+function ShareChart() {
+  const ref = useRef<SVGSVGElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 1000;
+  const H = 400;
+  const L = 46;
+  const R = 18;
+  const T = 18;
+  const B = 34;
+  const x = (yr: number) => L + ((yr - 1995) / (2024 - 1995)) * (W - L - R);
+  const y = (v: number) => T + (1 - v / 25) * (H - T - B);
+  const d = COMEDY_SHARE.map(([yr, v], i) => `${i ? "L" : "M"}${x(yr).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const area = `${d} L${x(2024)} ${y(0)} L${x(1995)} ${y(0)} Z`;
+  const early = COMEDY_SHARE.filter(([yr]) => yr <= 2008);
+  const late = COMEDY_SHARE.filter(([yr]) => yr >= 2017);
+  const avg = (a: [number, number][]) => a.reduce((t, [, v]) => t + v, 0) / a.length;
+  const aE = avg(early);
+  const aL = avg(late);
+  const cur = hover ?? 29;
+  const [cy, cv] = COMEDY_SHARE[cur];
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * W;
+    const yr = Math.round(1995 + ((px - L) / (W - L - R)) * 29);
+    setHover(Math.max(0, Math.min(29, yr - 1995)));
+  };
   return (
-    <section className={s.section} id="audience">
-      <Head n="04" label="The audience" title="The Audience">
-        {AUDIENCE.intro}
-      </Head>
-      <Reveal>
-        <div className={`${s.mono} ${s.red}`} style={{ marginBottom: 14 }}>
-          @FKDUPUniversity
-        </div>
-        <Stats items={AUDIENCE.brand} />
-        <p className={s.note} style={{ marginTop: 14 }}>
-          {AUDIENCE.brandNote}
-        </p>
-      </Reveal>
-      <Reveal className={s.sub}>
-        <div className={`${s.mono} ${s.red}`} style={{ marginBottom: 14 }}>
-          Dope As Yola&apos;s new comedy page
-        </div>
-        <Stats items={AUDIENCE.stats} />
-        <p className={s.note} style={{ marginTop: 14 }}>
-          {AUDIENCE.note}
-        </p>
-      </Reveal>
-      <Reveal className={s.sub}>
-        <div className={`${s.modes} ${s.modes3}`}>
-          {AUDIENCE.points.map((p, i) => (
-            <div key={p.h}>
-              <span className={`${s.mono} ${s.red}`}>{String(i + 1).padStart(2, "0")}</span>
-              <h4>{p.h}</h4>
-              <p>{p.b}</p>
-            </div>
+    <div className={s.panel}>
+      <div className={`${s.panelHead} ${s.mono}`}>
+        <span>Comedy&apos;s share of the domestic box office, 1995 to 2024</span>
+        <span className={s.dim}>Source: The Numbers</span>
+      </div>
+      <svg ref={ref} className={s.chart} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label="Line chart of comedy's share of the domestic box office from 1995 to 2024, falling from around 20 percent to around 10 percent">
+        <g className={s.grid}>
+          {[0, 5, 10, 15, 20, 25].map((v) => (
+            <g key={v}>
+              <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
+              <text className={s.axis} x={L - 10} y={y(v) + 4} textAnchor="end">
+                {v}%
+              </text>
+            </g>
           ))}
+          {[1995, 2000, 2005, 2010, 2015, 2020, 2024].map((yr) => (
+            <text key={yr} className={s.axis} x={x(yr)} y={H - 8} textAnchor="middle">
+              {yr}
+            </text>
+          ))}
+        </g>
+        <motion.path className={s.area} d={area} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : undefined} transition={{ duration: 1.2, delay: 1 }} />
+        <line className={s.avg} x1={x(1995)} x2={x(2008)} y1={y(aE)} y2={y(aE)} />
+        <text className={s.avgT} x={x(1995) + 6} y={y(aE) - 8}>
+          1995 to 2008 average {aE.toFixed(1)}%
+        </text>
+        <line className={s.avg} x1={x(2017)} x2={x(2024)} y1={y(aL)} y2={y(aL)} />
+        <text className={s.avgT} x={x(2024)} y={y(aL) + 20} textAnchor="end">
+          2017 to 2024 average {aL.toFixed(1)}%
+        </text>
+        <motion.path className={s.lineP} d={d} initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : undefined} transition={{ duration: 2.2, ease: EASE }} />
+        <line className={s.hair} x1={x(cy)} x2={x(cy)} y1={T} y2={y(0)} />
+        <circle className={`${s.pt} ${s.ptOn}`} cx={x(cy)} cy={y(cv)} r={6} />
+      </svg>
+      <div className={s.tip}>
+        <b>{cy}</b>
+        <b className={s.red}>{cv.toFixed(1)}%</b>
+        <span className={`${s.mono} ${s.dim}`}>{COMEDY_TOP[cy] ? `Top comedy: ${COMEDY_TOP[cy]}` : cy === 2020 || cy === 2021 || cy === 2022 ? "Pandemic years" : "Move across the chart"}</span>
+      </div>
+    </div>
+  );
+}
+
+function CompsChart() {
+  const rows = useMemo(() => [...COMPS].map((c) => ({ ...c, x: c.ww / c.budget })).sort((a, b) => b.x - a.x), []);
+  const max = Math.max(...rows.map((r) => r.ww));
+  return (
+    <div className={s.panel}>
+      <div className={`${s.panelHead} ${s.mono}`}>
+        <span>Budget against worldwide gross, $M</span>
+        <span className={s.legend}>
+          <span>
+            <i /> Budget
+          </span>
+          <span>
+            <i data-k="w" /> Gross
+          </span>
+        </span>
+      </div>
+      <div className={s.comps}>
+        {rows.map((r, i) => (
+          <div className={s.comp} key={r.t} title={`${r.t}: $${r.budget}M budget, $${r.ww}M worldwide`}>
+            <span className={s.compT}>
+              {r.t}
+              <small>
+                {r.y} / ${r.budget}M to ${Math.round(r.ww)}M
+              </small>
+            </span>
+            <span className={s.compBars}>
+              <motion.i data-k="b" style={{ width: `${(r.budget / max) * 100}%` }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.05, ease: EASE }} />
+              <motion.i data-k="w" style={{ width: `${(r.ww / max) * 100}%` }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, delay: 0.1 + i * 0.05, ease: EASE }} />
+            </span>
+            <span className={s.compX}>{r.x.toFixed(1)}x</span>
+          </div>
+        ))}
+      </div>
+      <p className={s.src} style={{ marginTop: 16 }}>
+        Source: Box Office Mojo. Production budgets as reported.
+      </p>
+    </div>
+  );
+}
+
+function Moment() {
+  const c = MOMENT.creators;
+  return (
+    <section className={`${s.wrap} ${s.reel}`} id="moment">
+      <Head n="03" label="The moment" title="The Moment" />
+      <Editorial lede={MOMENT.lede} body={MOMENT.body} />
+      <Reveal>
+        <ShareChart />
+      </Reveal>
+      <div className={`${s.two} ${s.sub}`} style={{ marginTop: 16 }}>
+        <Reveal>
+          <CompsChart />
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div className={s.panel} style={{ height: "100%" }}>
+            <div className={`${s.panelHead} ${s.mono}`}>
+              <span>{c.title}</span>
+            </div>
+            <div className={s.hbars}>
+              {c.bars.map((b, i) => (
+                <div className={s.hbar} key={b.k}>
+                  <span>{b.k}</span>
+                  <div>
+                    <motion.i style={{ width: `${b.v}%` }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: i * 0.12, ease: EASE }} />
+                  </div>
+                  <b>{b.v}%</b>
+                </div>
+              ))}
+            </div>
+            <ul className={s.facts3}>
+              {c.facts.map((f) => (
+                <li key={f.v}>
+                  <b>{f.v}</b>
+                  <span>{f.label}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={s.src} style={{ marginTop: 16 }}>
+              {c.src}
+            </p>
+          </div>
+        </Reveal>
+      </div>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>The audience coming back fastest</h3>
+        </div>
+        <Nums items={MOMENT.genz} />
+      </Reveal>
+      <Reveal className={s.sub}>
+        <div className={s.callout}>
+          <h3>{MOMENT.leawood.head}</h3>
+          <div>
+            <p>{MOMENT.leawood.body}</p>
+            <span className={s.src}>{MOMENT.leawood.src}</span>
+          </div>
+        </div>
+      </Reveal>
+      <Reveal>
+        <figure className={s.quote}>
+          <blockquote>&ldquo;{PROOF.quote.text}&rdquo;</blockquote>
+          <figcaption className={`${s.mono} ${s.red}`}>{PROOF.quote.who}</figcaption>
+        </figure>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Reel 04: the crowd
+ * ------------------------------------------------------------------------- */
+
+function GrowthChart() {
+  const ref = useRef<SVGSVGElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const days = [0, 1, 32, 50, 69];
+  const W = 700;
+  const H = 360;
+  const L = 20;
+  const R = 70;
+  const T = 30;
+  const B = 36;
+  const x = (d: number) => L + (d / 69) * (W - L - R);
+  const y = (v: number) => T + (1 - v / 7000) * (H - T - B);
+  const d = GROWTH.map((g, i) => `${i ? "L" : "M"}${x(days[i])} ${y(g.v)}`).join(" ");
+  return (
+    <div className={s.panel} style={{ height: "100%" }}>
+      <div className={`${s.panelHead} ${s.mono}`}>
+        <span>@FKDUPUniversity followers, ten weeks</span>
+        <span className={s.dim}>$0 paid</span>
+      </div>
+      <svg ref={ref} className={s.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Follower growth from 1,200 on September 3 to 6,500 on November 11">
+        <g className={s.grid}>
+          {[0, 2000, 4000, 6000].map((v) => (
+            <line key={v} x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
+          ))}
+        </g>
+        <motion.path className={s.lineP} d={d} initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : undefined} transition={{ duration: 1.8, ease: EASE }} />
+        {GROWTH.map((g, i) => (
+          <motion.g key={g.d} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : undefined} transition={{ delay: 0.4 + i * 0.28 }}>
+            <circle className={s.pt} cx={x(days[i])} cy={y(g.v)} r={5.5} />
+            <text className={s.growthLbl} x={x(days[i]) + (i === 0 ? -6 : 10)} y={y(g.v) + (i === 0 ? 26 : -10)}>
+              {fmt(g.v)}
+            </text>
+            {i !== 1 && (
+              <text className={s.axis} x={x(days[i])} y={H - 8} textAnchor={i === 0 ? "start" : "middle"}>
+                {g.d}
+              </text>
+            )}
+          </motion.g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function Crowd() {
+  return (
+    <section className={`${s.wrap} ${s.reel}`} id="crowd">
+      <Head n="04" label="The crowd" title="The Crowd" />
+      <Editorial lede={CROWD.lede} body={CROWD.body} />
+      <div className={s.two}>
+        <Reveal>
+          <GrowthChart />
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div className={s.panel} style={{ height: "100%" }}>
+            <div className={`${s.panelHead} ${s.mono}`}>
+              <span>One post, 24 hours</span>
+              <span className={s.dim}>Sep 4, 2026</span>
+            </div>
+            <ul className={s.facts3}>
+              {CROWD.post.map((f) => (
+                <li key={f.label}>
+                  <b>{f.v}</b>
+                  <span>{f.label}</span>
+                </li>
+              ))}
+            </ul>
+            <div className={`${s.panelHead} ${s.mono}`} style={{ marginTop: 26 }}>
+              <span>Where Yola&apos;s audience is</span>
+            </div>
+            <ol className={s.cities}>
+              {CROWD.cities.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
+      </div>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>@FKDUPUniversity</h3>
+          <span className={`${s.mono} ${s.dim}`}>Live since July 2026</span>
+        </div>
+        <Nums items={CROWD.account} />
+      </Reveal>
+      <Reveal className={s.sub} delay={0.05}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>Dope As Yola</h3>
+          <span className={`${s.mono} ${s.dim}`}>The Dean</span>
+        </div>
+        <Nums items={CROWD.yola} />
+        <p className={s.src} style={{ marginTop: 14 }}>
+          {CROWD.src}
+        </p>
+      </Reveal>
+
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>The Improv</h3>
+          <span className={`${s.mono} ${s.red}`}>{IMPROV.intro}</span>
+        </div>
+        <div className={s.improv}>
+          <div className={s.improvImg}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={A.stage} alt="A comedian on a club stage" loading="lazy" />
+            <span className={s.ai}>AI example image</span>
+          </div>
+          <div className={s.improvBody}>
+            <p>{IMPROV.body}</p>
+            <Nums items={IMPROV.stats.map((x) => ({ v: x.text, label: x.label }))} n={3} />
+            <div className={s.tags}>
+              {IMPROV.assets.map((a) => (
+                <span key={a}>{a}</span>
+              ))}
+            </div>
+            <p className={s.src}>{IMPROV.note}</p>
+          </div>
         </div>
       </Reveal>
     </section>
@@ -405,44 +747,134 @@ function Audience() {
 }
 
 /* ----------------------------------------------------------------------------
- * 03 The plan
+ * Reel 05: the party. Real-time 3D.
  * ------------------------------------------------------------------------- */
 
-function Timeline() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
-  const reduce = useReduced();
+function Party() {
+  const ref = useRef<HTMLElement>(null);
+  const near = useInView(ref, { once: true, margin: "900px 0px" });
+  const active = useInView(ref, { margin: "0px" });
   return (
-    <div className={s.tl} ref={ref}>
-      <motion.div
-        className={s.tlTrack}
-        initial={reduce ? { width: "100%" } : { width: "0%" }}
-        animate={inView ? { width: "100%" } : undefined}
-        transition={{ duration: 2.2, ease: EASE }}
-      />
-      {PLAN.timeline.map((t) => (
-        <div className={s.tlStop} key={t.k} data-key={t.key ? "" : undefined}>
-          <b>{t.k}</b>
-          <span>{t.v}</span>
+    <section className={s.party} id="party" ref={ref}>
+      <div className={s.partyCopy}>
+        <div>
+          <Slate n="05">The party</Slate>
+          <h2>{PARTY.lede}</h2>
+        </div>
+        <p className={s.mono}>{PARTY.body}</p>
+      </div>
+      {near ? (
+        <Suspense fallback={<div className={`${s.partyLoad} ${s.mono}`}>Setting the table</div>}>
+          <Rack active={active} />
+        </Suspense>
+      ) : null}
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Reel 06: the rollout
+ * ------------------------------------------------------------------------- */
+
+const MARQUEE_XY: Record<string, [number, number]> = {
+  "Los Angeles": CITY_XY["Los Angeles"] as [number, number],
+  "New York": CITY_XY["Brooklyn"] as [number, number],
+  Chicago: CITY_XY["Chicago"] as [number, number],
+  Houston: CITY_XY["Sugar Land"] as [number, number],
+};
+// Deliberately not the market list: decoys spread across the country.
+const DECOYS: [number, number][] = [
+  [92, 250], [118, 300], [140, 180], [150, 285], [205, 395], [230, 240], [262, 330], [300, 205], [322, 290], [345, 385],
+  [372, 150], [398, 250], [420, 330], [440, 430], [462, 190], [488, 285], [505, 370], [528, 470], [548, 225], [570, 310],
+  [590, 400], [612, 255], [632, 345], [650, 440], [668, 300], [690, 385], [705, 255], [722, 330], [740, 420], [752, 290],
+  [770, 360], [782, 245], [798, 315], [806, 470], [815, 395], [826, 300], [838, 345], [848, 262], [770, 505], [884, 200],
+  [600, 470], [470, 480], [282, 400], [182, 270], [545, 150], [700, 440],
+];
+
+function MarketMap() {
+  const [hover, setHover] = useState<string | null>(null);
+  const [dec, setDec] = useState<number | null>(null);
+  return (
+    <div className={s.map}>
+      <div className={s.mapHud}>
+        <span className={`${s.mono} ${s.dim}`}>{hover ? "Marquee market" : dec !== null ? "Market" : "50 markets"}</span>
+        <b className={s.mapCity}>{hover ?? (dec !== null ? "Redacted" : MARKETS.intro.split(".")[0])}</b>
+        {hover ? (
+          <>
+            <span className={s.mapNum}>{fmt(MARQUEE_DEMO[hover])}</span>
+            <span className={`${s.mono} ${s.dim}`}>in the target demo</span>
+          </>
+        ) : (
+          <span className={`${s.mono} ${s.dim}`}>{dec !== null ? "Named when we shake hands" : "Forty-six when we shake hands"}</span>
+        )}
+      </div>
+      <svg className={s.mapSvg} viewBox="0 0 975 610" role="img" aria-label="Map of the United States with four named marquee markets and 46 unnamed markets">
+        <path d={US_NATION} className={s.mapNation} />
+        <path d={US_STATES} className={s.mapStates} />
+        {DECOYS.map(([x, y], i) => (
+          <g key={i} onMouseEnter={() => setDec(i)} onMouseLeave={() => setDec(null)}>
+            <circle cx={x} cy={y} r={12} fill="transparent" />
+            <circle cx={x} cy={y} r={4.2} className={s.mapDot} data-on={dec === i ? "" : undefined} />
+          </g>
+        ))}
+        {MARKETS.marquee.map((c) => {
+          const [x, y] = MARQUEE_XY[c];
+          const right = x > 700;
+          return (
+            <g key={c} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} style={{ cursor: "pointer" }}>
+              <circle cx={x} cy={y} r={20} fill="transparent" />
+              <circle cx={x} cy={y} r={7} className={s.mapPulse} />
+              <circle cx={x} cy={y} r={6} className={s.mapStar} />
+              <text x={right ? x - 13 : x + 13} y={y - 11} textAnchor={right ? "end" : "start"} className={s.mapLbl}>
+                {c}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className={`${s.mono} ${s.mapLegend}`}>
+        <span>
+          <i data-k="m" /> Marquee stunt
+        </span>
+        <span>
+          <i /> Unnamed market
+        </span>
+        <span>{MARKETS.note}</span>
+      </div>
+    </div>
+  );
+}
+
+function Phases() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-20% 0px" });
+  return (
+    <div className={s.phases} ref={ref}>
+      <motion.div className={s.phaseRun} initial={{ width: 0 }} animate={inView ? { width: "100%" } : undefined} transition={{ duration: 2.4, ease: EASE }} />
+      {PLAYBOOK.phases.map((p) => (
+        <div className={s.phase} key={p.n}>
+          <span className={s.phaseN}>{p.n}</span>
+          <span className={`${s.mono} ${s.red}`}>{p.when}</span>
+          <h4>{p.h}</h4>
+          <p>{p.b}</p>
         </div>
       ))}
     </div>
   );
 }
 
-function Plan() {
+function Rollout() {
   return (
-    <section className={s.section} id="plan">
-      <Head n="07" label="The plan" title="The Plan">
-        {PLAN.intro}
-      </Head>
+    <section className={`${s.wrap} ${s.reel}`} id="rollout">
+      <Head n="06" label="The rollout" title="The Rollout" />
+      <Editorial lede={PLAN.lede} body={PLAN.body} />
       <div className={s.tiers}>
         {PLAN.tiers.map((t, i) => (
-          <Reveal key={t.key} delay={i * 0.08} style={{ display: "flex" }} className={s.tier}>
+          <Reveal key={t.key} delay={i * 0.08} className={s.tier}>
             <div className={s.tierImg}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={A[t.img]} alt="" loading="lazy" />
-              <em>AI example image</em>
+              <span className={s.ai}>AI example image</span>
             </div>
             <div className={s.tierBody}>
               <span className={`${s.mono} ${s.red}`}>{t.tag}</span>
@@ -453,13 +885,6 @@ function Plan() {
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <div className={s.chips}>
-                {t.markets.map((m) => (
-                  <span key={m} data-hot={t.key === "marquee" ? "" : undefined}>
-                    {m}
-                  </span>
-                ))}
-              </div>
               <div className={s.tierPrice}>
                 <b>{usd(t.price)}</b>
                 <span>per market</span>
@@ -473,8 +898,25 @@ function Plan() {
           <h3 className={s.h3}>The countdown</h3>
           <span className={`${s.mono} ${s.dim}`}>Counted back from opening weekend</span>
         </div>
-        <Timeline />
-        <p className={s.note} style={{ marginTop: 20, maxWidth: "80ch" }}>
+        <Phases />
+      </Reveal>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>Every channel</h3>
+        </div>
+        <div className={s.tags}>
+          {PLAYBOOK.channels.map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </div>
+      </Reveal>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>The markets</h3>
+          <span className={`${s.mono} ${s.dim}`}>Target demo from the FKD UP! market list</span>
+        </div>
+        <MarketMap />
+        <p className={s.src} style={{ marginTop: 14 }}>
           {PLAN.note}
         </p>
       </Reveal>
@@ -483,84 +925,162 @@ function Plan() {
 }
 
 /* ----------------------------------------------------------------------------
- * 04 Budget
+ * Reel 07: the number
  * ------------------------------------------------------------------------- */
 
-function Budget() {
-  return (
-    <section className={s.section} id="budget">
-      <Head n="08" label="The budget" title="The Budget">
-        <T v={BUDGET.intro} />
-      </Head>
-      <Reveal>
-        <Sizes />
-      </Reveal>
-    </section>
-  );
-}
+const SEG = ["#fafafa", "#a9a9b1", "#5d5d66", "#fd3737", "#a02323"];
 
-function Markets() {
+function Budget() {
+  const acts = BUDGET.sizes.map((z) => ({ key: z.key, name: z.name, n: Number(z.lines[0].q.split(" ")[0]) + Number(z.lines[1].q.split(" ")[0]) }));
   return (
-    <section className={s.section} id="markets">
-      <Head n="09" label="The markets" title="The Markets">
-        <T v={MARKETS.intro} />
-      </Head>
-      <Reveal>
-        <RedactedMap mail={MAIL} />
-      </Reveal>
+    <section className={`${s.wrap} ${s.reel}`} id="budget">
+      <Head n="07" label="The number" title="The Number" />
+      <Editorial lede={BUDGET.lede} body={[BUDGET.body]} />
+      <div className={s.sizes}>
+        {BUDGET.sizes.map((z, zi) => (
+          <Reveal key={z.key} delay={zi * 0.08}>
+            <div className={s.size} data-key={z.key} style={{ height: "100%" }}>
+              <div className={s.sizeTop}>
+                <span className={s.sizeName}>{z.name}</span>
+                <span className={`${s.mono} ${z.key === "small" ? s.dim : s.red}`}>{z.tag}</span>
+              </div>
+              <div className={s.sizePrice}>${z.price / 1000}K</div>
+              <p className={s.sizeBlurb}>{z.blurb}</p>
+              <div className={s.alloc} aria-hidden="true">
+                {z.lines.map((l, i) => (
+                  <motion.i key={l.h} style={{ width: `${(l.amt / z.price) * 100}%`, background: SEG[i] }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.2 + i * 0.1, ease: EASE }} />
+                ))}
+              </div>
+              <ul className={s.rows}>
+                {z.lines.map((l, i) => (
+                  <li key={l.h}>
+                    <div>
+                      <b>
+                        <i style={{ background: SEG[i] }} />
+                        {l.h}
+                      </b>
+                      <small>{l.q}</small>
+                    </div>
+                    <span>{usd(l.amt)}</span>
+                  </li>
+                ))}
+              </ul>
+              {z.bonus.length > 0 && (
+                <ul className={s.bonus}>
+                  <li className={`${s.mono} ${s.red}`}>Only in the jumbo</li>
+                  {z.bonus.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <div className={`${s.two} ${s.twoEq} ${s.sub}`}>
+        <Reveal>
+          <div className={s.panel} style={{ height: "100%" }}>
+            <div className={`${s.panelHead} ${s.mono}`}>
+              <span>Marquee stunts plus lobby takeovers</span>
+            </div>
+            <div className={s.acts}>
+              {acts.map((a, i) => (
+                <div className={s.act} data-key={a.key} key={a.key}>
+                  <span>{a.name}</span>
+                  <div>
+                    <motion.i style={{ width: `${(a.n / 26) * 100}%` }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: i * 0.12, ease: EASE }} />
+                  </div>
+                  <b>{a.n}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div className={s.panel} style={{ height: "100%" }}>
+            <div className={`${s.panelHead} ${s.mono}`}>
+              <span>On top of every size</span>
+            </div>
+            <ul className={s.tierList}>
+              {BUDGET.extras.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <p className={s.src} style={{ marginTop: 16 }}>
+              {BUDGET.note}
+            </p>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }
 
 /* ----------------------------------------------------------------------------
- * 06 Why AMC + the ask
+ * Reel 08: the ask
  * ------------------------------------------------------------------------- */
 
 function Ask() {
   return (
-    <section className={s.section} id="ask">
-      <Head n="10" label="The ask" title="The Ask">
-        <T v={ASK.intro} />
-      </Head>
+    <section className={`${s.wrap} ${s.reel}`} id="ask">
+      <Head n="08" label="The ask" title="The Ask" />
       <Reveal>
-        <div className={`${s.why} ${s.why3}`}>
-          {WHY_AMC.map((p) => (
-            <div key={p.h}>
-              <h4>{p.h}</h4>
-              <p>{p.b}</p>
-            </div>
+        <p className={s.lede} style={{ marginBottom: "clamp(30px, 5vh, 56px)" }}>
+          {ASK.lede[0]}
+          <em>{ASK.lede[1]}</em>
+        </p>
+      </Reveal>
+      <Reveal>
+        <ol className={s.asks}>
+          {ASK.items.map((a, i) => (
+            <li key={a.h}>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <h4>{a.h}</h4>
+              <p>{a.b}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+      <Reveal className={s.sub}>
+        <div className={s.subHead}>
+          <h3 className={s.h3}>Why AMC says yes</h3>
+        </div>
+        <div className={s.tags}>
+          {WHY_AMC.map((w) => (
+            <span key={w} data-hot="">
+              {w}
+            </span>
           ))}
         </div>
       </Reveal>
-      <div className={`${s.grid2} ${s.sub}`}>
+      <div className={s.sub}>
+        <div className={s.ed} style={{ marginBottom: 28 }}>
+          <Reveal>
+            <p className={s.lede}>
+              Film one
+              <em>of many.</em>
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className={s.body}>
+            <p>{STUDIO.intro}</p>
+            <p>{STUDIO.body}</p>
+          </Reveal>
+        </div>
         <Reveal>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            What we&apos;re asking
-          </h3>
-          <ol className={s.askList}>
-            {ASK.items.map((a) => (
-              <li key={a.h}>
-                <h4>{a.h}</h4>
-                <p>{a.b}</p>
+          <ul className={s.pillars}>
+            {STUDIO.pillars.map((p, i) => (
+              <li key={p}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {p}
               </li>
-            ))}
-          </ol>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className={s.h3} style={{ marginBottom: 18 }}>
-            What we bring
-          </h3>
-          <ul className={s.need}>
-            {ASK.bring.map((n) => (
-              <li key={n}>{n}</li>
             ))}
           </ul>
         </Reveal>
       </div>
       <Reveal className={s.sub}>
-        <a className={s.swipe} href={MAIL}>
-          <span className={s.swipeBig}>Fund the launch</span>
-          <span className={`${s.mono} ${s.swipeSmall}`}>$600K. Fifty markets. One email.</span>
+        <a className={s.fund} href={MAIL}>
+          <span className={s.fundBig}>Fund the launch</span>
+          <span className={s.mono}>$600,000. Fifty markets. One email.</span>
         </a>
       </Reveal>
     </section>
@@ -568,14 +1088,21 @@ function Ask() {
 }
 
 /* ----------------------------------------------------------------------------
- * 07 Team, Crowd Control, contact
+ * Credits
  * ------------------------------------------------------------------------- */
 
-function Close() {
+function Credits() {
   return (
-    <>
-      <section className={s.section} id="team">
-        <Head n="11" label="The team" title="The Team" />
+    <div className={s.credits}>
+      <section className={`${s.wrap} ${s.reel}`} id="team">
+        <Reveal className={s.head}>
+          <div className={`${s.slate} ${s.mono}`}>
+            <b>Credits</b>
+            <i />
+            The team
+          </div>
+          <h2 className={s.h2}>The Team</h2>
+        </Reveal>
         <Reveal>
           <div className={s.team}>
             {TEAM.map((t) => (
@@ -591,32 +1118,23 @@ function Close() {
             ))}
           </div>
         </Reveal>
-      </section>
 
-      <section className={s.section} id="why">
-        <Head n="12" label="Crowd Control" title="Why Crowd Control">
-          {WHY.intro}
-        </Head>
-        {([
-          ["Events and promoters", WHY.events],
-          ["Brands and entertainment", WHY.brands],
-        ] as const).map(([k, list]) => (
-          <Reveal className={s.sub} key={k}>
-            <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
-              {k}
-            </div>
-            <div className={s.clients}>
-              {list.map((c) => (
-                <span key={c}>{c}</span>
-              ))}
-            </div>
-          </Reveal>
-        ))}
         <Reveal className={s.sub}>
-          <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 16 }}>
-            What we do
+          <div className={s.subHead}>
+            <h3 className={s.h3}>Crowd Control</h3>
+            <span className={`${s.mono} ${s.dim}`}>{WHY.intro}</span>
           </div>
-          <div className={s.services}>
+          <div className={s.clients}>
+            {[...WHY.events, ...WHY.brands].map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal className={s.sub}>
+          <div className={s.subHead}>
+            <h3 className={s.h3}>What we do</h3>
+          </div>
+          <div className={s.tags}>
             {WHY.services.map((c) => (
               <span key={c}>{c}</span>
             ))}
@@ -624,20 +1142,17 @@ function Close() {
         </Reveal>
       </section>
 
-      <div className={s.nextWrap} id="next">
-        <div className={s.nextBg}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={A.backdrop} alt="" loading="lazy" />
-        </div>
-        <section className={`${s.section} ${s.nextInner}`}>
+      <div className={s.next} id="next">
+        <video src={REEL.src} poster={REEL.poster} autoPlay muted loop playsInline preload="none" />
+        <div className={s.nextShade} />
+        <section className={`${s.wrap} ${s.reel} ${s.nextIn}`}>
           <Reveal>
-            <Label n="13">Next steps</Label>
-            <h2 className={s.nextTitle}>Talk To Us</h2>
-          </Reveal>
-          <Reveal className={s.sub} style={{ marginTop: 34, maxWidth: 720 }}>
-            <p className={s.intro} style={{ marginBottom: 26 }}>
+            <div className={`${s.slate} ${s.mono}`}>
+              <b>Next</b>
+              <i />
               {NEXT.line}
-            </p>
+            </div>
+            <h2 className={s.nextTitle}>Talk To Us</h2>
             <div className={s.btns}>
               <a className={s.btn} href={MAIL}>
                 Talk To Us <span aria-hidden="true">→</span>
@@ -650,10 +1165,8 @@ function Close() {
         </section>
       </div>
 
-      <section className={s.section} style={{ paddingTop: 40 }}>
-        <p className={s.note} style={{ maxWidth: "90ch" }}>
-          {PULLED}
-        </p>
+      <section className={s.wrap} style={{ paddingBlock: 40 }}>
+        <p className={s.fine}>{PULLED}</p>
       </section>
       <footer className={`${s.footer} ${s.mono}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -661,272 +1174,13 @@ function Close() {
         <span>Laff Mobb Studios × Crowd Control Digital</span>
         <span>December 2026</span>
       </footer>
-    </>
+    </div>
   );
 }
 
 /* ----------------------------------------------------------------------------
  * Page
  * ------------------------------------------------------------------------- */
-
-/* ----------------------------------------------------------------------------
- * Kinetic band: two rows of giant type that slide against each other on scroll
- * ------------------------------------------------------------------------- */
-
-function Kinetic() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReduced();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x1 = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["4%", "-38%"]);
-  const x2 = useTransform(scrollYProgress, [0, 1], reduce ? ["-20%", "-20%"] : ["-40%", "2%"]);
-  const row = KINETIC.join("  /  ") + "  /  ";
-  return (
-    <section ref={ref} className={s.kinetic} aria-label={KINETIC[0]}>
-      <motion.div className={s.kRow} style={{ x: x1 }}>
-        {row}
-        {row}
-      </motion.div>
-      <motion.div className={`${s.kRow} ${s.kOutline}`} style={{ x: x2 }}>
-        {row}
-        {row}
-      </motion.div>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------------------
- * 05 Proof: research and social listening
- * ------------------------------------------------------------------------- */
-
-function ShiftChart() {
-  const max = 25;
-  return (
-    <div className={s.shift}>
-      <div className={s.mono} style={{ color: "var(--muted)", marginBottom: 22 }}>
-        {PROOF.shift.title}
-      </div>
-      <div className={s.shiftBars}>
-        {PROOF.shift.bars.map((b, i) => (
-          <div key={b.k} className={s.shiftCol}>
-            <span className={s.shiftVal}>
-              <Counter value={b.v} suffix="%" />
-            </span>
-            <motion.span
-              className={s.shiftBar}
-              data-low={i === 1 ? "" : undefined}
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 1.1, delay: i * 0.35, ease: EASE }}
-              style={{ height: `${(b.v / max) * 100}%` }}
-            />
-            <span className={s.mono}>{b.k}</span>
-          </div>
-        ))}
-      </div>
-      <p className={s.shiftLine}>{PROOF.shift.line}</p>
-      <p className={s.mono} style={{ color: "var(--dim)", marginTop: 10 }}>
-        Source: {PROOF.shift.src}
-      </p>
-    </div>
-  );
-}
-
-function Proof() {
-  return (
-    <section className={s.section} id="proof">
-      <Head n="05" label="The proof" title="The Proof">
-        {PROOF.intro}
-      </Head>
-      <div className={s.proofTop}>
-        <Reveal>
-          <ShiftChart />
-        </Reveal>
-        <div className={s.proofStats}>
-          {PROOF.stats.map((st, i) => (
-            <Reveal key={st.text + st.label} delay={(i % 2) * 0.08}>
-              <motion.div className={s.pStat} whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
-                <span className={s.pStatV}>{st.text}</span>
-                <span className={s.pStatL}>{st.label}</span>
-                <span className={s.pStatS}>{st.src}</span>
-              </motion.div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-
-      <Reveal className={s.sub}>
-        <figure className={s.bigQuote}>
-          <blockquote>&ldquo;{PROOF.quote.text}&rdquo;</blockquote>
-          <figcaption>
-            <span className={`${s.mono} ${s.red}`}>{PROOF.quote.who}</span>
-            <span>{PROOF.quote.line}</span>
-          </figcaption>
-        </figure>
-      </Reveal>
-
-      <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>
-            <span className={s.pulse} aria-hidden="true" />
-            Social listening
-          </h3>
-        </div>
-        <div className={s.themes}>
-          {PROOF.themes.map((t, i) => (
-            <motion.span
-              key={t}
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3 + (i % 3), repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
-            >
-              {t}
-            </motion.span>
-          ))}
-        </div>
-      </Reveal>
-      <div className={s.listen}>
-        {PROOF.listening.map((l, i) => (
-          <Reveal key={l.head} delay={(i % 3) * 0.08} style={{ display: "flex" }}>
-            <motion.article
-              className={s.lCard}
-              whileHover={{ rotate: i % 2 ? 1.2 : -1.2, y: -8 }}
-              transition={{ type: "spring", stiffness: 260, damping: 18 }}
-            >
-              <span className={s.lBig}>{l.big}</span>
-              <span className={`${s.mono} ${s.red}`}>{l.where}</span>
-              <h4>{l.head}</h4>
-              <p>{l.body}</p>
-            </motion.article>
-          </Reveal>
-        ))}
-      </div>
-      <p className={s.mono} style={{ color: "var(--dim)", marginTop: 22 }}>
-        {PROOF.note}
-      </p>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------------------
- * 06 Playbook: the marketing plan, plus a sticker wall to play with
- * ------------------------------------------------------------------------- */
-
-const STICKER_POS = [
-  { l: "6%", t: "14%", r: -8 },
-  { l: "30%", t: "58%", r: 6 },
-  { l: "52%", t: "12%", r: -4 },
-  { l: "72%", t: "52%", r: 9 },
-  { l: "14%", t: "62%", r: 5 },
-  { l: "80%", t: "10%", r: -10 },
-  { l: "40%", t: "30%", r: 3 },
-  { l: "62%", t: "72%", r: -6 },
-];
-
-function Stickers() {
-  const wall = useRef<HTMLDivElement>(null);
-  return (
-    <div className={s.wall} ref={wall}>
-      <span className={`${s.mono} ${s.wallHint}`}>Go ahead, move them around</span>
-      {PLAYBOOK.stickers.map((t, i) => {
-        const p = STICKER_POS[i % STICKER_POS.length];
-        return (
-          <motion.button
-            type="button"
-            key={t}
-            className={s.sticker}
-            data-v={i % 3}
-            drag
-            dragConstraints={wall}
-            dragElastic={0.25}
-            whileDrag={{ scale: 1.15, rotate: 0, zIndex: 5 }}
-            whileHover={{ scale: 1.08 }}
-            initial={{ scale: 0, rotate: p.r * 3, opacity: 0 }}
-            whileInView={{ scale: 1, rotate: p.r, opacity: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ type: "spring", stiffness: 260, damping: 14, delay: i * 0.07 }}
-            style={{ left: p.l, top: p.t }}
-            aria-label={`Sticker: ${t}`}
-          >
-            {t}
-          </motion.button>
-        );
-      })}
-    </div>
-  );
-}
-
-function Playbook() {
-  return (
-    <section className={s.section} id="playbook">
-      <Head n="06" label="The playbook" title="The Playbook">
-        {PLAYBOOK.intro}
-      </Head>
-      <div className={s.phases}>
-        {PLAYBOOK.phases.map((ph, i) => (
-          <Reveal key={ph.n} delay={i * 0.08} style={{ display: "flex" }}>
-            <motion.div className={s.phase} whileHover={{ y: -8 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
-              <span className={s.phaseN}>{ph.n}</span>
-              <span className={`${s.mono} ${s.red}`}>{ph.when}</span>
-              <h4>{ph.h}</h4>
-              <p>{ph.b}</p>
-            </motion.div>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className={s.sub}>
-        <Darts />
-      </Reveal>
-      <Reveal className={s.sub}>
-        <Stickers />
-      </Reveal>
-      <Reveal className={s.sub}>
-        <div className={s.subHead}>
-          <h3 className={s.h3}>Every channel, all at once</h3>
-        </div>
-        <div className={`${s.why} ${s.why3}`}>
-          {PLAYBOOK.channels.map((c) => (
-            <div key={c.h}>
-              <h4>{c.h}</h4>
-              <p>{c.b}</p>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------------------
- * Confetti when the gate opens
- * ------------------------------------------------------------------------- */
-
-function Confetti() {
-  const bits = useMemo(
-    () =>
-      Array.from({ length: 70 }, (_, i) => ({
-        x: ((i * 37) % 100) + (i % 7) * 0.4,
-        d: 1.6 + ((i * 13) % 10) / 6,
-        w: 6 + (i % 4) * 3,
-        r: (i * 47) % 360,
-        c: i % 3 === 0 ? "var(--paper)" : "var(--red)",
-        delay: ((i * 7) % 10) / 25,
-      })),
-    [],
-  );
-  return (
-    <div className={s.confetti} aria-hidden="true">
-      {bits.map((b, i) => (
-        <motion.span
-          key={i}
-          style={{ left: `${b.x}%`, width: b.w, height: b.w * 0.45, background: b.c }}
-          initial={{ y: "-10vh", rotate: b.r, opacity: 1 }}
-          animate={{ y: "110vh", rotate: b.r + 540, opacity: [1, 1, 0] }}
-          transition={{ duration: b.d, delay: b.delay, ease: "easeIn" }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function FkdUpClient() {
   const stored = useSyncExternalStore(
@@ -941,52 +1195,49 @@ export default function FkdUpClient() {
     () => false,
   );
   const [unlocked, setOpen] = useState(false);
-  const [party, setParty] = useState(false);
   const open = stored || unlocked;
+  const reduce = useReduced();
+  const active = useActive();
+
   useEffect(() => {
     document.body.style.overflow = open ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open || reduce) return;
+    const lenis = new Lenis({ lerp: 0.11, anchors: true });
+    let raf = 0;
+    const tick = (t: number) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, [open, reduce]);
+
   return (
-    <RatedProvider>
-      <main className={s.page}>
-        <Gate
-          open={open}
-          onOpen={() => {
-            setOpen(true);
-            setParty(true);
-          }}
-        />
-        {party && <Confetti />}
-        <Cups />
-        <Progress />
-        <TopBar />
-        <KnockoutHero />
-        <Marquee />
-        <Pitch />
-        <Film />
-        <div className={s.rule} />
-        <Improv />
-        <Band b={BANDS.laugh} />
-        <Studio />
-        <div className={s.rule} />
-        <Audience />
-        <Kinetic />
-        <Proof />
-        <div className={s.rule} />
-        <Playbook />
-        <div className={s.rule} />
-        <Plan />
-        <div className={s.rule} />
-        <Budget />
-        <Markets />
-        <div className={s.rule} />
-        <Ask />
-        <Band b={BANDS.street} />
-        <Close />
-      </main>
-    </RatedProvider>
+    <main className={s.page}>
+      <Gate open={open} onOpen={() => setOpen(true)} />
+      <Progress />
+      <TopBar active={active} />
+      <Hud active={active} />
+      <Hero />
+      <Premise />
+      <Film />
+      <VideoBand />
+      <Moment />
+      <Crowd />
+      <Party />
+      <Rollout />
+      <Budget />
+      <Ask />
+      <Credits />
+    </main>
   );
 }

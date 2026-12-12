@@ -34,117 +34,115 @@ export const STILLS = [
 ];
 
 export const NAV = [
-  { id: "film", label: "The Film" },
-  { id: "improv", label: "Improv" },
-  { id: "studio", label: "Studio" },
-  { id: "audience", label: "Audience" },
-  { id: "proof", label: "Proof" },
-  { id: "playbook", label: "Playbook" },
-  { id: "plan", label: "The Plan" },
-  { id: "budget", label: "Budget" },
-  { id: "ask", label: "The Ask" },
+  { id: "premise", label: "Premise", tc: 4 },
+  { id: "film", label: "The Film", tc: 12 },
+  { id: "moment", label: "The Moment", tc: 24 },
+  { id: "crowd", label: "The Crowd", tc: 38 },
+  { id: "party", label: "The Party", tc: 52 },
+  { id: "rollout", label: "The Rollout", tc: 61 },
+  { id: "budget", label: "The Number", tc: 74 },
+  { id: "ask", label: "The Ask", tc: 83 },
 ];
 
 export const HERO = {
   kicker: "For AMC / Laff Mobb Studios",
-  title: "FKD UP!",
   date: "Prepared for AMC / December 2026",
-  line: { r: "Not a film. A brand build.", pg: "Not just a film. A brand build." },
-  sub: {
-    r: "A finished, diverse, hard-R comedy. The audience is already here, every Improv club is behind it and the launch is planned. It's turnkey. All you have to do is fund it.",
-    pg: "A finished, diverse, R-rated comedy. The audience is already gathering, every Improv club is behind it and the launch is planned market by market. It's turnkey and ready for your calendar.",
-  },
+  lineA: "Not a film.",
+  lineB: "A brand build.",
+  specs: ["Finished", "Hard R", "91 minutes", "Turnkey"],
   stats: [
-    { value: 0, prefix: "", suffix: "", text: "2–3M", label: "free monthly impressions on @FKDUPUniversity, and climbing" },
-    { value: 50, prefix: "", suffix: "", label: "college markets on opening weekend" },
-    { value: 600, prefix: "$", suffix: "K", label: "to launch all of it" },
+    { text: "2–3M", label: "free monthly impressions" },
+    { text: "50", label: "college markets" },
+    { text: "$600K", label: "to launch it" },
   ],
 };
 
-export const PITCH = [
+export const CLAIMS = [
   {
     n: "01",
-    r: "Hollywood quit making comedies for people under 30. They didn't stop laughing. They just stopped buying tickets.",
-    pg: "Studios stepped away from comedies for audiences under 30. That audience is still here and still wants them.",
+    img: "/fkd-up/still_3135.jpg",
+    big: "10%",
+    was: "from 21%",
+    a: "Comedy got cut in",
+    b: "half.",
+    body: "In 2008, comedies sold one in five movie tickets in North America. By 2024 it was one in ten. The audience didn't leave. The supply did.",
+    src: "Comedy's share of the domestic box office, 2008 and 2024. The Numbers.",
   },
   {
     n: "02",
-    r: "We didn't make a movie and then go looking for a crowd. We built the crowd first. The movie is the after party.",
-    pg: "We built the audience before the release. The film arrives to a crowd that already feels like it's theirs.",
+    img: "/fkd-up/still_2955.jpg",
+    big: "2–3M",
+    was: "a month, free",
+    a: "The crowd came",
+    b: "first.",
+    body: "@FKDUPUniversity went live in July 2026 and now reaches two to three million people a month without a dollar of paid media. The film arrives to an audience that already thinks it's theirs.",
+    src: "@FKDUPUniversity account analytics, December 2026.",
   },
   {
     n: "03",
-    r: "One of the three big chains has already put up fifty theaters. We'd rather do it with you. We're doing it either way.",
-    pg: "One of the three major chains has already committed fifty theaters. AMC is our first choice to lead the release.",
+    img: "/fkd-up/still_2055.jpg",
+    big: "50",
+    was: "theaters committed",
+    a: "Fifty theaters are",
+    b: "already in.",
+    body: "One of the three major chains has committed fifty college-market theaters to opening weekend. We'd rather open with AMC.",
+    src: "Laff Mobb Studios, December 2026.",
   },
 ];
 
-export const MARQUEE = ["Laff Mobb Studios", "FKD UP!", "Not a Film, a Brand Build", "Every Improv Club", "Hard R", "Turnkey", "College Markets", "Lobby Takeovers", "Dope As Yola", "Opening Weekend", "@FKDUPUniversity", "Film One of Many"];
+
+export const MARQUEE = ["Laff Mobb Studios", "FKD UP!", "Hard R", "Every Improv Club", "50 College Markets", "Dope As Yola", "Opening Weekend", "@FKDUPUniversity", "Film One of Many"];
 export const FILM = {
-  intro: {
-    r: "It's done. Shot, cut, scored and colored. Ninety-one minutes of bad decisions, built for the crowd the studios walked away from. Everything on this strip is the real film.",
-    pg: "It's finished: shot, cut, scored and colored. Ninety-one minutes built for the young audience studios stopped serving. Everything on this strip is from the film itself.",
-  },
+  intro: "Shot, cut, scored and colored. Every frame here is the real film.",
+  lede: ["Ninety-one minutes.", "Finished."],
+  body: [
+    "Laff Mobb Presents FKD UP! is a hard-R comedy directed by Tony E. Valenzuela, made for a diverse 17 to 30 audience and built to be watched in a full room. It is locked: picture, sound, color and credits.",
+    "There is no production risk left in it. What plays on this page is what plays on your screens.",
+  ],
   loops: [
-    { src: "/fkd-up/loop_0.mp4", poster: "/fkd-up/still_2955.jpg", big: "Done", head: "A finished film", body: "Laff Mobb Presents FKD UP!, directed by Tony E. Valenzuela. Complete and ready to screen. What you see is what you release." },
-    { src: "/fkd-up/loop_1.mp4", poster: "/fkd-up/still_4755.jpg", big: "17 to 30", head: "A starving audience", body: "Diverse, college age and ready to go out. The last hard-R comedies made for them came out in the Hangover and Project X era." },
-    { src: "/fkd-up/loop_2.mp4", poster: "/fkd-up/still_1515.jpg", big: "Film one", head: "A comedy studio", body: "Laff Mobb is building the Blumhouse of comedy: low budgets, high quality and a steady line of films. This is the first." },
+    { src: "/fkd-up/loop_0.mp4", poster: "/fkd-up/still_2955.jpg", big: "Done", line: "Finished. Ready to screen." },
+    { src: "/fkd-up/loop_1.mp4", poster: "/fkd-up/still_4755.jpg", big: "17 to 30", line: "The audience studios stopped serving." },
+    { src: "/fkd-up/loop_2.mp4", poster: "/fkd-up/still_1515.jpg", big: "Film one", line: "First of a Laff Mobb slate." },
   ],
   facts: [
-    { k: "The film", v: "Laff Mobb Presents FKD UP!, an R-rated comedy. 91 minutes. Finished and ready to screen." },
-    { k: "The face", v: "Dope As Yola, comedian and one of the biggest names in cannabis culture, is the Dean of FKD UP University." },
-    { k: "The brand", v: "@FKDUPUniversity, live since July 2026: a college party meme brand doing 2–3M impressions a month for free, built before the movie is ever revealed." },
-    { k: "On campus", v: "About 100 campus ambassadors recruited so far, with more joining through Greek life and student orgs." },
-    { k: "Comedy partner", v: "A full partnership with The Improv: every club in the chain and all of its marketing, from email to screens to stages." },
-    { k: "The ticket", v: "One low ticket price in every market. High quality, low price, and a reason to bring six friends." },
-    { k: "The window", v: "Spring break (March), July or back to school (September) 2027. AMC's calendar picks." },
+    { k: "Title", v: "Laff Mobb Presents FKD UP!" },
+    { k: "Rating", v: "R" },
+    { k: "Runtime", v: "91 minutes" },
+    { k: "Director", v: "Tony E. Valenzuela" },
+    { k: "Status", v: "Finished" },
+    { k: "Window", v: "March, July or September 2027" },
+    { k: "Ticket", v: "One low price in every market" },
+    { k: "The face", v: "Dope As Yola, Dean of FKD UP University" },
   ],
   note: "Stills and clips from the finished film. Not for distribution.",
 };
 
 export const BANDS = {
-  laugh: { img: A.quad, kicker: "The opportunity", line: "This crowd comes back every week. Give them a reason.", alt: "Students at an outdoor movie party on a campus quad at night" },
-  street: { img: A.street, kicker: "Marquee markets", line: "A few big stunts. Fifty markets of content.", alt: "A giant red cup stunt on a city street at night with a crowd filming" },
+  concert: { src: "/fkd-up/reel.mp4", poster: "/fkd-up/reel_poster.jpg", kicker: "Opening weekend", line: "Sold like a concert." },
 };
 
 export const STUDIO = {
-  intro:
-    "This is a brand build with a film at the front of it. FKD UP! is the first release from Laff Mobb Studios, a comedy studio built the way Blumhouse built horror: low budgets, high quality and a steady line of films under one brand. AMC isn't picking up one movie. It's getting in on film one of a slate.",
-  pillars: [
-    { h: "A steady slate", b: "Low-budget, high-quality comedies released back to back, each built to pay off in a focused rollout like this one." },
-    { h: "Yola, again", b: "Dope As Yola returns as a recurring franchise. The next project already has a treatment." },
-    { h: "Finished films, picked up", b: "There are young comedy filmmakers with finished films and nowhere to sell them. Laff Mobb picks them up on fair revenue share and releases them under its banner." },
-    { h: "One marketing machine", b: "@FKDUPUniversity, the ambassadors and the Improv are built once and reused on every film after this, so each launch costs less." },
-    { h: "More than film", b: "TV, touring, merch and podcasts around the same comedians and the same brand." },
-    { h: "Built for theaters", b: "Every film is aimed at the young audience theaters most want back, with events in the room, not just ads." },
-  ],
+  intro: "FKD UP! is film one. Laff Mobb is building the Blumhouse of comedy.",
+  body: "Low budgets, high quality and a steady line of releases under one banner. The audience, the ambassadors and the Improv partnership are built once and reused on every film after this one, so each launch costs less than the last.",
+  pillars: ["A steady slate", "Yola as a franchise", "Finished films, picked up", "One marketing machine", "TV, touring, merch, podcasts", "Built for theaters"],
 };
 
 export const IMPROV = {
-  intro:
-    "Laff Mobb has a full partnership with The Improv, the best-known name in American stand-up. The owner is a longtime partner of Arthur's, and every club and every marketing channel in the chain is open to FKD UP!.",
+  intro: "Every club. Every channel. In kind.",
+  body: "Laff Mobb has a full partnership with The Improv, the best-known name in American stand-up. Every club and every marketing channel in the chain is open to FKD UP!, at no cost to the launch.",
   stats: [
-    { v: 0, text: "~27", label: "Improv clubs, every one of them open to us" },
-    { v: 0, text: "~4M", label: "people on the Improv email list" },
-    { v: 0, text: "All", label: "screens, billboards, social and stages" },
+    { v: 0, text: "~27", label: "Improv clubs" },
+    { v: 0, text: "~4M", label: "on the email list" },
+    { v: 0, text: "$0", label: "cost to the launch" },
   ],
-  assets: [
-    "Email and database pushes, geotargeted to each release market",
-    "On-site TV screens and billboards in every club",
-    "The Improv's social channels",
-    "Comedians from Improv stages for the stunts and lobby takeovers",
-    "Surprise FKD UP! tickets dropped at Improv shows",
-    "Live Yola shows at Improv clubs ahead of release",
-    "A link to the Improv on every FKD UP! asset, so the partnership feeds both ways",
-  ],
+  assets: ["Geotargeted email", "Club screens", "Billboards", "Social channels", "Comedians for stunts", "Ticket drops at shows", "Live Yola shows"],
   note: "Club count and list size as Laff Mobb gave them in June 2026.",
 };
 
 export const KINETIC = ["FKD UP University is now enrolling", "Hard R is back", "Class of 2027", "Bring your friends"];
 
 export const PROOF = {
-  intro:
-    "Studios walked away from hard-R comedy. The audience never did. Here's the research, and what people are saying out loud right now.",
+  intro: "Studios left. The audience didn't.",
   shift: {
     title: "Comedy's share of the US box office",
     bars: [
@@ -152,87 +150,70 @@ export const PROOF = {
       { k: "2022", v: 10 },
     ],
     src: "Roy Price, citing The Numbers",
-    line: "Half the comedies, same appetite. That gap is the opportunity.",
+    line: "Half the comedies. Same appetite.",
   },
   stats: [
-    { text: "$55M", label: "Scary Movie's opening weekend in June 2026. A hard-R comedy, number one in the country.", src: "TheWrap, June 9, 2026" },
-    { text: "72%", label: "of that opening crowd was 18 to 34, and 62% was under 30.", src: "TheWrap, June 9, 2026" },
-    { text: "29%", label: "of US movie tickets were bought by Latino moviegoers, who are 19% of the population.", src: "MPA via Axios, 2020 data" },
-    { text: "92%", label: "of moviegoers would rather go with other people. Gen Z goes with friends.", src: "Fandango moviegoing study, Spring 2026" },
-    { text: "#2", label: "comedy's rank among the genres people want more of.", src: "StatSignificant, 68,000-person survey, Aug 2025" },
-    { text: "102%", label: "average return on a comedy's budget.", src: "StatSignificant, Aug 2025" },
+    { text: "$55M", label: "Scary Movie's opening weekend", src: "TheWrap, June 9, 2026" },
+    { text: "72%", label: "of that crowd was 18 to 34", src: "TheWrap, June 9, 2026" },
+    { text: "29%", label: "of US tickets bought by Latino moviegoers", src: "MPA via Axios, 2020 data" },
+    { text: "92%", label: "would rather go with other people", src: "Fandango, Spring 2026" },
+    { text: "#2", label: "genre people want more of", src: "StatSignificant, Aug 2025" },
+    { text: "102%", label: "average return on a comedy budget", src: "StatSignificant, Aug 2025" },
   ],
   listening: [
-    { where: "r/movies, Dec 28, 2025", big: "6.5K", head: "Why did all the Judd Apatow style films burn out so fast?", body: "6.5K upvotes and 1.7K comments. The thread blames studio math, not the audience, and most of it wants them back." },
-    { where: "Judd Apatow to Variety, Feb 2025", big: "$1B", head: "\"Make a billion dollars\"", body: "Apatow said a comedy as funny as The Hangover would make a billion dollars if it came out today." },
-    { where: "Opening weekend, June 2026", big: "$105M", head: "Gen Z showed up", body: "Scary Movie opened to $55M domestic and $105M worldwide, with a crowd that skewed young." },
-    { where: "@DopeAsYola on Instagram, Dec 2026", big: "91%", head: "Strangers are watching", body: "630K views in about two weeks, and 91% of them from people who don't follow him yet." },
-    { where: "@FKDUPUniversity, Dec 2026", big: "$0", head: "No ad spend, 2–3M a month", body: "The college party meme brand pulls 2–3M impressions a month without paying for any of it." },
-    { where: "FKD UP! campus network, 2026", big: "~100", head: "Ambassadors before the reveal", body: "About 100 campus ambassadors recruited through Greek life and student orgs, before anyone knows there's a movie." },
+    { where: "r/movies, Dec 2025", big: "6.5K", head: "Upvotes asking where Apatow-style comedies went" },
+    { where: "Judd Apatow, Variety, Feb 2025", big: "$1B", head: "What he says a Hangover would make today" },
+    { where: "Scary Movie, June 2026", big: "$105M", head: "Worldwide opening, skewing young" },
+    { where: "@DopeAsYola, Dec 2026", big: "91%", head: "Of his views come from non-followers" },
   ],
-  quote: { text: "We've also been lacking raunchy R-rated comedies.", who: "Sean Gamble, CEO of Cinemark, to Variety", line: "The head of a rival chain said it out loud. Nobody has filled the gap since." },
-  themes: ["Nostalgia for Superbad and The Hangover", "Blame on studios, not audiences", "Movie nights with friends", "Horror proved low budgets win", "Wanted in theaters, not just streaming"],
+  quote: { text: "We've also been lacking raunchy R-rated comedies.", who: "Sean Gamble, CEO of Cinemark, to Variety" },
   note: "Each figure names its source. Public conversation read December 11, 2026.",
 };
 
 export const PLAYBOOK = {
-  intro:
-    "A year of FKD UP! planning, boiled down. It starts online, moves onto campus, then fills the theater. Every step feeds the next one, and every step is filmed.",
   phases: [
-    { n: "01", h: "Enroll", when: "Now", b: "@FKDUPUniversity grows the meme brand and the email and SMS list. Yola posts FKD UP Fridays." },
-    { n: "02", h: "Rush week", when: "12 to 6 weeks out", b: "Campus ambassadors, Greek life social chairs and Yola comedy sets on campus. Every set is filmed and cut for social." },
-    { n: "03", h: "The reveal", when: "4 weeks out", b: "FKD UP University tells its fans there's a movie. Leaked footage and cryptic teasers, then the trailer." },
-    { n: "04", h: "Opening weekend", when: "Release", b: "Marquee stunts, lobby takeovers and campus kits in all fifty markets, pushed by AMC and every Improv club. Sold like a concert: one date, one place, a party before it." },
-    { n: "05", h: "Rinse and repeat", when: "Week two on", b: "Recut the best moments, push the markets that work, and carry the whole machine into film two." },
+    { n: "01", h: "Enroll", when: "Now", b: "The meme brand and the list grow." },
+    { n: "02", h: "Rush week", when: "12 to 6 weeks out", b: "Ambassadors, Greek life, Yola on campus." },
+    { n: "03", h: "The reveal", when: "4 weeks out", b: "Fans find out there's a movie." },
+    { n: "04", h: "Opening weekend", when: "Release", b: "All fifty markets, sold like a concert." },
+    { n: "05", h: "Repeat", when: "Week two on", b: "Recut the winners. Roll into film two." },
   ],
-  channels: [
-    { h: "Content engine", b: "Daily posts across TikTok, Instagram, YouTube Shorts and X: Yola clips, confessionals, campus chaos." },
-    { h: "Campus ambassadors", b: "The D-Gens: student reps who post, poster and run the kits in their market." },
-    { h: "Greek life", b: "Social chairs at chapters in every market, with merch kits and screening invites." },
-    { h: "Confession booths", b: "\"What's the most FKD UP thing you've done?\" on camera at shows and campus events. Every clip is content, every visitor joins the list." },
-    { h: "Geofencing", b: "Ads around campuses, Greek Row, college bars, Improv clubs and AMC theaters in each market." },
-    { h: "Email and SMS", b: "The Dean's List newsletter, roast-me texts and early ticket alerts." },
-    { h: "Creators and streamers", b: "Comedy and party creators, plus Kick and Twitch IRL streamers walking into FKD UP events live." },
-    { h: "Brand partners", b: "Late-night food, drink and streetwear partners to help fund stunts and merch." },
-    { h: "Contests", b: "Unhinged campus challenges every few months, with prizes and a mountain of UGC." },
-  ],
-  stickers: ["FKD UP!", "D-GEN", "DEAN'S LIST", "NOW ENROLLING", "RUSH WEEK", "HARD R", "CLASS OF 2027", "UP!"],
+  channels: ["Daily content", "Campus ambassadors", "Greek life", "Confession booths", "Geofencing", "Email and SMS", "Creators and streamers", "Brand partners", "Campus contests"],
 };
 
 export const AUDIENCE = {
-  intro:
-    "The audience is already here, and we haven't spent a dollar to reach it. @FKDUPUniversity pulls 2–3M impressions a month for free and is growing fast. Dope As Yola's new comedy page is moving the same way.",
+  intro: "Built before anyone knew there was a movie.",
   brand: [
-    { v: 0, text: "2–3M", label: "Monthly impressions on @FKDUPUniversity, all organic" },
-    { v: 0, text: "$0", label: "Paid media behind it so far" },
-    { v: 100, prefix: "~", label: "Campus ambassadors recruited" },
-    { v: 0, text: "Jul 2026", label: "Live since, and growing fast" },
+    { v: 0, text: "2–3M", label: "Monthly impressions" },
+    { v: 0, text: "$0", label: "Paid media" },
+    { v: 100, prefix: "~", label: "Campus ambassadors" },
+    { v: 0, text: "Jul 2026", label: "Live since" },
   ],
-  brandNote: "@FKDUPUniversity figures as of December 2026. Dope As Yola's page below.",
   stats: [
-    { v: 630, suffix: "K", label: "Views in about two weeks" },
-    { v: 91, suffix: "%", label: "From people who don't follow him yet" },
-    { v: 0, text: "18 to 24", label: "Biggest age group, inside 18 to 34" },
-    { v: 0, text: "Top 5", label: "LA, San Antonio, Houston, Phoenix, Fresno" },
+    { v: 630, suffix: "K", label: "Views in two weeks" },
+    { v: 91, suffix: "%", label: "From non-followers" },
+    { v: 0, text: "18 to 24", label: "Biggest age group" },
+    { v: 0, text: "17 to 30", label: "Core audience" },
   ],
-  note: "Instagram insights for Dope As Yola's new comedy page, read December 11, 2026.",
-  points: [
-    { h: "Young and diverse", b: "The core is 17 to 30, BIPOC and college age: the crowd theaters most want back on a weekly habit." },
-    { h: "Latino 18 to 34", b: "A huge audience that rarely gets a comedy made for it. Yola's top cities show it already." },
-    { h: "Built online first", b: "Culture first, movie second. When the reveal lands, the fans already feel like it's theirs." },
-  ],
+  cities: ["Los Angeles", "San Antonio", "Houston", "Phoenix", "Fresno"],
+  note: "@FKDUPUniversity as of December 2026. Dope As Yola's Instagram insights read December 11, 2026.",
+  points: ["Young and diverse", "Latino 18 to 34", "Built online first"],
 };
 
 export const PLAN = {
-  intro:
-    "Three kinds of activation, so every market gets something and the money goes where the content comes from. Light kits everywhere, real lobby takeovers in the cities that already watch Yola, and full stunts where people expect them.",
+  intro: "Three tiers. Every market gets something.",
+  lede: ["Fifty markets.", "Sold like a concert."],
+  body: [
+    "One date, one place and a party before it. Five marquee cities get a full stunt, filmed properly and cut into the ads for everyone else. A dozen cities get their AMC lobby dressed and staffed for opening weekend. The rest get a kit, shipped in bulk and run by campus ambassadors.",
+    "The Improv runs underneath all of it: every club's email list, screens, social and stages, in kind.",
+  ],
   tiers: [
     {
       key: "marquee",
       img: "street" as const,
       tag: "Tier 1",
       h: "Marquee Stunts",
-      b: "Real stunts built for content: a campus takeover premiere, a street stunt that stops traffic, frats and sororities competing for the party of the year. Filmed properly, then cut into ads for every other market.",
+      b: "Built for content. Filmed for all fifty.",
       list: ["Stunt build and permits", "Content crew and edit", "Improv comedians and talent", "Local paid social"],
       price: 50000,
       markets: ["Los Angeles", "New York", "Chicago", "Houston"],
@@ -242,7 +223,7 @@ export const PLAN = {
       img: "booth" as const,
       tag: "Tier 2",
       h: "Lobby Takeovers",
-      b: "Dress the lobby for opening weekend: a confession booth, a photo wall, branded games and a local comic working the room. Aimed at the cities already watching Yola.",
+      b: "Opening weekend, dressed and staffed.",
       list: ["Confession booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"],
       price: 7500,
       markets: ["Cities named with AMC"],
@@ -252,7 +233,7 @@ export const PLAN = {
       img: "kit" as const,
       tag: "Tier 3",
       h: "Campus Kits",
-      b: "A step-and-repeat, branded cornhole boards, posters and stickers, bulk printed and shipped to every remaining market. Campus ambassadors run them and post them.",
+      b: "Shipped everywhere. Run by ambassadors.",
       list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"],
       price: 2500,
       markets: ["College markets named with AMC"],
@@ -266,21 +247,20 @@ export const PLAN = {
     { k: "Opening weekend", v: "Lobbies taken over in every market", key: true },
     { k: "Week two", v: "Recut the best moments, push the winners", key: false },
   ],
-  note: "Proposed by Crowd Control. Activation images are AI examples. Tiers, prices and markets can shift once AMC's release calendar is set.",
+  note: "Proposed by Crowd Control. Activation images are AI examples.",
 };
 
 export const BUDGET = {
-  intro: {
-    r: "Movie theaters invented this pricing, so you already know how it ends. Nobody orders the small. The large is the launch. And for a little more, the jumbo is ridiculous.",
-    pg: "Three sizes. The large is the launch we recommend. The jumbo adds the most for the least.",
-  },
+  intro: "Three sizes. Order the large.",
+  lede: ["$600,000", "launches all of it."],
+  body: "The small opens the film. The large adds a fifth stunt, five more lobby takeovers, paid media and a content crew. For $100,000 more the jumbo adds nine big activations and five things that cost us very little and are worth a lot to you.",
   sizes: [
     {
       key: "small",
       name: "Small",
       price: 350000,
-      tag: "The kiddie size",
-      blurb: "Enough to open. Not enough to own the weekend.",
+      tag: "Opens",
+      blurb: "Activations only.",
       lines: [
         { h: "Marquee stunts", q: "4 × $50,000", amt: 200000 },
         { h: "Lobby takeovers", q: "7 × $7,500", amt: 52500 },
@@ -292,14 +272,14 @@ export const BUDGET = {
       key: "large",
       name: "Large",
       price: 600000,
-      tag: "The launch",
-      blurb: "Fifty markets, five real stunts, paid media and a content crew behind all of it.",
+      tag: "Recommended",
+      blurb: "Stunts, media and a content crew.",
       lines: [
         { h: "Marquee stunts", q: "5 × $50,000", amt: 250000 },
         { h: "Lobby takeovers", q: "12 × $7,500", amt: 90000 },
         { h: "Campus kits", q: "33 × $2,500", amt: 82500 },
-        { h: "Paid media", q: "CTV, late night TV, off-platform video", amt: 100000 },
-        { h: "Content and creators", q: "Capture crews, comedians, creators, ambassadors", amt: 77500 },
+        { h: "Paid media", q: "CTV, late night TV", amt: 100000 },
+        { h: "Content and creators", q: "Crews, comedians, creators", amt: 77500 },
       ],
       bonus: [] as string[],
     },
@@ -308,69 +288,45 @@ export const BUDGET = {
       name: "Jumbo",
       price: 700000,
       tag: "Best value",
-      blurb: "Nine more big activations and everything below, for $100K more.",
+      blurb: "Nine more big activations for $100K.",
       lines: [
         { h: "Marquee stunts", q: "6 × $50,000", amt: 300000 },
         { h: "Lobby takeovers", q: "20 × $7,500", amt: 150000 },
         { h: "Campus kits", q: "24 × $2,500", amt: 60000 },
-        { h: "Paid media", q: "CTV, late night TV, off-platform video", amt: 110000 },
-        { h: "Content and creators", q: "Capture crews, comedians, creators, ambassadors", amt: 80000 },
+        { h: "Paid media", q: "CTV, late night TV", amt: 110000 },
+        { h: "Content and creators", q: "Crews, comedians, creators", amt: 80000 },
       ],
       bonus: [
-        "Yola live at five Improv clubs in release week",
-        "A second-weekend recut wave in every market",
-        "A twelve-episode AMC series on @FKDUPUniversity",
+        "Yola live at five Improv clubs",
+        "Second-weekend recut wave",
+        "Twelve-episode AMC series",
         "First look at Laff Mobb film two",
-        "A live market-by-market dashboard for your team",
+        "Live market dashboard",
       ],
     },
   ],
-  extras: [
-    "Every Improv club's email, screens, social and stages, in kind",
-    "@FKDUPUniversity: 2–3M free impressions a month, ambassadors and daily content",
-    "Brand partners to take pieces of the stunt costs",
-  ],
+  extras: ["Every Improv channel, in kind", "@FKDUPUniversity and its ambassadors", "Brand partners on stunt costs"],
   note: "Proposed by Crowd Control. Every size covers fifty markets.",
 };
 
 
 
 export const MARKETS = {
-  intro: {
-    r: "Fifty markets, picked from a year of FKD UP! targeting work: big college populations, strong comedy towns and the cities already watching Yola. The marquee cities are on the map. The rest are yours when we shake hands.",
-    pg: "Fifty markets, chosen from a year of FKD UP! targeting work: big college populations, strong comedy towns and the cities already watching Yola. The marquee cities are shown. We'll walk through the full list together.",
-  },
+  intro: "Four named. Forty-six when we shake hands.",
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
-  note: "Pin positions for unnamed markets are scrambled on purpose.",
+  note: "Positions of unnamed markets are scrambled.",
 };
 
-export const WHY_AMC = [
-  { h: "No production risk", b: "The film is finished. What you see is what you release." },
-  { h: "The audience theaters want back", b: "Young moviegoers who come out as a group and come back every week when there's something for them." },
-  { h: "Content in every market", b: "The marquee stunts create the footage that sells the film in all fifty." },
-  { h: "Marketing already in motion", b: "@FKDUPUniversity already pulls 2–3M impressions a month for free, and the ambassadors and the Improv are working before AMC spends a dollar." },
-  { h: "Measured market by market", b: "Every activation is tracked city by city, so you can see what works and put more behind it." },
-  { h: "A slate, not a one-off", b: "FKD UP! is film one of Laff Mobb Studios. The playbook, audience and partners carry into every film after it." },
-];
+export const WHY_AMC = ["No production risk", "The audience theaters want back", "Content from every market", "Marketing already running", "Measured city by city", "A slate behind it"];
 
 export const ASK = {
-  intro: {
-    r: "It's turnkey. The film is done, the crowd is built and the plan is written. All you have to do is give us money.",
-    pg: "It's turnkey. The film is finished, the audience is built and the plan is written. All that's left is the launch budget.",
-  },
+  intro: "The film is done. Fund the launch.",
+  lede: ["It's turnkey.", "All you have to do is fund it."],
   items: [
-    { h: "Distribute FKD UP!", b: "Release Laff Mobb Presents FKD UP! through AMC's new distribution arm, starting with fifty college markets." },
-    { h: "Fund the launch", b: "$600,000 for the launch on this page. $700,000 if you want the jumbo." },
-    { h: "Pick the window", b: "Spring break, July or back to school 2027. Your calendar decides, and we build the countdown around it." },
-    { h: "Get in the room", b: "Give us an hour. We'll screen the film and walk your team through every market." },
-  ],
-  bring: [
-    "A finished, ready-to-screen film",
-    "@FKDUPUniversity, with 2–3M free impressions a month and climbing",
-    "Campus ambassadors and a daily content team",
-    "Full access to every Improv club and its marketing",
-    "A slate of Laff Mobb comedies behind this one",
-    "Crowd Control running the campaign end to end, with weekly reporting",
+    { h: "Distribute FKD UP!", b: "Through AMC's new distribution arm." },
+    { h: "Fund the launch", b: "$600,000. $700,000 for the jumbo." },
+    { h: "Pick the window", b: "March, July or September 2027." },
+    { h: "Get in the room", b: "One hour. We screen it for your team." },
   ],
 };
 
@@ -405,8 +361,7 @@ export const TEAM = [
 ];
 
 export const WHY = {
-  intro:
-    "A full-service agency for entertainment, live events and culture. We sell tickets for a living, and we've built audiences for some of the biggest names in music, sports and film.",
+  intro: "Entertainment, live events and culture. We sell tickets for a living.",
   services: [
     "Brand strategy",
     "Paid media",
@@ -427,13 +382,111 @@ export const WHY = {
 
 export const NEXT = {
   email: "hello@crowdcontroldigital.com",
-  line: "We'd love to screen the film for your team and walk through the plan together.",
+  line: "We'll screen the film for your team.",
 };
 
 export const PULLED =
   "Prepared December 11, 2026. @FKDUPUniversity impressions are its December 2026 monthly range; Dope As Yola's figures come from his Instagram insights on December 11. The activation tiers, sizes and budget are Crowd Control's proposal. Film stills and clips are from the finished film. Images of activations were generated with AI and are examples only.";
 
-export const GAME = {
-  r: { name: "Dildo Darts", line: "A real game from the lobby takeover kit. Five throws. Hit the cup." },
-  pg: { name: "Lobby Darts", line: "A game from the lobby takeover kit. Five throws. Hit the cup." },
+
+/* ----------------------------------------------------------------------------
+ * Market data
+ * ------------------------------------------------------------------------- */
+
+// The Numbers, "Box Office History for Comedy", domestic market share by year.
+export const COMEDY_SHARE: [number, number][] = [
+  [1995, 19.55], [1996, 19.67], [1997, 19.74], [1998, 15.27], [1999, 16.24], [2000, 22.63], [2001, 19.49], [2002, 12.85], [2003, 23.3], [2004, 16.26],
+  [2005, 18.45], [2006, 19.98], [2007, 15.17], [2008, 20.86], [2009, 15.21], [2010, 14.31], [2011, 13.2], [2012, 12.83], [2013, 15.11], [2014, 12.91],
+  [2015, 11.61], [2016, 12.44], [2017, 7.19], [2018, 7.98], [2019, 7.57], [2020, 3.74], [2021, 7.99], [2022, 4.34], [2023, 12.05], [2024, 10.27],
+];
+export const COMEDY_TOP: Record<number, string> = { 2000: "Meet the Parents", 2003: "Bruce Almighty", 2005: "Wedding Crashers", 2008: "Sex and the City", 2009: "The Hangover", 2012: "Ted", 2017: "Girls Trip", 2023: "Barbie", 2024: "Beetlejuice Beetlejuice" };
+
+// Box Office Mojo: production budget and worldwide gross, in $M.
+export const COMPS = [
+  { t: "American Pie", y: 1999, budget: 11, ww: 235.5 },
+  { t: "Neighbors", y: 2014, budget: 18, ww: 270.7 },
+  { t: "The Hangover", y: 2009, budget: 35, ww: 469.3 },
+  { t: "Bad Moms", y: 2016, budget: 20, ww: 183.9 },
+  { t: "Bridesmaids", y: 2011, budget: 32.5, ww: 289.1 },
+  { t: "Superbad", y: 2007, budget: 20, ww: 170.8 },
+  { t: "Knocked Up", y: 2007, budget: 30, ww: 219.9 },
+  { t: "Wedding Crashers", y: 2005, budget: 40, ww: 288.5 },
+  { t: "The 40-Year-Old Virgin", y: 2005, budget: 26, ww: 177.4 },
+];
+
+export const MOMENT = {
+  lede: ["Hard-R comedy used to be the best trade in Hollywood.", "Then the studios stopped placing it."],
+  body: [
+    "From 1995 to 2008 comedy averaged close to a fifth of every ticket sold in North America. From 2017 on it has not cleared 13% once. The films that built that share were cheap: nine of the defining R-rated comedies of the era cost between $11M and $40M and returned between six and twenty-one times their budget worldwide.",
+    "The audience those films were made for is the one coming back to theaters fastest. Gen Z went from 4.9 visits a year to 6.1 in twelve months, and the two biggest surprises of 2026 were both built by creators with an online audience before they had a release date.",
+  ],
+  genz: [
+    { v: "6.1", was: "4.9", label: "Gen Z theater visits a year", src: "Cinema United, Dec 2025" },
+    { v: "41%", was: "31%", label: "of Gen Z went six or more times", src: "Cinema United, Dec 2025" },
+    { v: "+25%", was: "", label: "Gen Z frequency, year over year", src: "NRG via Cinema United" },
+    { v: "92%", was: "", label: "would rather go with other people", src: "Fandango, Spring 2026" },
+  ],
+  creators: {
+    title: "Backrooms, opening weekend audience",
+    bars: [
+      { k: "Under 35", v: 86 },
+      { k: "Under 25", v: 66 },
+      { k: "Under 21", v: 44 },
+    ],
+    facts: [
+      { v: "$81.5M", label: "Backrooms opening weekend, from a 20-year-old YouTuber" },
+      { v: "$104.7M", label: "Obsession domestic, on a budget under $1M" },
+      { v: "$55M", label: "Scary Movie opening, 72% aged 18 to 34" },
+    ],
+    src: "Screen Daily and AP, May 31, 2026. TheWrap, June 9, 2026.",
+  },
+  leawood: {
+    head: "Leawood was built for a finished film.",
+    body: "AMC launched Leawood Films on August 31, 2026 to release completed, filmmaker-financed movies through its own screens. FKD UP! is that film, with the audience and the campaign already attached.",
+    src: "Variety, The Hollywood Reporter, August 31, 2026.",
+  },
+};
+
+// @FKDUPUniversity follower count, read from the account on each date.
+export const GROWTH = [
+  { d: "Sep 3", v: 1200 },
+  { d: "Sep 4", v: 2000 },
+  { d: "Oct 5", v: 3300 },
+  { d: "Oct 23", v: 4800 },
+  { d: "Nov 11", v: 6500 },
+];
+
+export const CROWD = {
+  lede: ["We built the audience", "before we told anyone there was a movie."],
+  body: [
+    "FKD UP University is a college party meme brand: submitted clips, campus chaos and Dope As Yola as the Dean. It launched in July 2026. One found clip in September did 103,000 views and 11,000 shares in 24 hours, and 98.7% of the people who saw it had never followed the account.",
+    "That is the mechanic the release runs on. The page reaches strangers, the strangers share, and every market we open already has people in it who know the name.",
+  ],
+  post: [
+    { v: "103K", label: "views in 24 hours" },
+    { v: "11K", label: "shares" },
+    { v: "12.3%", label: "share rate" },
+    { v: "98.7%", label: "non-follower reach" },
+  ],
+  account: [
+    { v: "2–3M", label: "monthly impressions" },
+    { v: "$0", label: "paid media" },
+    { v: "~100", label: "campus ambassadors" },
+    { v: "5.4x", label: "followers in ten weeks" },
+  ],
+  yola: [
+    { v: "630K", label: "views in two weeks" },
+    { v: "91%", label: "from non-followers" },
+    { v: "18 to 24", label: "biggest age group" },
+    { v: "100K", label: "newsletter list" },
+  ],
+  cities: ["Los Angeles", "San Antonio", "Houston", "Phoenix", "Fresno"],
+  src: "@FKDUPUniversity account analytics, September to December 2026. Dope As Yola Instagram insights, December 11, 2026.",
+};
+
+export const MARQUEE_DEMO: Record<string, number> = { "New York": 290216, Chicago: 219981, "Los Angeles": 183219, Houston: 175189 };
+
+export const PARTY = {
+  lede: "Every campus kit ships with a table.",
+  body: "Click where you want the ball to land.",
 };
