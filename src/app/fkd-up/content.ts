@@ -250,10 +250,10 @@ export const IDEAS: Idea[] = [
     where: "Marquee and lobby party markets",
   },
   {
-    t: "Party in a box", phase: "Rush week", img: "/fkd-up/idea_3.jpg", src: "ai",
+    t: "Party in a box", phase: "Rush week", img: "/fkd-up/v6/idea_box.jpg", src: "ai",
     from: "Jenny's party business is the engine of the plot. She is hired to save Scotty's dead party.",
-    what: "The campus kit ships as a booking from Jenny's company. Ambassadors throw a real party with it, and the best party in each market wins a private screening.",
-    amc: "Thirty-three campuses running their own events, each one ending at an AMC.",
+    what: "Everything the film's party needs, in one box: an inflatable dolphin, a disposable camera, lube, shot glasses, a gold unicorn horn you will not want to explain to your parents, and a baggie we left empty on purpose. Ambassadors throw a real party with it, the disposable camera rolls get posted, and the best party in each market wins a private screening.",
+    amc: "Thirty-three campuses throwing the film's party for it, with unboxing videos that sell the tone before anyone sees a trailer. Every party ends at an AMC.",
     where: "Campus party markets",
   },
   {
@@ -319,7 +319,7 @@ export const ROLLOUT = {
   tiers: [
     { tag: "Tier 1", h: "Marquee parties", b: "A public party in the city, filmed for every other market's ads.", list: ["Party build and permits", "Content crew and edit", "Improv comedians and DJs", "Local paid social"], price: 50000, img: "/fkd-up/ai_street.jpg" },
     { tag: "Tier 2", h: "Lobby parties", b: "The AMC lobby becomes the party on opening night.", list: ["DJ, lights and lobby dressing", "Speech booth and photo wall", "Local comedian host", "Street team on opening weekend"], price: 7500, img: `${G}/ai_lobby.jpg` },
-    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/ai_kit.jpg" },
+    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Inflatable dolphin, lube and shot glasses", "Disposable cameras and the gold horn", "Step-and-repeat backdrop and cornhole", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/v6/idea_box.jpg" },
   ],
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
   mapNote: "The full fifty-market list is matched to AMC locations once we're working together.",
