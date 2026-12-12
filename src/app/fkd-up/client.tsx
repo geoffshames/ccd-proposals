@@ -1411,55 +1411,6 @@ function Ask() {
   );
 }
 
-/* ------------------------------------------------------------------ party mode */
-
-function PartyMode({ open }: { open: boolean }) {
-  const [on, setOn] = useState(false);
-  const audio = useRef<HTMLAudioElement>(null);
-  const btn = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    document.documentElement.toggleAttribute("data-fkd-party", on);
-    const a = audio.current;
-    if (!a) return;
-    if (on) {
-      a.volume = 0.7;
-      a.play().catch(() => setOn(false));
-    } else a.pause();
-  }, [on]);
-  useEffect(() => {
-    if (!on) return;
-    const id = setInterval(() => burst(Math.random() * innerWidth, innerHeight * (0.1 + Math.random() * 0.3), 50), 1800);
-    return () => clearInterval(id);
-  }, [on]);
-  if (!open) return null;
-  return (
-    <>
-      <audio ref={audio} src={`${V}/party.mp3`} loop preload="none" />
-      {on && <div className={s.partyStrobe} aria-hidden="true" />}
-      <button
-        ref={btn}
-        type="button"
-        className={s.partyBtn}
-        data-on={on ? "" : undefined}
-        aria-pressed={on}
-        onClick={() => {
-          setOn((x) => !x);
-          if (!on) burstFrom(btn.current, 120);
-        }}
-      >
-        <i aria-hidden="true">
-          <b />
-          <b />
-          <b />
-          <b />
-        </i>
-        {on ? "Party mode on" : "Party mode"}
-        <small>{on ? "Tap to calm down" : "Sound on, from the film"}</small>
-      </button>
-    </>
-  );
-}
-
 /* ------------------------------------------------------------------ page */
 
 export default function FkdUpClient() {
@@ -1515,7 +1466,6 @@ export default function FkdUpClient() {
       <Gate open={open} onOpen={() => setOpen(true)} />
       <Progress />
       <TopBar active={active} />
-      <PartyMode open={open} />
       <Hero open={open} />
       <Chant items={chants.a} tilt={-2} />
       <Pile />
