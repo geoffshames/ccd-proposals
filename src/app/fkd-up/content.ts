@@ -210,7 +210,7 @@ export const IDEAS_HEAD = {
   n: "04",
   label: "The party",
   title: ["The launch is a party.", "Every idea comes from a scene."],
-  body: ["FKD UP! is one night at one party, so the launch throws one. Twelve ideas, each built on a scene from the film, take the party from campus to the AMC lobby on opening weekend. Open any idea for the scene it comes from, the plan and what it does for AMC."],
+  body: ["FKD UP! is one night at one party, so the launch throws one. Thirteen ideas, each built on a scene from the film, take the party from campus to the AMC lobby on opening weekend. Open any idea for the scene it comes from, the plan and what it does for AMC."],
 };
 
 export const LEAD = {
@@ -250,9 +250,9 @@ export const IDEAS: Idea[] = [
     where: "Marquee and lobby party markets",
   },
   {
-    t: "Party in a box", phase: "Rush week", img: "/fkd-up/v6/idea_box.jpg", src: "ai",
+    t: "Party in a box", phase: "Rush week", img: "/fkd-up/v6/idea_box.jpg?v=3", src: "ai",
     from: "Jenny's party business is the engine of the plot. She is hired to save Scotty's dead party.",
-    what: "Everything the film's party needs, in one box: an inflatable dolphin, a disposable camera, lube, shot glasses, tequila, a DO NOT DISTURB sign, a hangover kit, a gold unicorn horn you will not want to explain to your parents, and a baggie we left empty on purpose. Ambassadors throw a real party with it, the disposable camera rolls get posted, and the best party in each market wins a private screening.",
+    what: "Everything the film's party needs, in one box: a gold unicorn horn you will not want to explain to your parents, lube, FKD UP! shot glasses and red cups, a cornhole set, an inflatable dolphin, a disposable camera for evidence, tequila, wristbands, a walk of shame kit, and a baggie marked used as directed. Ambassadors throw a real party with it, the disposable camera rolls get posted, and the best party in each market wins a private screening.",
     amc: "Thirty-three campuses throwing the film's party for it, with unboxing videos that sell the tone before anyone sees a trailer. Every party ends at an AMC.",
     where: "Campus party markets",
   },
@@ -276,6 +276,13 @@ export const IDEAS: Idea[] = [
     what: "A collectible popcorn bucket shaped like a pool-toy dolphin, sold only at AMC. Limited run, announced by the meme page with no explanation.",
     amc: "Concession revenue on every unit, and an object people post before they've seen the film.",
     where: "All fifty markets",
+  },
+  {
+    t: "The confession booth", phase: "Opening weekend", img: "/fkd-up/ai_booth.jpg", src: "ai",
+    from: "The whole film is a confession: five people in a diner at 2 a.m., each swearing their version of the night is the true one.",
+    what: "A curtained FKD UP! confession booth in every lobby party. Walk in, confess your worst party night to the camera, walk out with free popcorn. The meme page posts the best ones, and the filthiest become week-two ads.",
+    amc: "A lobby line people film themselves standing in, and a steady supply of ads made by paying customers.",
+    where: "Lobby party markets",
   },
   {
     t: "The revolution begins", phase: "Opening weekend", img: `${G}/flag.jpg`, src: "film",
@@ -318,8 +325,8 @@ export const ROLLOUT = {
   ],
   tiers: [
     { tag: "Tier 1", h: "Marquee parties", b: "A public party in the city, filmed for every other market's ads.", list: ["Party build and permits", "Content crew and edit", "Improv comedians and DJs", "Local paid social"], price: 50000, img: "/fkd-up/ai_street.jpg" },
-    { tag: "Tier 2", h: "Lobby parties", b: "The AMC lobby becomes the party on opening night.", list: ["DJ, lights and lobby dressing", "Speech booth and photo wall", "Local comedian host", "Street team on opening weekend"], price: 7500, img: `${G}/ai_lobby.jpg` },
-    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Inflatable dolphin, lube and shot glasses", "Disposable cameras and the gold horn", "Step-and-repeat backdrop and cornhole", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/v6/idea_box.jpg" },
+    { tag: "Tier 2", h: "Lobby parties", b: "The AMC lobby becomes the party on opening night.", list: ["DJ, lights and lobby dressing", "FKD UP! confession booth", "Local comedian host", "Street team on opening weekend"], price: 7500, img: `${G}/ai_lobby.jpg` },
+    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Gold horn, lube, shot glasses and cups", "Cornhole set and disposable cameras", "Step-and-repeat backdrop", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/v6/idea_box.jpg?v=3" },
   ],
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
   mapNote: "The full fifty-market list is matched to AMC locations once we're working together.",
