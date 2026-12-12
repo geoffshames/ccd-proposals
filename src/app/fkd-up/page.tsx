@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import FkdUpClient from "./client";
 
 const TITLE = "FKD UP! for AMC | Laff Mobb Studios × Crowd Control Digital";
-const DESC = "Not a film. A brand build. A finished hard-R comedy and a turnkey launch for AMC across 50 college markets.";
+const DESC = "A finished hard-R comedy, an audience already waiting, and a launch for AMC across fifty college markets.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://proposal.crowdcontroldigital.com"),
