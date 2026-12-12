@@ -89,8 +89,8 @@
 .gateForm { display: flex; width: 100%; max-width: 380px; border-bottom: 1px solid rgba(255,255,255,0.45); margin-top: 10px; }
 .gateForm[data-err] { animation: shake 0.4s; border-color: var(--red); }
 @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-.gateForm input { flex: 1; min-width: 0; background: none; border: 0; color: var(--paper); font-family: var(--mono); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 4px; outline: none; }
-.page .gateForm button { font-family: var(--display); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 6px; color: var(--red); }
+.gateForm input { flex: 1; min-width: 0; background: none; border: 0; color: var(--paper); font-family: var(--mono); font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 4px; outline: none; border-radius: 0; -webkit-appearance: none; }
+.page .gateForm button { font-size: 16px !important; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 6px; color: var(--red); }
 .gateErr { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); opacity: 0; transition: opacity 0.2s; }
 .gateErr[data-show] { opacity: 1; }
 .gateFoot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 28px; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--gut); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }

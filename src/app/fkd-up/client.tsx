@@ -102,6 +102,7 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (v.trim().toUpperCase() === PASSWORD) {
+      (document.activeElement as HTMLElement | null)?.blur();
       try {
         sessionStorage.setItem(GATE_KEY, "1");
       } catch {}
