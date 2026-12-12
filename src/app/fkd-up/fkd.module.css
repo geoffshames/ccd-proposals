@@ -677,3 +677,11 @@
 .reachStats b { font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.02em; color: var(--red); line-height: 1; }
 .reachStats span { font-size: 15px; color: var(--text2); }
 @media (max-width: 900px) { .reach { grid-template-columns: 1fr; } }
+
+/* slate, near the top */
+.dealSlate { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(40px, 6vh, 64px); padding-top: 24px; border-top: 1px solid var(--line2); }
+.dealSlateTx p { font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.015em; margin-top: 14px; }
+.dealPillars { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-content: start; }
+.dealPillars li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text2); }
+.dealPillars li::before { content: ""; display: inline-block; width: 10px; height: 1px; background: var(--red); vertical-align: middle; margin-right: 10px; }
+@media (max-width: 900px) { .dealSlate { grid-template-columns: 1fr; } .dealPillars { grid-template-columns: 1fr; } }

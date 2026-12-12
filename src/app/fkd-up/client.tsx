@@ -250,6 +250,19 @@ function Deal() {
             </Reveal>
           ))}
         </div>
+        <div className={s.dealSlate}>
+          <Reveal className={s.dealSlateTx}>
+            <span className={s.mono}>{ASK.slateHead}</span>
+            <p>{ASK.slate}</p>
+          </Reveal>
+          <ul className={s.dealPillars}>
+            {ASK.pillars.map((p, i) => (
+              <Reveal key={p} delay={i * 0.04} y={8}>
+                <li>{p}</li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
         <a href="#ask" className={s.dealLink}>
           See the ask
         </a>
@@ -1167,19 +1180,6 @@ function Ask() {
             </Reveal>
           ))}
         </ol>
-        <div className={s.slate}>
-          <Reveal className={s.slateTx}>
-            <h3>{ASK.slateHead}</h3>
-            <p>{ASK.slate}</p>
-          </Reveal>
-          <ul className={s.pillars}>
-            {ASK.pillars.map((p, i) => (
-              <Reveal key={p} delay={i * 0.04} y={10}>
-                <li>{p}</li>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
         <div className={s.team}>
           <h3 className={s.subHead}>The team</h3>
           <div className={s.teamGrid}>

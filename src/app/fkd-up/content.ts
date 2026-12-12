@@ -402,7 +402,7 @@ export const ASK = {
     { h: "Pick the window", b: "March, July or September 2027." },
     { h: "Watch it with us", b: "One hour. We screen the film for your team." },
   ],
-  slateHead: "Film one of many",
+  slateHead: "Film one of a slate",
   slate: "Laff Mobb is building the Blumhouse of comedy: low budgets, theatrical quality and a steady run of releases under one name. The meme page, the ambassadors and the Improv partnership are built once and carry every film after this one, so each launch costs less than the last.",
   pillars: ["Several comedies a year", "Dope As Yola returns as the Dean", "Finished films, acquired not developed", "One audience for every release", "Tours, merch and podcasts between films", "Made for a full theater"],
 };
