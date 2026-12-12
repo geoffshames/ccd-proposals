@@ -413,7 +413,7 @@ function Scenes() {
     v.play().catch(() => setPlaying(false));
   }, [cur, playing]);
   return (
-    <section className={`${s.wrap} ${s.reel}`} aria-label="Scenes from the film">
+    <section className={`${s.wrap} ${s.reel} ${s.cont}`} aria-label="Scenes from the film">
       <Editorial lede={SCENES.lede} body={[SCENES.body, SCENES.story]} />
       <Reveal>
         <div className={s.scn}>
@@ -472,7 +472,7 @@ function Pulse() {
     return () => clearInterval(id);
   }, []);
   return (
-    <section className={`${s.wrap} ${s.reel}`} aria-label="Social listening">
+    <section className={`${s.wrap} ${s.reel} ${s.cont}`} aria-label="Social listening">
       <Editorial lede={PULSE.lede} body={PULSE.body} />
       <Reveal>
         <Nums items={PULSE.stats} />
@@ -654,7 +654,7 @@ function Clock() {
 
 function Measure() {
   return (
-    <section className={`${s.wrap} ${s.reel}`} aria-label="Measurement">
+    <section className={`${s.wrap} ${s.reel} ${s.cont}`} aria-label="Measurement">
       <div className={s.clockHead}>
         <h3>{MEASURE.head}</h3>
         <span className={`${s.mono} ${s.dim}`}>{MEASURE.sub}</span>
