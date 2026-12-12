@@ -1,29 +1,43 @@
 /**
- * FKD UP! x AMC: a short launch pitch for AMC's new distribution arm (December 11, 2026).
- * Built from Geoff and Arthur Spivak's Dec 11, 2026 call, the FKD UP! rollout docs, the target market list,
- * Arthur's Dec 8 call with The Syndicate and the Dec 8 FKD UP / Yola call.
- * The market split and per-tier budget are Crowd Control's proposal, built from the figures Geoff gave on the Dec 11 call.
- * Every image on this page is AI-generated for this page and labeled; no film stills or key art are used.
+ * FKD UP! x AMC: launch pitch for AMC's new distribution arm (rebuilt December 11, 2026).
+ * Film stills and clips are cut from the finished film. Activation images are AI examples and labeled.
+ * Tiers, sizes and line items are Crowd Control's proposal.
  */
 
 export const PASSWORD = "MOBB";
-const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38XpmZPtLEvhHvtskUSttPA3nUB";
 
 export const A = {
-  hero: `${CDN}/hf_20261211_192414_78c1d418-b8d7-42f4-bab9-214f4a0eb440.png`,
-  backdrop: `${CDN}/hf_20261211_192413_f6d1d699-c7be-4a1b-bae9-968488b23d03.png`,
-  kit: `${CDN}/hf_20261211_192413_e267ef72-ec88-4f0e-930c-382f7d5a253b.png`,
-  street: `${CDN}/hf_20261211_192411_d468174e-f1da-4350-9b95-eef26dde068d.png`,
-  quad: `${CDN}/hf_20261211_192414_25c19c47-a510-4e0c-8bd5-b28f4c632ac3.png`,
-  booth: `${CDN}/hf_20261211_192413_f4f30331-1c99-4673-b1ee-d98e7a9f59ba.png`,
-  stage: `${CDN}/hf_20261211_192412_c87d7628-f945-4569-b16e-550fd641e423.png`,
+  hero: "/fkd-up/ai_hero.jpg",
+  backdrop: "/fkd-up/ai_backdrop.jpg",
+  kit: "/fkd-up/ai_kit.jpg",
+  street: "/fkd-up/ai_street.jpg",
+  quad: "/fkd-up/ai_quad.jpg",
+  booth: "/fkd-up/ai_booth.jpg",
+  stage: "/fkd-up/ai_stage.jpg",
 };
+
+export const REEL = { src: "/fkd-up/reel.mp4", poster: "/fkd-up/reel_poster.jpg" };
+
+export const STILLS = [
+  "/fkd-up/still_2955.jpg",
+  "/fkd-up/still_1515.jpg",
+  "/fkd-up/still_4755.jpg",
+  "/fkd-up/still_3135.jpg",
+  "/fkd-up/still_135.jpg",
+  "/fkd-up/still_3015.jpg",
+  "/fkd-up/still_3765.jpg",
+  "/fkd-up/still_2835.jpg",
+  "/fkd-up/still_975.jpg",
+  "/fkd-up/still_4365.jpg",
+  "/fkd-up/still_2055.jpg",
+  "/fkd-up/still_3225.jpg",
+];
 
 export const NAV = [
   { id: "film", label: "The Film" },
+  { id: "improv", label: "Improv" },
   { id: "studio", label: "Studio" },
   { id: "audience", label: "Audience" },
-  { id: "improv", label: "Improv" },
   { id: "proof", label: "Proof" },
   { id: "playbook", label: "Playbook" },
   { id: "plan", label: "The Plan" },
@@ -35,44 +49,67 @@ export const HERO = {
   kicker: "For AMC / Laff Mobb Studios",
   title: "FKD UP!",
   date: "Prepared for AMC / December 2026",
-  line: "A finished hard-R comedy. The first film from a new comedy studio. A turnkey launch.",
-  sub: "FKD UP! is film one of a Laff Mobb Studios slate, backed by every Improv club in the country. The film is done, the audience is already gathering online, and the launch is planned market by market.",
+  line: { r: "Not a film. A brand build.", pg: "Not just a film. A brand build." },
+  sub: {
+    r: "A finished, diverse, hard-R comedy. The audience is already here, every Improv club is behind it and the launch is planned. It's turnkey. All you have to do is fund it.",
+    pg: "A finished, diverse, R-rated comedy. The audience is already gathering, every Improv club is behind it and the launch is planned market by market. It's turnkey and ready for your calendar.",
+  },
   stats: [
     { value: 0, prefix: "", suffix: "", text: "2–3M", label: "free monthly impressions on @FKDUPUniversity, and climbing" },
-    { value: 50, prefix: "", suffix: "", label: "college markets on day one" },
-    { value: 350, prefix: "$", suffix: "K", label: "launch budget, all in" },
+    { value: 50, prefix: "", suffix: "", label: "college markets on opening weekend" },
+    { value: 600, prefix: "$", suffix: "K", label: "to launch all of it" },
   ],
 };
 
-export const MARQUEE = ["Laff Mobb Studios", "FKD UP!", "Film One of Many", "Every Improv Club", "Hard R", "College Markets", "Lobby Takeovers", "Campus Ambassadors", "Dope As Yola", "The Improv", "Opening Weekend", "@FKDUPUniversity", "Rinse and Repeat"];
+export const PITCH = [
+  {
+    n: "01",
+    r: "Hollywood quit making comedies for people under 30. They didn't stop laughing. They just stopped buying tickets.",
+    pg: "Studios stepped away from comedies for audiences under 30. That audience is still here and still wants them.",
+  },
+  {
+    n: "02",
+    r: "We didn't make a movie and then go looking for a crowd. We built the crowd first. The movie is the after party.",
+    pg: "We built the audience before the release. The film arrives to a crowd that already feels like it's theirs.",
+  },
+  {
+    n: "03",
+    r: "One of the three big chains has already put up fifty theaters. We'd rather do it with you. We're doing it either way.",
+    pg: "One of the three major chains has already committed fifty theaters. AMC is our first choice to lead the release.",
+  },
+];
 
+export const MARQUEE = ["Laff Mobb Studios", "FKD UP!", "Not a Film, a Brand Build", "Every Improv Club", "Hard R", "Turnkey", "College Markets", "Lobby Takeovers", "Dope As Yola", "Opening Weekend", "@FKDUPUniversity", "Film One of Many"];
 export const FILM = {
-  intro:
-    "Studios stopped making R-rated comedies for young audiences years ago, and that audience never stopped wanting them. FKD UP! is built for exactly that crowd, and it's ready now.",
-  cards: [
-    { n: "01", img: "hero" as const, big: "Done", head: "A finished film", body: "Laff Mobb Presents FKD UP! is complete and ready to release. Low budget, high energy, and built to work in a focused rollout." },
-    { n: "02", img: "quad" as const, big: "17 to 30", head: "A starving audience", body: "Diverse, college age and ready to party. The last hard-R comedies made for them were the Hangover and Project X era." },
-    { n: "03", img: "stage" as const, big: "Film one", head: "A comedy studio", body: "Laff Mobb is building the Blumhouse of comedy: a steady line of low-budget comedies. This is the first of many." },
+  intro: {
+    r: "It's done. Shot, cut, scored and colored. Ninety-one minutes of bad decisions, built for the crowd the studios walked away from. Everything on this strip is the real film.",
+    pg: "It's finished: shot, cut, scored and colored. Ninety-one minutes built for the young audience studios stopped serving. Everything on this strip is from the film itself.",
+  },
+  loops: [
+    { src: "/fkd-up/loop_0.mp4", poster: "/fkd-up/still_2955.jpg", big: "Done", head: "A finished film", body: "Laff Mobb Presents FKD UP!, directed by Tony E. Valenzuela. Complete and ready to screen. What you see is what you release." },
+    { src: "/fkd-up/loop_1.mp4", poster: "/fkd-up/still_4755.jpg", big: "17 to 30", head: "A starving audience", body: "Diverse, college age and ready to go out. The last hard-R comedies made for them came out in the Hangover and Project X era." },
+    { src: "/fkd-up/loop_2.mp4", poster: "/fkd-up/still_1515.jpg", big: "Film one", head: "A comedy studio", body: "Laff Mobb is building the Blumhouse of comedy: low budgets, high quality and a steady line of films. This is the first." },
   ],
   facts: [
-    { k: "The film", v: "Laff Mobb Presents FKD UP!, a 17+ R-rated comedy. Finished and ready to screen." },
+    { k: "The film", v: "Laff Mobb Presents FKD UP!, an R-rated comedy. 91 minutes. Finished and ready to screen." },
     { k: "The face", v: "Dope As Yola, comedian and one of the biggest names in cannabis culture, is the Dean of FKD UP University." },
     { k: "The brand", v: "@FKDUPUniversity, live since July 2026: a college party meme brand doing 2–3M impressions a month for free, built before the movie is ever revealed." },
     { k: "On campus", v: "About 100 campus ambassadors recruited so far, with more joining through Greek life and student orgs." },
-    { k: "The studio", v: "Laff Mobb Studios: a slate of low-budget, high-quality comedies. FKD UP! is the first." },
     { k: "Comedy partner", v: "A full partnership with The Improv: every club in the chain and all of its marketing, from email to screens to stages." },
+    { k: "The ticket", v: "One low ticket price in every market. High quality, low price, and a reason to bring six friends." },
     { k: "The window", v: "Spring break (March), July or back to school (September) 2027. AMC's calendar picks." },
   ],
+  note: "Stills and clips from the finished film. Not for distribution.",
 };
 
 export const BANDS = {
   laugh: { img: A.quad, kicker: "The opportunity", line: "This crowd comes back every week. Give them a reason.", alt: "Students at an outdoor movie party on a campus quad at night" },
-  street: { img: A.street, kicker: "Marquee markets", line: "Four stunts. Fifty markets of content.", alt: "A giant red cup stunt on a city street at night with a crowd filming" },
+  street: { img: A.street, kicker: "Marquee markets", line: "A few big stunts. Fifty markets of content.", alt: "A giant red cup stunt on a city street at night with a crowd filming" },
 };
 
 export const STUDIO = {
   intro:
-    "FKD UP! isn't a one-off. It's the first release from Laff Mobb Studios, a comedy studio built the way Blumhouse built horror: low budgets, high quality and a steady line of films under one brand. AMC isn't picking up one movie. It's getting in on film one of a slate.",
+    "This is a brand build with a film at the front of it. FKD UP! is the first release from Laff Mobb Studios, a comedy studio built the way Blumhouse built horror: low budgets, high quality and a steady line of films under one brand. AMC isn't picking up one movie. It's getting in on film one of a slate.",
   pillars: [
     { h: "A steady slate", b: "Low-budget, high-quality comedies released back to back, each built to pay off in a focused rollout like this one." },
     { h: "Yola, again", b: "Dope As Yola returns as a recurring franchise. The next project already has a treatment." },
@@ -133,6 +170,7 @@ export const PROOF = {
     { where: "@FKDUPUniversity, Dec 2026", big: "$0", head: "No ad spend, 2–3M a month", body: "The college party meme brand pulls 2–3M impressions a month without paying for any of it." },
     { where: "FKD UP! campus network, 2026", big: "~100", head: "Ambassadors before the reveal", body: "About 100 campus ambassadors recruited through Greek life and student orgs, before anyone knows there's a movie." },
   ],
+  quote: { text: "We've also been lacking raunchy R-rated comedies.", who: "Sean Gamble, CEO of Cinemark, to Variety", line: "The head of a rival chain said it out loud. Nobody has filled the gap since." },
   themes: ["Nostalgia for Superbad and The Hangover", "Blame on studios, not audiences", "Movie nights with friends", "Horror proved low budgets win", "Wanted in theaters, not just streaming"],
   note: "Each figure names its source. Public conversation read December 11, 2026.",
 };
@@ -144,7 +182,7 @@ export const PLAYBOOK = {
     { n: "01", h: "Enroll", when: "Now", b: "@FKDUPUniversity grows the meme brand and the email and SMS list. Yola posts FKD UP Fridays." },
     { n: "02", h: "Rush week", when: "12 to 6 weeks out", b: "Campus ambassadors, Greek life social chairs and Yola comedy sets on campus. Every set is filmed and cut for social." },
     { n: "03", h: "The reveal", when: "4 weeks out", b: "FKD UP University tells its fans there's a movie. Leaked footage and cryptic teasers, then the trailer." },
-    { n: "04", h: "Opening weekend", when: "Release", b: "Marquee stunts, lobby takeovers and campus kits in all fifty markets, pushed by AMC and every Improv club." },
+    { n: "04", h: "Opening weekend", when: "Release", b: "Marquee stunts, lobby takeovers and campus kits in all fifty markets, pushed by AMC and every Improv club. Sold like a concert: one date, one place, a party before it." },
     { n: "05", h: "Rinse and repeat", when: "Week two on", b: "Recut the best moments, push the markets that work, and carry the whole machine into film two." },
   ],
   channels: [
@@ -187,7 +225,7 @@ export const AUDIENCE = {
 
 export const PLAN = {
   intro:
-    "Three tiers, so every market gets something and the money goes where the content comes from. Light kits everywhere, real lobby takeovers in the cities that already watch Yola, and full stunts where people expect them.",
+    "Three kinds of activation, so every market gets something and the money goes where the content comes from. Light kits everywhere, real lobby takeovers in the cities that already watch Yola, and full stunts where people expect them.",
   tiers: [
     {
       key: "marquee",
@@ -204,10 +242,10 @@ export const PLAN = {
       img: "booth" as const,
       tag: "Tier 2",
       h: "Lobby Takeovers",
-      b: "Dress the lobby for opening weekend: a confession booth, a photo wall, branded games and a local comic working the room. The top cities from Yola's audience are all here.",
+      b: "Dress the lobby for opening weekend: a confession booth, a photo wall, branded games and a local comic working the room. Aimed at the cities already watching Yola.",
       list: ["Confession booth or photo wall", "Lobby dressing and games", "Local comedian appearance", "Street team on opening weekend"],
       price: 7500,
-      markets: ["Phoenix / Tempe", "San Antonio", "Detroit", "Dallas", "Atlanta", "Miami", "San Diego"],
+      markets: ["Cities named with AMC"],
     },
     {
       key: "kit",
@@ -217,7 +255,7 @@ export const PLAN = {
       b: "A step-and-repeat, branded cornhole boards, posters and stickers, bulk printed and shipped to every remaining market. Campus ambassadors run them and post them.",
       list: ["Step-and-repeat backdrop", "Branded cornhole set", "Posters and stickers", "Ambassador kit and shipping"],
       price: 2500,
-      markets: [] as string[],
+      markets: ["College markets named with AMC"],
     },
   ],
   timeline: [
@@ -228,74 +266,82 @@ export const PLAN = {
     { k: "Opening weekend", v: "Lobbies taken over in every market", key: true },
     { k: "Week two", v: "Recut the best moments, push the winners", key: false },
   ],
-  note: "Proposed by Crowd Control. Every market is on AMC's theater list as of December 11, 2026. Tiers, prices and markets can shift once AMC's release calendar is set.",
+  note: "Proposed by Crowd Control. Activation images are AI examples. Tiers, prices and markets can shift once AMC's release calendar is set.",
 };
 
 export const BUDGET = {
-  intro:
-    "One number, three tiers. The fourth marquee city is the lever: drop it and the launch is $300K, add a fifth and it's $400K. Every other market stays the same.",
-  options: [
-    { marquee: 3, label: "$300K", extra: null as string | null },
-    { marquee: 4, label: "$350K", extra: null as string | null },
-    { marquee: 5, label: "$400K", extra: "Washington DC" },
+  intro: {
+    r: "Movie theaters invented this pricing, so you already know how it ends. Nobody orders the small. The large is the launch. And for a little more, the jumbo is ridiculous.",
+    pg: "Three sizes. The large is the launch we recommend. The jumbo adds the most for the least.",
+  },
+  sizes: [
+    {
+      key: "small",
+      name: "Small",
+      price: 350000,
+      tag: "The kiddie size",
+      blurb: "Enough to open. Not enough to own the weekend.",
+      lines: [
+        { h: "Marquee stunts", q: "4 × $50,000", amt: 200000 },
+        { h: "Lobby takeovers", q: "7 × $7,500", amt: 52500 },
+        { h: "Campus kits", q: "39 × $2,500", amt: 97500 },
+      ],
+      bonus: [] as string[],
+    },
+    {
+      key: "large",
+      name: "Large",
+      price: 600000,
+      tag: "The launch",
+      blurb: "Fifty markets, five real stunts, paid media and a content crew behind all of it.",
+      lines: [
+        { h: "Marquee stunts", q: "5 × $50,000", amt: 250000 },
+        { h: "Lobby takeovers", q: "12 × $7,500", amt: 90000 },
+        { h: "Campus kits", q: "33 × $2,500", amt: 82500 },
+        { h: "Paid media", q: "CTV, late night TV, off-platform video", amt: 100000 },
+        { h: "Content and creators", q: "Capture crews, comedians, creators, ambassadors", amt: 77500 },
+      ],
+      bonus: [] as string[],
+    },
+    {
+      key: "jumbo",
+      name: "Jumbo",
+      price: 700000,
+      tag: "Best value",
+      blurb: "Nine more big activations and everything below, for $100K more.",
+      lines: [
+        { h: "Marquee stunts", q: "6 × $50,000", amt: 300000 },
+        { h: "Lobby takeovers", q: "20 × $7,500", amt: 150000 },
+        { h: "Campus kits", q: "24 × $2,500", amt: 60000 },
+        { h: "Paid media", q: "CTV, late night TV, off-platform video", amt: 110000 },
+        { h: "Content and creators", q: "Capture crews, comedians, creators, ambassadors", amt: 80000 },
+      ],
+      bonus: [
+        "Yola live at five Improv clubs in release week",
+        "A second-weekend recut wave in every market",
+        "A twelve-episode AMC series on @FKDUPUniversity",
+        "First look at Laff Mobb film two",
+        "A live market-by-market dashboard for your team",
+      ],
+    },
   ],
   extras: [
     "Every Improv club's email, screens, social and stages, in kind",
     "@FKDUPUniversity: 2–3M free impressions a month, ambassadors and daily content",
     "Brand partners to take pieces of the stunt costs",
   ],
+  note: "Proposed by Crowd Control. Every size covers fifty markets.",
 };
 
-export const KIT_MARKETS = [
-  "Austin",
-  "Orlando",
-  "Tampa",
-  "Tallahassee",
-  "Jacksonville",
-  "Columbus",
-  "Cincinnati",
-  "Indianapolis",
-  "Bloomington",
-  "Madison",
-  "Minneapolis",
-  "Kansas City",
-  "Omaha",
-  "Louisville",
-  "Philadelphia",
-  "Boston",
-  "Pittsburgh",
-  "Baltimore",
-  "Richmond",
-  "Raleigh-Durham / Chapel Hill",
-  "Greensboro",
-  "Charlotte",
-  "Columbia, SC",
-  "Birmingham",
-  "Huntsville",
-  "Baton Rouge",
-  "New Orleans",
-  "Knoxville",
-  "Nashville",
-  "Norman",
-  "Stillwater",
-  "Denver",
-  "Boulder / Broomfield",
-  "Fort Collins",
-  "Tucson",
-  "Las Vegas",
-  "Salt Lake City",
-  "Oakland / East Bay",
-  "Orange County",
-];
+
 
 export const MARKETS = {
-  intro:
-    "Fifty markets built from our FKD UP! target market work: big college populations, strong comedy towns and the cities already watching Yola. Every market is on AMC's own theater list, checked December 11, 2026. We'd pick the exact AMC near each campus with your team.",
-  why: {
-    marquee: "Biggest media markets; where stunt content is expected",
-    lobby: "Top cities in Yola's current audience and big young Latino markets",
-    kit: "Major college town, HBCU or campus market with an AMC nearby",
-  } as Record<string, string>,
+  intro: {
+    r: "Fifty markets, picked from a year of FKD UP! targeting work: big college populations, strong comedy towns and the cities already watching Yola. The marquee cities are on the map. The rest are yours when we shake hands.",
+    pg: "Fifty markets, chosen from a year of FKD UP! targeting work: big college populations, strong comedy towns and the cities already watching Yola. The marquee cities are shown. We'll walk through the full list together.",
+  },
+  marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
+  note: "Pin positions for unnamed markets are scrambled on purpose.",
 };
 
 export const WHY_AMC = [
@@ -303,17 +349,20 @@ export const WHY_AMC = [
   { h: "The audience theaters want back", b: "Young moviegoers who come out as a group and come back every week when there's something for them." },
   { h: "Content in every market", b: "The marquee stunts create the footage that sells the film in all fifty." },
   { h: "Marketing already in motion", b: "@FKDUPUniversity already pulls 2–3M impressions a month for free, and the ambassadors and the Improv are working before AMC spends a dollar." },
-  { h: "Measured market by market", b: "Every tier is tracked city by city, so you can see what works and put more behind it." },
+  { h: "Measured market by market", b: "Every activation is tracked city by city, so you can see what works and put more behind it." },
   { h: "A slate, not a one-off", b: "FKD UP! is film one of Laff Mobb Studios. The playbook, audience and partners carry into every film after it." },
 ];
 
 export const ASK = {
-  intro: "Simple and small, for a film that's ready to go.",
+  intro: {
+    r: "It's turnkey. The film is done, the crowd is built and the plan is written. All you have to do is give us money.",
+    pg: "It's turnkey. The film is finished, the audience is built and the plan is written. All that's left is the launch budget.",
+  },
   items: [
-    { h: "Distribute FKD UP!", b: "Release Laff Mobb Presents FKD UP! through AMC's new distribution arm, starting with the fifty college markets." },
-    { h: "Fund the launch", b: "$350,000 for the market-by-market plan on this page, or $300K to $400K depending on how many marquee cities you want." },
-    { h: "Look at what's next", b: "First look at the Laff Mobb slate that follows, so a win on FKD UP! turns into a pipeline. (Proposed.)" },
+    { h: "Distribute FKD UP!", b: "Release Laff Mobb Presents FKD UP! through AMC's new distribution arm, starting with fifty college markets." },
+    { h: "Fund the launch", b: "$600,000 for the launch on this page. $700,000 if you want the jumbo." },
     { h: "Pick the window", b: "Spring break, July or back to school 2027. Your calendar decides, and we build the countdown around it." },
+    { h: "Get in the room", b: "Give us an hour. We'll screen the film and walk your team through every market." },
   ],
   bring: [
     "A finished, ready-to-screen film",
@@ -382,4 +431,9 @@ export const NEXT = {
 };
 
 export const PULLED =
-  "Prepared December 11, 2026. @FKDUPUniversity impressions are its December 2026 monthly range; Dope As Yola's figures come from his Instagram insights on December 11. The tiers, market list and budget are Crowd Control's proposal; every market was checked against AMC's Find a Theatre list on December 11. Every image on this page was generated with AI for this page and is an example only; no film stills or key art are used.";
+  "Prepared December 11, 2026. @FKDUPUniversity impressions are its December 2026 monthly range; Dope As Yola's figures come from his Instagram insights on December 11. The activation tiers, sizes and budget are Crowd Control's proposal. Film stills and clips are from the finished film. Images of activations were generated with AI and are examples only.";
+
+export const GAME = {
+  r: { name: "Dildo Darts", line: "A real game from the lobby takeover kit. Five throws. Hit the cup." },
+  pg: { name: "Lobby Darts", line: "A game from the lobby takeover kit. Five throws. Hit the cup." },
+};

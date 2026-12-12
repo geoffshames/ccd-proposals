@@ -4,13 +4,14 @@
  * FKD UP! x AMC: launch pitch for AMC's new distribution arm, from Laff Mobb Studios and Crowd Control Digital.
  * CCD brand system only (#0A0A0A / #FAFAFA / #FD3737, N27 display, Work Sans, Geist Mono).
  * Styles start from the Panchiko page and add a few blocks of their own (see the end of fkd.module.css).
- * All imagery on this page is AI-generated and labeled; no film stills or key art are used.
+ * Film stills and clips are from the finished film; activation imagery is AI-generated and labeled.
  */
 
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import s from "./fkd.module.css";
-import { PASSWORD, A, NAV, HERO, MARQUEE, FILM, STUDIO, IMPROV, KINETIC, PROOF, PLAYBOOK, BANDS, AUDIENCE, PLAN, BUDGET, KIT_MARKETS, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
+import { PASSWORD, A, NAV, MARQUEE, FILM, STUDIO, IMPROV, KINETIC, PROOF, PLAYBOOK, BANDS, AUDIENCE, PLAN, BUDGET, MARKETS, WHY_AMC, ASK, TEAM, WHY, NEXT, PULLED } from "./content";
+import { Cups, Darts, FilmStrip, KnockoutHero, Pitch, RatedProvider, RatingSwitch, RedactedMap, Sizes, T } from "./set";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -129,7 +130,7 @@ function Gate({ open, onOpen }: { open: boolean; onOpen: () => void }) {
         <div className={s.gateTitle}>FKD UP!</div>
         <div className={s.gateBar} />
         <p className={s.intro} style={{ marginBottom: 26 }}>
-          A launch plan for AMC. Enter the password to continue.
+          Admissions office. Enter the password to continue.
         </p>
         <form className={s.gateForm} onSubmit={submit} autoComplete="off">
           <input type="password" placeholder="Password" aria-label="Password" value={v} onChange={(e) => setV(e.target.value)} />
@@ -177,9 +178,12 @@ function TopBar() {
           </a>
         ))}
       </nav>
-      <a className={s.navCta} href="#next">
-        Talk To Us
-      </a>
+      <div className={s.navRight}>
+        <RatingSwitch />
+        <a className={s.navCta} href="#next">
+          Talk To Us
+        </a>
+      </div>
     </header>
   );
 }
@@ -188,74 +192,6 @@ function Progress() {
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
   return <motion.div className={s.progress} style={{ scaleX: x }} />;
-}
-
-function Hero() {
-  const reduce = useReduced();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "14%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.04, reduce ? 1.04 : 1.12]);
-  return (
-    <section className={s.hero} ref={ref} id="top">
-      <motion.div className={s.heroMedia} style={{ y, scale }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.heroImgEl} src={A.hero} alt="A young crowd laughing in a packed, dark movie theater" />
-      </motion.div>
-      <div className={s.heroShade} />
-      <motion.div
-        className={s.badge}
-        aria-hidden="true"
-        initial={reduce ? false : { scale: 0, rotate: -90 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 120, damping: 12, delay: 0.9 }}
-      >
-        <motion.svg viewBox="0 0 200 200" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }}>
-          <defs>
-            <path id="fkBadge" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-          </defs>
-          <text>
-            <textPath href="#fkBadge">NOW ENROLLING / FILM ONE OF MANY / LAFF MOBB STUDIOS / </textPath>
-          </text>
-        </motion.svg>
-        <span>UP!</span>
-      </motion.div>
-      <div className={s.heroInner}>
-        <Reveal>
-          <div className={`${s.heroKicker} ${s.mono}`}>{HERO.kicker}</div>
-        </Reveal>
-        <h1 className={s.heroTitle} aria-label={HERO.title}>
-          <span className={s.word}>
-            <motion.span className={s.letter} initial={reduce ? false : { y: "108%" }} animate={{ y: "0%" }} transition={{ duration: 1.05, ease: EASE, delay: 0.15 }}>
-              FKD <span className={s.red}>UP!</span>
-            </motion.span>
-          </span>
-        </h1>
-        <div className={s.heroRow}>
-          <Reveal delay={0.35}>
-            <div className={s.heroLine}>{HERO.line}</div>
-            <p className={s.heroSub}>{HERO.sub}</p>
-          </Reveal>
-          <Reveal delay={0.5}>
-            <div className={s.heroStats}>
-              {HERO.stats.map((st) => (
-                <div key={st.label}>
-                  <span className={s.heroStat}>
-                    {"text" in st && st.text ? st.text : <Counter value={st.value} prefix={st.prefix} suffix={st.suffix} />}
-                  </span>
-                  <span className={s.heroStatLabel}>{st.label}</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-        <div className={`${s.heroMeta} ${s.mono}`}>
-          <span>{HERO.date}</span>
-          <span className={s.photoCredit}>AI example image</span>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 function Marquee() {
@@ -339,28 +275,10 @@ function Band({ b }: { b: BandData }) {
 function Film() {
   return (
     <section className={s.section} id="film">
-      <Head n="01" label="The film" title="Ready to Release">
-        {FILM.intro}
+      <Head n="01" label="The film" title="The Film">
+        <T v={FILM.intro} />
       </Head>
-      <div className={s.sumGrid}>
-        {FILM.cards.map((it, i) => (
-          <Reveal key={it.n} delay={(i % 3) * 0.08} style={{ display: "flex" }}>
-            <div className={s.sumCard} style={{ width: "100%", position: "relative", overflow: "hidden", isolation: "isolate" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={s.sumImg} src={A[it.img]} alt="" loading="lazy" />
-              <span className={s.sumShade} />
-              <span className={s.sumTop}>
-                <span className={`${s.mono} ${s.red}`}>{it.n}</span>
-                <span className={s.sumBig}>{it.big}</span>
-              </span>
-              <span className={s.sumText}>
-                <h3>{it.head}</h3>
-                <p>{it.body}</p>
-              </span>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <FilmStrip />
       <Reveal className={s.sub}>
         <div className={s.subHead}>
           <h3 className={s.h3}>At a glance</h3>
@@ -385,7 +303,7 @@ function Film() {
 function Studio() {
   return (
     <section className={s.section} id="studio">
-      <Head n="02" label="The studio" title="Film One of Many">
+      <Head n="03" label="The studio" title="The Studio">
         {STUDIO.intro}
       </Head>
       <Reveal>
@@ -409,7 +327,7 @@ function Studio() {
 function Improv() {
   return (
     <section className={s.section} id="improv">
-      <Head n="04" label="The Improv" title="Every Improv Stage">
+      <Head n="02" label="The Improv" title="The Improv">
         {IMPROV.intro}
       </Head>
       <Reveal>
@@ -450,7 +368,7 @@ function Improv() {
 function Audience() {
   return (
     <section className={s.section} id="audience">
-      <Head n="03" label="The audience" title="Already Watching">
+      <Head n="04" label="The audience" title="The Audience">
         {AUDIENCE.intro}
       </Head>
       <Reveal>
@@ -515,7 +433,7 @@ function Timeline() {
 function Plan() {
   return (
     <section className={s.section} id="plan">
-      <Head n="07" label="The plan" title="Market by Market">
+      <Head n="07" label="The plan" title="The Plan">
         {PLAN.intro}
       </Head>
       <div className={s.tiers}>
@@ -536,7 +454,7 @@ function Plan() {
                 ))}
               </ul>
               <div className={s.chips}>
-                {(t.markets.length ? t.markets : ["39 college markets"]).map((m) => (
+                {t.markets.map((m) => (
                   <span key={m} data-hot={t.key === "marquee" ? "" : undefined}>
                     {m}
                   </span>
@@ -568,138 +486,27 @@ function Plan() {
  * 04 Budget
  * ------------------------------------------------------------------------- */
 
-const MARQUEE_BASE = PLAN.tiers[0].markets;
-const LOBBY = PLAN.tiers[1];
-const KIT = PLAN.tiers[2];
-
-function marqueeFor(count: number) {
-  const base = MARQUEE_BASE.slice(0, Math.min(count, MARQUEE_BASE.length));
-  const extra = BUDGET.options.find((o) => o.marquee === count)?.extra;
-  return extra ? [...base, extra] : base;
-}
-
-function Budget({ pick, setPick }: { pick: number; setPick: (n: number) => void }) {
-  const marquee = marqueeFor(pick);
-  const lines = [
-    { h: "Marquee stunts", sub: marquee.join(", "), q: `${marquee.length} × ${usd(PLAN.tiers[0].price)}`, amt: marquee.length * PLAN.tiers[0].price },
-    { h: "Lobby takeovers", sub: LOBBY.markets.join(", "), q: `${LOBBY.markets.length} × ${usd(LOBBY.price)}`, amt: LOBBY.markets.length * LOBBY.price },
-    { h: "Campus kits", sub: `${KIT_MARKETS.length} college markets`, q: `${KIT_MARKETS.length} × ${usd(KIT.price)}`, amt: KIT_MARKETS.length * KIT.price },
-  ];
-  const total = lines.reduce((a, l) => a + l.amt, 0);
-  const count = marquee.length + LOBBY.markets.length + KIT_MARKETS.length;
+function Budget() {
   return (
     <section className={s.section} id="budget">
-      <Head n="08" label="The budget" title="One Number">
-        {BUDGET.intro}
+      <Head n="08" label="The budget" title="The Budget">
+        <T v={BUDGET.intro} />
       </Head>
-      <div className={s.budget}>
-        <Reveal>
-          <div className={s.toggle} role="group" aria-label="Launch budget">
-            {BUDGET.options.map((o) => (
-              <button key={o.marquee} type="button" aria-pressed={pick === o.marquee} onClick={() => setPick(o.marquee)}>
-                {o.label}
-              </button>
-            ))}
-          </div>
-          <span className={s.total}>{usd(total)}</span>
-          <span className={s.totalSub}>
-            {count} markets, {marquee.length} of them with full marquee stunts. Proposed by Crowd Control.
-          </span>
-          <div className={s.sub} style={{ marginTop: 34 }}>
-            <div className={`${s.mono} ${s.dim}`} style={{ marginBottom: 12 }}>
-              On top of the budget
-            </div>
-            <ul className={s.tierList}>
-              {BUDGET.extras.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <ul className={s.lines}>
-            {lines.map((l) => (
-              <li key={l.h}>
-                <span>
-                  <b>{l.h}</b>
-                  <small>{l.sub}</small>
-                </span>
-                <span className={s.q}>{l.q}</span>
-                <span className={s.amt}>{usd(l.amt)}</span>
-              </li>
-            ))}
-            <li data-total="">
-              <span>
-                <b>Total</b>
-                <small>{count} markets</small>
-              </span>
-              <span className={s.q} />
-              <span className={s.amt}>{usd(total)}</span>
-            </li>
-          </ul>
-        </Reveal>
-      </div>
+      <Reveal>
+        <Sizes />
+      </Reveal>
     </section>
   );
 }
 
-/* ----------------------------------------------------------------------------
- * 05 Markets
- * ------------------------------------------------------------------------- */
-
-type Row = { city: string; tier: "marquee" | "lobby" | "kit" };
-const TIER_NAME: Record<Row["tier"], string> = { marquee: "Marquee stunt", lobby: "Lobby takeover", kit: "Campus kit" };
-
-function Markets({ pick }: { pick: number }) {
-  const [filter, setFilter] = useState<"all" | Row["tier"]>("all");
-  const rows = useMemo<Row[]>(
-    () => [
-      ...marqueeFor(pick).map((city) => ({ city, tier: "marquee" as const })),
-      ...LOBBY.markets.map((city) => ({ city, tier: "lobby" as const })),
-      ...KIT_MARKETS.map((city) => ({ city, tier: "kit" as const })),
-    ],
-    [pick],
-  );
-  const shown = filter === "all" ? rows : rows.filter((r) => r.tier === filter);
-  const tabs: ["all" | Row["tier"], string][] = [
-    ["all", `All ${rows.length}`],
-    ["marquee", "Marquee"],
-    ["lobby", "Lobby"],
-    ["kit", "Campus kit"],
-  ];
+function Markets() {
   return (
     <section className={s.section} id="markets">
-      <Head n="09" label="The markets" title="Where It Plays">
-        {MARKETS.intro}
+      <Head n="09" label="The markets" title="The Markets">
+        <T v={MARKETS.intro} />
       </Head>
       <Reveal>
-        <div className={s.mktTabs} role="group" aria-label="Filter markets">
-          {tabs.map(([k, label]) => (
-            <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className={s.tableWrap}>
-          <table className={`${s.table} ${s.mktTable}`}>
-            <thead>
-              <tr>
-                <th>Market</th>
-                <th>Tier</th>
-                <th>Why it&apos;s here</th>
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((r) => (
-                <tr key={r.city} data-tier={r.tier}>
-                  <td>{r.city}</td>
-                  <td>{TIER_NAME[r.tier]}</td>
-                  <td>{MARKETS.why[r.tier]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RedactedMap mail={MAIL} />
       </Reveal>
     </section>
   );
@@ -712,8 +519,8 @@ function Markets({ pick }: { pick: number }) {
 function Ask() {
   return (
     <section className={s.section} id="ask">
-      <Head n="10" label="The ask" title="Easy Yes">
-        {ASK.intro}
+      <Head n="10" label="The ask" title="The Ask">
+        <T v={ASK.intro} />
       </Head>
       <Reveal>
         <div className={`${s.why} ${s.why3}`}>
@@ -750,6 +557,12 @@ function Ask() {
           </ul>
         </Reveal>
       </div>
+      <Reveal className={s.sub}>
+        <a className={s.swipe} href={MAIL}>
+          <span className={s.swipeBig}>Fund the launch</span>
+          <span className={`${s.mono} ${s.swipeSmall}`}>$600K. Fifty markets. One email.</span>
+        </a>
+      </Reveal>
     </section>
   );
 }
@@ -762,7 +575,7 @@ function Close() {
   return (
     <>
       <section className={s.section} id="team">
-        <Head n="11" label="The team" title="Who's Behind It" />
+        <Head n="11" label="The team" title="The Team" />
         <Reveal>
           <div className={s.team}>
             {TEAM.map((t) => (
@@ -922,7 +735,7 @@ function ShiftChart() {
 function Proof() {
   return (
     <section className={s.section} id="proof">
-      <Head n="05" label="The proof" title="They Want It Back">
+      <Head n="05" label="The proof" title="The Proof">
         {PROOF.intro}
       </Head>
       <div className={s.proofTop}>
@@ -941,6 +754,16 @@ function Proof() {
           ))}
         </div>
       </div>
+
+      <Reveal className={s.sub}>
+        <figure className={s.bigQuote}>
+          <blockquote>&ldquo;{PROOF.quote.text}&rdquo;</blockquote>
+          <figcaption>
+            <span className={`${s.mono} ${s.red}`}>{PROOF.quote.who}</span>
+            <span>{PROOF.quote.line}</span>
+          </figcaption>
+        </figure>
+      </Reveal>
 
       <Reveal className={s.sub}>
         <div className={s.subHead}>
@@ -1035,7 +858,7 @@ function Stickers() {
 function Playbook() {
   return (
     <section className={s.section} id="playbook">
-      <Head n="06" label="The playbook" title="Built To Go Viral">
+      <Head n="06" label="The playbook" title="The Playbook">
         {PLAYBOOK.intro}
       </Head>
       <div className={s.phases}>
@@ -1050,6 +873,9 @@ function Playbook() {
           </Reveal>
         ))}
       </div>
+      <Reveal className={s.sub}>
+        <Darts />
+      </Reveal>
       <Reveal className={s.sub}>
         <Stickers />
       </Reveal>
@@ -1115,7 +941,6 @@ export default function FkdUpClient() {
     () => false,
   );
   const [unlocked, setOpen] = useState(false);
-  const [pick, setPick] = useState(4);
   const [party, setParty] = useState(false);
   const open = stored || unlocked;
   useEffect(() => {
@@ -1125,38 +950,43 @@ export default function FkdUpClient() {
     };
   }, [open]);
   return (
-    <main className={s.page}>
-      <Gate
-        open={open}
-        onOpen={() => {
-          setOpen(true);
-          setParty(true);
-        }}
-      />
-      {party && <Confetti />}
-      <Progress />
-      <TopBar />
-      <Hero />
-      <Marquee />
-      <Film />
-      <Studio />
-      <Band b={BANDS.laugh} />
-      <Audience />
-      <div className={s.rule} />
-      <Improv />
-      <Kinetic />
-      <Proof />
-      <div className={s.rule} />
-      <Playbook />
-      <div className={s.rule} />
-      <Plan />
-      <div className={s.rule} />
-      <Budget pick={pick} setPick={setPick} />
-      <Markets pick={pick} />
-      <div className={s.rule} />
-      <Ask />
-      <Band b={BANDS.street} />
-      <Close />
-    </main>
+    <RatedProvider>
+      <main className={s.page}>
+        <Gate
+          open={open}
+          onOpen={() => {
+            setOpen(true);
+            setParty(true);
+          }}
+        />
+        {party && <Confetti />}
+        <Cups />
+        <Progress />
+        <TopBar />
+        <KnockoutHero />
+        <Marquee />
+        <Pitch />
+        <Film />
+        <div className={s.rule} />
+        <Improv />
+        <Band b={BANDS.laugh} />
+        <Studio />
+        <div className={s.rule} />
+        <Audience />
+        <Kinetic />
+        <Proof />
+        <div className={s.rule} />
+        <Playbook />
+        <div className={s.rule} />
+        <Plan />
+        <div className={s.rule} />
+        <Budget />
+        <Markets />
+        <div className={s.rule} />
+        <Ask />
+        <Band b={BANDS.street} />
+        <Close />
+      </main>
+    </RatedProvider>
   );
 }
