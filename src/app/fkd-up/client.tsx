@@ -689,12 +689,12 @@ function Live() {
   return (
     <div className={s.reach} ref={ref}>
       <div className={s.reachMain}>
-        <span className={s.mono}>{AUD.live.handle}, every month</span>
+        <span className={s.mono}>{AUD.live.handle}, our first test, $0 spent</span>
         <b className={s.reachNum}>
           <Count to={2000000} on={seen} dur={2.6} />
           <em>+</em>
         </b>
-        <span className={s.reachSub}>{AUD.live.reachLabel}. {AUD.live.paid}.</span>
+        <span className={s.reachSub}>{AUD.live.reachLabel}, from one page with no budget. This is the floor, not the ceiling.</span>
       </div>
       <ul className={s.reachStats}>
         {AUD.comments.map((c, i) => {
@@ -728,7 +728,7 @@ function Growth() {
   const seen = useInView(ref, { once: true, margin: "-15% 0px" });
   return (
     <div className={s.growth} ref={ref}>
-      <span className={s.chartLabel}>Followers, September to November, $0 spent</span>
+      <span className={s.chartLabel}>Followers in the first ten weeks, $0 spent, still climbing</span>
       <svg viewBox={`0 0 ${W} ${H}`} className={s.growthSvg} role="img" aria-label="Follower growth from 1,200 to 6,500 in ten weeks">
         <motion.path d={`${d} L${x(GROWTH.length - 1)} ${y(0)} L${x(0)} ${y(0)} Z`} className={s.areaP} initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : undefined} transition={{ delay: 1 }} />
         <motion.path d={d} className={s.lineP} initial={{ pathLength: 0 }} animate={seen ? { pathLength: 1 } : undefined} transition={{ duration: 1.6, ease: EASE }} />
@@ -1038,7 +1038,7 @@ function Rollout() {
           <MapBlock />
         </Reveal>
         <div className={s.measure}>
-          <h3 className={s.subHead}>What AMC sees, by market and by week</h3>
+          <h3 className={s.subHead}>What we measure, by market and by week</h3>
           <ol>
             {ROLLOUT.measure.map((m, i) => (
               <Reveal key={m.k} delay={i * 0.05} y={12}>

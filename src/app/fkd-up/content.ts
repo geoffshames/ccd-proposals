@@ -24,7 +24,7 @@ export const DEAL = {
   head: "The deal",
   cells: [
     { v: "91 min", l: "A finished hard-R college party comedy. Picture, sound and color locked." },
-    { v: "2M+", l: "College-age people reached every month by our meme page, with $0 spent." },
+    { v: "2M+", l: "College-age people reached every month by our first test page, with $0 spent." },
     { v: "$600K", l: "Launches opening weekend as a party in all fifty college markets." },
     { v: "2027", l: "A March, July or September window, released through Leawood Films on AMC screens." },
   ],
@@ -175,8 +175,8 @@ export const AUD = {
   label: "The audience",
   title: ["We're building the crowd first.", "They don't know there's a movie yet."],
   body: [
-    "FKD UP University is a college party meme page: clips students send in, campus chaos, and Dope As Yola as the Dean. It launched in July 2026 with no paid media. One clip in September reached 103,000 views and 11,000 shares in a day, and 98.7% of the people who saw it had never followed the account.",
-    "That is how the release spreads. By opening weekend, every market already has people in it who know the name.",
+    "FKD UP University is our first test in the market: one college party meme page, launched in July 2026 with $0 behind it. One clip reached 103,000 views and 11,000 shares in a day, and 98.7% of the people who saw it had never followed the account.",
+    "That is one page and no budget, and the numbers are still climbing. Every page, ambassador and creator we add compounds them, and a launch budget takes the same machine into all fifty markets.",
   ],
   live: { handle: "@fkdupuniversity", reach: "2,000,000+", reachLabel: "people reached a month", paid: "$0 paid media" },
   comments: ["103K views on one clip in 24 hours", "11K shares of that clip", "98.7% of its viewers had never followed us", "12.3% share rate", "~100 campus ambassadors"],
