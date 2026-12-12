@@ -324,7 +324,7 @@ export const ROLLOUT = {
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
   mapNote: "The full fifty-market list is matched to AMC locations once we're working together.",
   clock: {
-    channels: ["Meme page and ambassadors", "Text and email list", "Creators and comedians", "The Improv network", "Paid media", "Marquee and lobby parties"],
+    channels: ["Meme page and ambassadors", "Text and email list", "Creators and comedians", "The Improv network", "Paid social", "Marquee and lobby parties"],
     phases: [
       { n: "01", h: "Enroll", when: "Now to 12 weeks out", goal: "Grow the page and the list before anyone knows there is a film.", w: [5, 3, 2, 1, 0, 0], kpi: "Followers, list size, share rate" },
       { n: "02", h: "Rush week", when: "12 to 6 weeks out", goal: "Put the brand on campus in person.", w: [5, 3, 3, 4, 0, 2], kpi: "Students enrolled per campus" },
@@ -349,7 +349,7 @@ export const BUDGET = {
   n: "06",
   label: "The number",
   title: ["$600,000", "launches all fifty markets."],
-  body: ["Every size covers all fifty markets. The small is activations only. The large, which we recommend, adds a fifth marquee party, five more lobby parties, paid media and a content crew. The jumbo adds one more marquee party, eight more lobby parties and five extras we can include at little added cost."],
+  body: ["Every size covers all fifty markets. The small is activations only. The large, which we recommend, adds a fifth marquee party, five more lobby parties, paid social and creator marketing. The jumbo adds one more marquee party, eight more lobby parties and five extras we can include at little added cost."],
   sizes: [
     {
       key: "small", name: "Small", price: 350000, tag: "Activations only",
@@ -368,8 +368,8 @@ export const BUDGET = {
         { h: "Marquee parties", q: "5 at $50,000", amt: 250000, c: 0 },
         { h: "Lobby parties", q: "12 at $7,500", amt: 90000, c: 1 },
         { h: "Campus parties", q: "33 at $2,500", amt: 82500, c: 2 },
-        { h: "Paid media", q: "Connected TV and late-night TV", amt: 100000, c: 3 },
-        { h: "Content and creators", q: "Crews, comedians and creators", amt: 77500, c: 4 },
+        { h: "Paid social", q: "TikTok, Instagram, Snapchat and YouTube Shorts, targeted by campus", amt: 100000, c: 3 },
+        { h: "Creator marketing", q: "College creators and comedians, plus the content crew", amt: 77500, c: 4 },
       ],
       bonus: [] as string[],
     },
@@ -380,8 +380,8 @@ export const BUDGET = {
         { h: "Marquee parties", q: "6 at $50,000", amt: 300000, c: 0 },
         { h: "Lobby parties", q: "20 at $7,500", amt: 150000, c: 1 },
         { h: "Campus parties", q: "24 at $2,500", amt: 60000, c: 2 },
-        { h: "Paid media", q: "Connected TV and late-night TV", amt: 110000, c: 3 },
-        { h: "Content and creators", q: "Crews, comedians and creators", amt: 80000, c: 4 },
+        { h: "Paid social", q: "TikTok, Instagram, Snapchat and YouTube Shorts, targeted by campus", amt: 110000, c: 3 },
+        { h: "Creator marketing", q: "College creators and comedians, plus the content crew", amt: 80000, c: 4 },
       ],
       bonus: ["Yola live at five Improv clubs", "New ads cut from opening-weekend crowds", "Twelve-episode social series for AMC's channels", "First look at Laff Mobb's second film", "Live dashboard of every market's results"],
     },
