@@ -12,7 +12,7 @@ import Lenis from "lenis";
 import s from "./fkd.module.css";
 import {
   PASSWORD, NAV, GATE, HERO, FILM, CLIPS, clipSrc, clipPoster,  GAP, PULSE, AUD, IDEAS_HEAD, LEAD, IDEAS, IDEA_PHASES,
-  ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, V5, V6, DEAL, type Idea, type Clip,
+  ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, V6, DEAL, type Idea, type Clip,
 } from "./content";
 import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
 
@@ -25,12 +25,12 @@ const noopSub = () => () => {};
 const V = "/fkd-up/v4";
 const G = V6;
 
-const OPENERS: Record<string, { src: string; pos?: string }> = {
+const OPENERS: Record<string, { src: string; pos?: string; ai?: boolean }> = {
   film: { src: `${G}/o_2952.jpg`, pos: "50% 45%" },
   audience: { src: `${G}/o_1836.jpg`, pos: "40% 40%" },
   gap: { src: `${G}/flag.jpg`, pos: "55% 50%" },
-  ideas: { src: `${G}/o_3132.jpg`, pos: "45% 40%" },
-  rollout: { src: `${G}/o_3012.jpg`, pos: "28% 40%" },
+  ideas: { src: `${G}/o_3012.jpg`, pos: "28% 40%" },
+  rollout: { src: `${G}/ai_lobby.jpg`, pos: "50% 55%", ai: true },
   budget: { src: `${G}/o_1500.jpg`, pos: "52% 35%" },
   ask: { src: `${G}/o_3672.jpg`, pos: "48% 40%" },
 };
@@ -67,6 +67,7 @@ function Opener({ id, n, label, title, body }: { id: string; n: string; label: s
       <div className={s.opener} ref={ref}>
         <motion.img src={OPENERS[id].src} alt="" className={s.openerImg} style={reduce ? { objectPosition: OPENERS[id].pos } : { y, scale: sc, objectPosition: OPENERS[id].pos }} />
         <div className={s.openerShade} aria-hidden="true" />
+        {OPENERS[id].ai && <span className={s.tag}>AI example image</span>}
         <div className={s.openerIn}>
           <Reveal className={s.openerTag}>
             <b>{n}</b>
@@ -686,24 +687,27 @@ function Live() {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "-20% 0px" });
   return (
-    <div className={s.live} ref={ref}>
-      <video className={s.g} src={`${V5}/clip_stream.mp4`} poster={`${G}/clip_stream.jpg`} muted autoPlay loop playsInline preload="none" />
-      <div className={s.liveShade} aria-hidden="true" />
-      <div className={s.liveTop}>
-        <span className={s.livePill}>Live</span>
-        <span className={s.liveHandle}>{AUD.live.handle}</span>
-      </div>
-      <div className={s.liveNum}>
-        <b>
-          <Count to={2000000} on={seen} dur={3} />
+    <div className={s.reach} ref={ref}>
+      <div className={s.reachMain}>
+        <span className={s.mono}>{AUD.live.handle}, every month</span>
+        <b className={s.reachNum}>
+          <Count to={2000000} on={seen} dur={2.6} />
           <em>+</em>
         </b>
-        <span>{AUD.live.reachLabel}, {AUD.live.paid.toLowerCase()}</span>
+        <span className={s.reachSub}>{AUD.live.reachLabel}. {AUD.live.paid}.</span>
       </div>
-      <ul className={s.liveFacts}>
-        {AUD.comments.map((c) => (
-          <li key={c}>{c}</li>
-        ))}
+      <ul className={s.reachStats}>
+        {AUD.comments.map((c, i) => {
+          const sp = c.indexOf(" ");
+          return (
+            <Reveal key={c} delay={i * 0.05} y={10}>
+              <li>
+                <b>{c.slice(0, sp)}</b>
+                <span>{c.slice(sp + 1)}</span>
+              </li>
+            </Reveal>
+          );
+        })}
       </ul>
     </div>
   );
@@ -811,7 +815,7 @@ function Lead() {
       <button type="button" className={s.leadCard} onMouseEnter={() => setFilm(true)} onMouseLeave={() => setFilm(false)} onClick={() => setFilm((f) => !f)} aria-label="Show the scene from the film">
         <img src={LEAD.img} alt="" />
         <video className={s.g} src={`${V6}/loop_dolphin.mp4`} muted autoPlay loop playsInline preload="none" data-show={film ? "" : undefined} />
-        <span className={s.leadHint}>{film ? "From the film, 72:22" : "Hover for the scene"}</span>
+        <span className={s.leadHint}>From the film, 72:22</span>
       </button>
       <div className={s.leadTx}>
         <span className={s.mono}>{LEAD.kicker}</span>

@@ -57,6 +57,7 @@
 .progress { position: fixed; left: 0; top: 0; right: 0; height: 2px; background: var(--red); transform-origin: left; z-index: 70; }
 .topbar { position: fixed; left: 0; right: 0; top: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gut); pointer-events: none; mix-blend-mode: normal; }
 .topbar > * { pointer-events: auto; }
+.topbar::before { content: ""; position: absolute; inset: 0 0 -24px; background: linear-gradient(180deg, rgba(7,7,7,0.85), rgba(7,7,7,0)); z-index: -1; pointer-events: none; }
 .brand img { height: 22px; width: auto; }
 .topRight { display: flex; align-items: center; gap: 22px; }
 .topWarn { display: inline-flex; gap: 10px; align-items: baseline; text-decoration: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); transition: color 0.3s; }
@@ -664,3 +665,15 @@
   .opener { height: 76svh; min-height: 520px; }
   .objList { grid-template-columns: 1fr; }
 }
+
+/* audience reach */
+.reach { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: end; padding-top: 28px; border-top: 1px solid var(--line2); }
+.reachMain { display: grid; gap: 16px; }
+.reachNum { font-family: var(--display); font-size: clamp(3.6rem, 11vw, 11rem); line-height: 0.82; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; font-weight: 700; }
+.reachNum em { font-style: normal; color: var(--red); }
+.reachSub { font-size: clamp(16px, 1.4vw, 20px); color: var(--text2); }
+.reachStats { display: grid; border-top: 1px solid var(--line); }
+.reachStats li { display: grid; grid-template-columns: 7.5ch minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.reachStats b { font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.02em; color: var(--red); line-height: 1; }
+.reachStats span { font-size: 15px; color: var(--text2); }
+@media (max-width: 900px) { .reach { grid-template-columns: 1fr; } }

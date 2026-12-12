@@ -179,7 +179,7 @@ export const AUD = {
     "That is how the release spreads. By opening weekend, every market already has people in it who know the name.",
   ],
   live: { handle: "@fkdupuniversity", reach: "2,000,000+", reachLabel: "people reached a month", paid: "$0 paid media" },
-  comments: ["103K views in 24 hours", "11K shares", "98.7% never followed us", "12.3% share rate", "~100 campus ambassadors"],
+  comments: ["103K views on one clip in 24 hours", "11K shares of that clip", "98.7% of its viewers had never followed us", "12.3% share rate", "~100 campus ambassadors"],
   yola: [
     { v: "630K", label: "views in two weeks" },
     { v: "91%", label: "from non-followers" },
@@ -210,20 +210,20 @@ export const IDEAS_HEAD = {
   n: "04",
   label: "The party",
   title: ["The launch is a party.", "Every idea comes from a scene."],
-  body: ["FKD UP! is one night at one party, so the launch throws one. Thirteen ideas, each built on a scene from the film, take the party from campus to the AMC lobby on opening weekend. Open any idea for the scene it comes from, the plan and what it does for AMC."],
+  body: ["FKD UP! is one night at one party, so the launch throws one. Twelve ideas, each built on a scene from the film, take the party from campus to the AMC lobby on opening weekend. Open any idea for the scene it comes from, the plan and what it does for AMC."],
 };
 
 export const LEAD = {
   kicker: "The lead idea",
   title: "Me + Dolphin",
-  card: ["\u201cME + DOLPHIN\u201d", "An Anthropomorphic Film", "Inspired By Walter Dolphin", "& Dolphinland"],
-  from: "Near the end of the film, the diner plays the only video on Scotty's phone. Its title card announces a serious art film. It is a grown man and an inflatable dolphin.",
+  card: [] as string[],
+  from: "Near the end of the film, the diner plays the only video on Scotty's phone: a grown man going at an inflatable dolphin with total commitment.",
   what: [
-    "Six weeks out we release Me + Dolphin as if it were a real indie art film: a deadpan prestige trailer, a festival-style poster, a quote from a critic who has clearly seen something.",
-    "It plays before anyone knows FKD UP! exists. The internet tries to figure out what it is. At four weeks out, FKD UP University claims it, and the real trailer drops.",
+    "Six weeks out, the meme page posts the clip with no context. A guy, a pool floaty, a bedroom. It is impossible not to send to someone.",
+    "Students answer it with their own pool floaties. At four weeks out, FKD UP University reveals where it came from, and the trailer drops.",
   ],
-  amc: "A teaser that earns attention on its own, and a reveal that turns that attention into ticket intent.",
-  img: "/fkd-up/v4/st_dolphin_card.jpg",
+  amc: "The most shareable thirty seconds in the film, working as the teaser before anyone knows there is a movie.",
+  img: `${G}/dolphin.jpg`,
   img2: `${G}/dolphin.jpg`,
 };
 
@@ -250,18 +250,11 @@ export const IDEAS: Idea[] = [
     where: "Marquee and lobby party markets",
   },
   {
-    t: "Party in a box", phase: "Rush week", img: "/fkd-up/v6/idea_box.jpg?v=3", src: "ai",
+    t: "Party in a box", phase: "Rush week", img: "/fkd-up/v6/idea_box2.jpg", src: "ai",
     from: "Jenny's party business is the engine of the plot. She is hired to save Scotty's dead party.",
     what: "Everything the film's party needs, in one box: a gold unicorn horn you will not want to explain to your parents, lube, FKD UP! shot glasses and red cups, a cornhole set, an inflatable dolphin, a disposable camera for evidence, tequila, wristbands, a walk of shame kit, and a baggie marked used as directed. Ambassadors throw a real party with it, the disposable camera rolls get posted, and the best party in each market wins a private screening.",
     amc: "Thirty-three campuses throwing the film's party for it, with unboxing videos that sell the tone before anyone sees a trailer. Every party ends at an AMC.",
     where: "Campus party markets",
-  },
-  {
-    t: "Scotty's phone", phase: "Enroll", img: "/fkd-up/idea_9.jpg", src: "ai",
-    from: "A photo from Scotty's phone goes to every contact in it, and the replies pour in.",
-    what: "The text list is Scotty's phone. Subscribers get messages clearly meant for someone else, then the trailer, then their ticket link.",
-    amc: "A direct line to buyers that doesn't depend on an algorithm.",
-    where: "Text and email list",
   },
   {
     t: "One million viewers", phase: "Opening weekend", img: `${G}/stream.jpg`, src: "film",
@@ -306,7 +299,7 @@ export const IDEAS: Idea[] = [
     where: "Campus and lobby parties",
   },
   {
-    t: "Tastes like shrimp", phase: "Week two", img: `${G}/shrimp.jpg`, src: "film",
+    t: "Tastes like shrimp", phase: "Week two", img: `${G}/idea_shrimp.jpg`, src: "ai",
     from: "Ivan tastes what is left in the baggie. It tastes like shrimp. Scotty is no longer vegan.",
     what: "One weekend of shrimp-seasoned popcorn at AMC concessions, announced by the meme page with the clip. Nobody who has seen the film will order it without laughing.",
     amc: "Concession revenue on a joke that only works after people have seen the film, which is the reason to come back with friends.",
@@ -326,7 +319,7 @@ export const ROLLOUT = {
   tiers: [
     { tag: "Tier 1", h: "Marquee parties", b: "A public party in the city, filmed for every other market's ads.", list: ["Party build and permits", "Content crew and edit", "Improv comedians and DJs", "Local paid social"], price: 50000, img: "/fkd-up/ai_street.jpg" },
     { tag: "Tier 2", h: "Lobby parties", b: "The AMC lobby becomes the party on opening night.", list: ["DJ, lights and lobby dressing", "FKD UP! confession booth", "Local comedian host", "Street team on opening weekend"], price: 7500, img: `${G}/ai_lobby.jpg` },
-    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Gold horn, lube, shot glasses and cups", "Cornhole set and disposable cameras", "Step-and-repeat backdrop", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/v6/idea_box.jpg?v=3" },
+    { tag: "Tier 3", h: "Campus parties", b: "A party in a box, thrown by student ambassadors.", list: ["Gold horn, lube, shot glasses and cups", "Cornhole set and disposable cameras", "Step-and-repeat backdrop", "Ambassador kit and shipping"], price: 2500, img: "/fkd-up/v6/idea_box2.jpg" },
   ],
   marquee: ["Los Angeles", "New York", "Chicago", "Houston"],
   mapNote: "The full fifty-market list is matched to AMC locations once we're working together.",
