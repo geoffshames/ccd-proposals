@@ -11,9 +11,9 @@ export const V6 = "/fkd-up/v6";
 const G = "/fkd-up/v6";
 
 export const NAV = [
+  { id: "gap", label: "The Market" },
   { id: "film", label: "The Film" },
   { id: "audience", label: "The Audience" },
-  { id: "gap", label: "The Market" },
   { id: "ideas", label: "The Party" },
   { id: "rollout", label: "The Rollout" },
   { id: "budget", label: "The Number" },
@@ -54,12 +54,11 @@ export const HERO = {
 /* ---------- 01 the film ---------- */
 
 export const FILM = {
-  n: "01",
+  n: "02",
   label: "The film",
   title: ["Nine scenes.", "Sound on."],
   body: [
-    "One night, one party, five versions of what happened. Avery plans to propose to Molly at a party thrown by Scotty, a game mogul's son with a mansion, a crooked moral compass and a thing for a place called Dolphinland. By 2 a.m. everyone is in a diner arguing about whose fault it was.",
-    "Every clip below is cut from the finished picture, ranked by what a college crowd quotes on the way out. Nothing is left to shoot, fix or finance.",
+    "One night, one party, five versions of what happened, argued over in a diner at 2 a.m. These are the scenes a college crowd will be quoting on the way out, cut from the finished picture.",
   ],
 };
 
@@ -69,7 +68,7 @@ export const CLIPS: Clip[] = [
   { k: "dolphin", title: "Me + Dolphin", at: "72:01", dur: "0:56", line: "The only video on Scotty's phone plays to the whole diner. A grown man, an inflatable dolphin, total commitment.", warn: 8, still: `${G}/dolphin.jpg` },
   { k: "stream", title: "One million viewers", at: "54:52", dur: "0:52", line: "Jenny livestreams the bathroom after the laxatives kick in. The counter hits a million.", still: `${G}/stream.jpg` },
   { k: "flag", title: "The revolution", at: "34:44", dur: "0:44", line: "Naked, draped in the flag, telling the party to let his body guide them.", warn: 7, still: `${G}/flag.jpg` },
-  { k: "goblin", title: "The goblin", at: "13:26", dur: "0:46", line: "Avery's video game goblin climbs out of his chest to stage an intervention.", warn: 5, still: `${G}/goblin.jpg` },
+  { k: "goblin", title: "The goblin", at: "13:26", dur: "0:46", line: "Avery's video game goblin climbs out of his junk to stage an intervention.", warn: 5, still: `${G}/goblin.jpg` },
   { k: "dickpic", title: "Sent to everyone", at: "39:23", dur: "0:38", line: "One photo, every contact in Scotty's phone, and a proposal for a literal measuring contest.", still: `${G}/chat.jpg` },
   { k: "shrimp", title: "Tastes like shrimp", at: "33:00", dur: "0:34", line: "Ivan wants his weed back. The baggie got used for something else. He tastes it anyway.", warn: 4, still: `${G}/shrimp.jpg` },
   { k: "duet", title: "The duet", at: "26:07", dur: "0:36", line: "Big Rob and Morgan break into song at the party. The lyrics do not hold back.", warn: 2, still: `${G}/duet.jpg` },
@@ -109,7 +108,7 @@ export const CONTAINS = {
 /* ---------- 02 the gap ---------- */
 
 export const GAP = {
-  n: "03",
+  n: "01",
   label: "The market",
   title: ["Hard-R comedy was the best return in Hollywood.", "Then the studios stopped making it."],
   body: [
@@ -172,7 +171,7 @@ export const PULSE = {
 /* ---------- 04 the audience ---------- */
 
 export const AUD = {
-  n: "02",
+  n: "03",
   label: "The audience",
   title: ["We built the crowd first.", "They don't know there's a movie yet."],
   body: [
@@ -238,8 +237,8 @@ export const IDEAS: Idea[] = [
   },
   {
     t: "Talk to your goblin", phase: "Enroll", img: `${G}/goblin_real.jpg`, src: "film",
-    from: "Avery's video game goblin bursts out of his chest in a bathroom and tells him his life is a fantasy.",
-    what: "A face filter built from the film's own goblin. It climbs out of your chest and roasts whatever you just told it. Seeded through the meme page and the campus ambassadors.",
+    from: "In a bathroom, Avery's video game goblin bursts out of his junk and tells him his life is a fantasy.",
+    what: "A filter built from the film's own goblin. It pops out of your pants and roasts whatever you just told it. Seeded through the meme page and the campus ambassadors.",
     amc: "The film's character in millions of feeds months before release, made by the audience itself.",
     where: "Online and every campus",
   },

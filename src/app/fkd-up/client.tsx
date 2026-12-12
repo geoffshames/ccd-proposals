@@ -11,7 +11,7 @@ import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useRed
 import Lenis from "lenis";
 import s from "./fkd.module.css";
 import {
-  PASSWORD, NAV, GATE, HERO, FILM, CLIPS, clipSrc, clipPoster, CREDITS, CONTAINS, GAP, PULSE, AUD, IDEAS_HEAD, LEAD, IDEAS, IDEA_PHASES,
+  PASSWORD, NAV, GATE, HERO, FILM, CLIPS, clipSrc, clipPoster,  GAP, PULSE, AUD, IDEAS_HEAD, LEAD, IDEAS, IDEA_PHASES,
   ROLLOUT, BUDGET, ASK, NEXT, FOOT, TEAM, WHY, COMEDY_SHARE, COMEDY_TOP, COMPS, GROWTH, MARQUEE_DEMO, V5, V6, DEAL, type Idea, type Clip,
 } from "./content";
 import { US_NATION, US_STATES, CITY_XY } from "@/lib/senbla/usmap";
@@ -24,8 +24,6 @@ const usd = (n: number) => `$${fmt(n)}`;
 const noopSub = () => () => {};
 const V = "/fkd-up/v4";
 const G = V6;
-const WARN_TOTAL = CONTAINS.list.length;
-const WARN_ON_SCREEN = CLIPS.filter((c) => c.warn !== undefined).length;
 
 const OPENERS: Record<string, { src: string; pos?: string }> = {
   film: { src: `${G}/o_2952.jpg`, pos: "50% 45%" },
@@ -156,7 +154,6 @@ function useActive() {
 }
 
 function TopBar({ active }: { active: string }) {
-  const { seen } = useWatch();
   const idx = NAV.findIndex((n) => n.id === active);
   return (
     <>
@@ -165,12 +162,7 @@ function TopBar({ active }: { active: string }) {
           <img src="/brand/CC-LOGO-2024-WHITE.png" alt="Crowd Control" />
         </a>
         <div className={s.topRight}>
-          <a href="#warning" className={s.topWarn} data-on={seen.size > 0 ? "" : undefined}>
-            <span>Warnings verified</span>
-            <b>
-              {seen.size} of {WARN_TOTAL}
-            </b>
-          </a>
+
           <span className={s.topChap} aria-hidden="true">
             {idx >= 0 ? `${NAV[idx].label}` : "FKD UP!"}
           </span>
@@ -264,58 +256,6 @@ function Deal() {
   );
 }
 
-/* ------------------------------------------------------------------ the warning card */
-
-function WarningCard() {
-  const { seen, play } = useWatch();
-  const byWarn = new Map(CLIPS.filter((c) => c.warn !== undefined).map((c) => [c.warn as number, c]));
-  const doneOnScreen = [...seen].filter((w) => byWarn.has(w)).length;
-  return (
-    <section className={s.warnSec} id="warning">
-      <div className={s.warnIn}>
-        <Reveal className={s.warnHead}>
-          <span className={s.mono}>{CONTAINS.note}</span>
-          <h2>
-            Warning. <em>{CONTAINS.head}:</em>
-          </h2>
-        </Reveal>
-        <ol className={s.warnList}>
-          {CONTAINS.list.map((x, i) => {
-            const c = byWarn.get(i);
-            const ok = seen.has(i);
-            return (
-              <Reveal key={x} delay={i * 0.05} y={10}>
-                <li data-ok={ok ? "" : undefined} data-has={c ? "" : undefined}>
-                  <span className={s.warnBox} aria-hidden="true">
-                    {ok ? <i /> : null}
-                  </span>
-                  <span className={s.warnTx}>{x}</span>
-                  {c ? (
-                    <button type="button" className={s.warnPlay} onClick={() => play(c)}>
-                      {ok ? `Verified at ${c.at}` : `Verify, ${c.at}`}
-                    </button>
-                  ) : (
-                    <span className={s.warnTheater}>In theaters</span>
-                  )}
-                </li>
-              </Reveal>
-            );
-          })}
-        </ol>
-        <p className={s.warnFoot}>
-          {doneOnScreen >= WARN_ON_SCREEN ? (
-            <b>{CONTAINS.done}</b>
-          ) : (
-            <>
-              The film opens on this card, read out line by line. <b>{WARN_ON_SCREEN} of the {WARN_TOTAL}</b> are on this page. Press verify to watch the scene with sound.
-            </>
-          )}
-        </p>
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ the lens */
 
 function Lens() {
@@ -335,7 +275,7 @@ function Lens() {
           <video src={`${V6}/loop_horn.mp4`} poster={`${G}/horn.jpg`} autoPlay muted loop playsInline preload="auto" />
         </motion.div>
         <motion.div className={s.lensTop} style={reduce ? undefined : { opacity: tOp }}>
-          <span className={s.mono}>Line two of the warning card</span>
+          <span className={s.mono}>From the film&apos;s opening warning card</span>
           <p>Sexual situations that include unicorn-ing.</p>
         </motion.div>
         <motion.div className={s.lensLow} style={reduce ? undefined : { opacity: bOp }}>
@@ -354,7 +294,7 @@ function Lens() {
 /* ------------------------------------------------------------------ 01 the film */
 
 function Headliner({ c, rank }: { c: Clip; rank: number }) {
-  const { play, seen } = useWatch();
+  const { play } = useWatch();
   const v = useRef<HTMLVideoElement>(null);
   const [hov, setHov] = useState(false);
   return (
@@ -382,7 +322,6 @@ function Headliner({ c, rank }: { c: Clip; rank: number }) {
           <span>{c.line}</span>
           <small>
             From the film at {c.at}, {c.dur}
-            {c.warn !== undefined && seen.has(c.warn) ? ", verified" : ""}
           </small>
         </span>
         <span className={s.hlPlay} aria-hidden="true">
@@ -394,7 +333,7 @@ function Headliner({ c, rank }: { c: Clip; rank: number }) {
 }
 
 function Ranked() {
-  const { play, seen } = useWatch();
+  const { play } = useWatch();
   const [hov, setHov] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0);
@@ -424,7 +363,7 @@ function Ranked() {
               <span className={s.rankLine}>{c.line}</span>
               <span className={s.rankAt}>
                 {c.at}
-                <small>{c.warn !== undefined ? (seen.has(c.warn) ? "Verified" : "On the warning card") : c.dur}</small>
+                <small>{c.dur}</small>
               </span>
             </button>
           </li>
@@ -469,19 +408,6 @@ function Player({ c, onClose }: { c: Clip | null; onClose: () => void }) {
   );
 }
 
-function Credits() {
-  return (
-    <div className={s.credits}>
-      {CREDITS.map((x, i) => (
-        <Reveal key={x.k} delay={i * 0.03} className={s.credRow}>
-          <span>{x.k}</span>
-          <b>{x.v}</b>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
 function Film() {
   return (
     <section className={s.chapter} id="film">
@@ -504,7 +430,6 @@ function Film() {
           <span className={s.monoDim}>Hover to preview. Click for sound.</span>
         </div>
         <Ranked />
-        <Credits />
       </div>
     </section>
   );
@@ -720,30 +645,11 @@ function Gap() {
         </div>
         <div className={s.pulseBlock}>
           <div className={s.subRow}>
-            <span className={s.mono}>The audience is asking for it</span>
+            <span className={s.mono}>Three objections, answered</span>
             <span className={s.monoDim}>{PULSE.stats.map((x) => `${x.v} ${x.label}`).join(", ")}</span>
           </div>
-          <div className={s.pulseGrid}>
-            <Reveal className={s.themes}>
-              <span className={s.chartLabel}>Why people say studio comedies disappeared</span>
-              <ul>
-                {PULSE.themes.map((t, i) => (
-                  <li key={t.t} data-k={t.k}>
-                    <div className={s.themeTop}>
-                      <b>{t.t}</b>
-                      <span>{t.share.toFixed(1)}%</span>
-                    </div>
-                    <small>{t.d}</small>
-                    <i>
-                      <motion.b initial={{ scaleX: 0 }} whileInView={{ scaleX: t.share / PULSE.themes[0].share }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease: EASE }} />
-                    </i>
-                  </li>
-                ))}
-              </ul>
-              <p className={s.chartSrc}>{PULSE.themesNote}</p>
-            </Reveal>
+          <div>
             <div className={s.objList}>
-              <span className={s.chartLabel}>Three objections, answered</span>
               {PULSE.answers.map((a, i) => (
                 <Reveal key={a.them} y={14} delay={i * 0.06} className={s.objItem}>
                   <p className={s.objQ}>&ldquo;{a.them}&rdquo;</p>
@@ -1381,10 +1287,9 @@ export default function FkdUpClient() {
         <TopBar active={active} />
         <Hero open={open} />
         <Deal />
-        <WarningCard />
+        <Gap />
         <Film />
         <Audience />
-        <Gap />
         <Ideas />
         <Rollout />
         <Budget />
