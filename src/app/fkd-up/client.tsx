@@ -265,7 +265,7 @@ function Lens() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const r = useTransform(scrollYProgress, [0.04, 0.6], [16, 92]);
   const clip = useTransform(r, (v) => `circle(${v}% at 50% 50%)`);
-  const tOp = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const tOp = useTransform(scrollYProgress, [0, 0.3, 0.45], [1, 1, 0]);
   const bOp = useTransform(scrollYProgress, [0.6, 0.8], [0, 1]);
   const horn = CLIPS[0];
   return (

@@ -152,7 +152,7 @@
 .openerTag b { font-weight: 400; color: var(--red); }
 .openerTitle { font-family: var(--display); font-size: clamp(2.5rem, 6.2vw, 6.6rem); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; max-width: 17ch; }
 .openerTitle span, .openerTitle em { display: block; }
-.openerTitle em { font-style: normal; color: rgba(244,244,242,0.42); }
+.openerTitle em { font-style: normal; color: var(--red); }
 .lede { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 88px); padding: clamp(36px, 6vh, 64px) 0 clamp(56px, 8vh, 96px); }
 .lede p { font-size: clamp(16.5px, 1.25vw, 19px); line-height: 1.68; color: var(--text2); }
 .lede p:first-child { color: var(--paper); }
@@ -162,8 +162,8 @@
 .lensStick { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ink); }
 .lensMedia { position: absolute; inset: 0; clip-path: circle(16% at 50% 50%); will-change: clip-path; }
 .lensMedia video { width: 100%; height: 100%; object-fit: cover; }
-.lensTop { position: absolute; left: 0; right: 0; top: clamp(90px, 13vh, 140px); text-align: center; padding: 0 var(--gut); }
-.lensTop p { font-family: var(--display); font-size: clamp(1.6rem, 3.6vw, 3.4rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; margin-top: 14px; }
+.lensTop { z-index: 2; position: absolute; left: 0; right: 0; top: clamp(90px, 13vh, 140px); text-align: center; padding: 0 var(--gut); }
+.lensTop p { text-shadow: 0 2px 24px rgba(0,0,0,0.75); color: var(--paper); font-family: var(--display); font-size: clamp(1.6rem, 3.6vw, 3.4rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; margin-top: 14px; }
 .lensLow { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--gut) clamp(40px, 7vh, 80px); max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto; background: linear-gradient(0deg, rgba(0,0,0,0.7), transparent); }
 .lensLow h3 { font-family: var(--display); font-size: clamp(2.8rem, 8vw, 8rem); line-height: 0.85; letter-spacing: -0.05em; text-transform: uppercase; margin: 10px 0 24px; }
 .page .btnPlay { display: inline-flex; align-items: center; gap: 14px; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }

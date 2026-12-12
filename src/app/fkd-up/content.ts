@@ -173,7 +173,7 @@ export const PULSE = {
 export const AUD = {
   n: "03",
   label: "The audience",
-  title: ["We built the crowd first.", "They don't know there's a movie yet."],
+  title: ["We're building the crowd first.", "They don't know there's a movie yet."],
   body: [
     "FKD UP University is a college party meme page: clips students send in, campus chaos, and Dope As Yola as the Dean. It launched in July 2026 with no paid media. One clip in September reached 103,000 views and 11,000 shares in a day, and 98.7% of the people who saw it had never followed the account.",
     "That is how the release spreads. By opening weekend, every market already has people in it who know the name.",
