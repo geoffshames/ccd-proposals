@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Lenis from "lenis";
 import type { Copy, SceneId } from "@/lib/sowo-debut/copy";
 import { CHANNELS, DEBUT_WEEK, KPI, KR_DEFAULT, MAX, PRESETS, WEEK_SHARE, allIn, forecast, spend, status, type Mix, type PresetId } from "@/lib/sowo-debut/data";
 import s from "./debut.module.css";
@@ -9,7 +10,6 @@ const VID = (k: string) => `/videos/sowo-debut/${k}.mp4`;
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 const short = (n: number) => (n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0) + "M" : n >= 1e5 ? Math.round(n / 1e3) + "K" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(Math.round(n)));
 const SCENES: SceneId[] = ["hero", "reply", "cities", "six", "cues", "loadin", "desk", "next", "us", "close"];
-const SET: Record<SceneId, string> = { hero: "base", reply: "ghost", cities: "cities", six: "six", cues: "rig", loadin: "loadin", desk: "desk", next: "arena", us: "base", close: "curtain" };
 
 /* ---------- stage: one fixed theatre behind the whole page ---------- */
 
@@ -18,136 +18,205 @@ const CX = [553, 877, 1191, 1509, 1838, 2161];
 
 function SixSet({ lit }: { lit: number }) {
   return (
-    <svg className={s.fill} viewBox="0 0 2688 1520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <filter id="soft" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="26" /></filter>
-        {CX.map((x, i) => (
-          <mask key={x} id={`cone${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="2688" height="1520">
-            <path d={`M${x - 24} 120 L${x + 24} 120 L${x + 205} 1080 L${x + 170} 1330 L${x - 170} 1330 L${x - 205} 1080 Z`} fill="#fff" filter="url(#soft)" />
-          </mask>
-        ))}
-      </defs>
-      <g className={s.pan} style={{ "--tx": `${1344 - CX[lit]}px` } as CSSProperties}>
-        <image href={IMG("six")} width="2688" height="1520" className={s.sixDim} />
-        {CX.map((x, i) => <image key={x} href={IMG("six")} width="2688" height="1520" mask={`url(#cone${i})`} className={s.sixLit} style={{ opacity: lit === i ? 1 : 0 }} />)}
-      </g>
-    </svg>
+    <div className={`${s.frame} ${s.pan}`} style={{ "--tx": `${((1344 - CX[lit]) / 2688) * 100}%` } as CSSProperties}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={s.whole} src={IMG("six-dim")} alt="" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {CX.map((x, i) => <img key={x} className={s.lit} src={IMG(`lit${i}`)} alt="" style={{ left: `${((x - 300) / 2688) * 100}%`, opacity: lit === i ? 1 : 0 }} />)}
+    </div>
   );
 }
 
-function Beams({ week, tall }: { week: number; tall?: boolean }) {
-  const g = tall ? { w: 1520, h: 2688, x0: 270, x1: 1250, y: 594, f0: 190, f1: 1330, fy: 1690, r: 62 } : { w: 2688, h: 1520, x0: 480, x1: 2205, y: 290, f0: 330, f1: 2358, fy: 1128, r: 92 };
+const RIG = {
+  wide: { w: 2688, h: 1520, x0: 480, x1: 2205, y: 290, f0: 330, f1: 2358, fy: 1128, r: 92 },
+  tall: { w: 1520, h: 2688, x0: 270, x1: 1250, y: 594, f0: 190, f1: 1330, fy: 1690, r: 62 },
+};
+function Beams({ week, kind }: { week: number; kind: "wide" | "tall" }) {
+  const g = RIG[kind], H = (g.fy - g.y) / 0.93, W = (g.r / 130) * 400;
   return (
-    <svg className={`${s.fill} ${tall ? s.tall : s.wide}`} viewBox={`0 0 ${g.w} ${g.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        {["w", "r"].map((k) => (
-          <linearGradient key={k} id={`b${k}${tall ? 1 : 0}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={k === "r" ? "#ff4a4a" : "#fff"} stopOpacity=".95" /><stop offset=".5" stopColor={k === "r" ? "#fd3737" : "#fff"} stopOpacity=".38" /><stop offset="1" stopColor={k === "r" ? "#fd3737" : "#fff"} stopOpacity=".12" />
-          </linearGradient>
-        ))}
-        <filter id={`bl${tall ? 1 : 0}`} x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="7" /></filter>
-      </defs>
+    <div className={`${s.frame} ${kind === "tall" ? s.tall : s.wide}`}>
       {WEEK_SHARE.map((_, i) => {
-        const x = g.x0 + ((g.x1 - g.x0) * i) / 10, f = g.f0 + ((g.f1 - g.f0) * i) / 10, on = i === week, k = on ? "r" : "w";
+        const x = g.x0 + ((g.x1 - g.x0) * i) / 10, f = g.f0 + ((g.f1 - g.f0) * i) / 10;
+        const box: CSSProperties = { left: `${((x - W / 2) / g.w) * 100}%`, top: `${(g.y / g.h) * 100}%`, width: `${(W / g.w) * 100}%`, height: `${(H / g.h) * 100}%`, transform: `skewX(${(Math.atan((f - x) / (g.fy - g.y)) * 180) / Math.PI}deg)` };
         return (
-          <g key={i} className={s.beam} style={{ opacity: on ? 1 : i < week ? 0.42 : 0.13 }}>
-            <path d={`M${x - 7} ${g.y + 22} L${x + 7} ${g.y + 22} L${f + g.r} ${g.fy} L${f - g.r} ${g.fy} Z`} fill={`url(#b${k}${tall ? 1 : 0})`} filter={`url(#bl${tall ? 1 : 0})`} />
-            <ellipse cx={f} cy={g.fy} rx={g.r} ry={g.r * 0.13} fill={on ? "#fd3737" : "#fff"} opacity=".85" filter={`url(#bl${tall ? 1 : 0})`} />
-            <rect x={x - 13} y={g.y - 8} width="26" height="34" rx="4" fill="#161616" stroke="#4a4a4a" strokeWidth="2" />
-          </g>
+          <div key={i}>
+            <div className={s.beam} style={box}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={IMG("beam-w")} alt="" style={{ opacity: i === week ? 0 : i < week ? 0.45 : 0.13 }} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={IMG("beam-r")} alt="" style={{ opacity: i === week ? 1 : 0 }} />
+            </div>
+            <i className={s.lamp} style={{ left: `${(x / g.w) * 100}%`, top: `${((g.y - 6) / g.h) * 100}%` }} />
+          </div>
         );
       })}
-    </svg>
+    </div>
   );
 }
 
-function Pic({ k, eager }: { k: string; eager?: boolean }) {
+function Pic({ k }: { k: string }) {
   return (
     <picture>
       <source media="(orientation: portrait)" srcSet={IMG(`${k}-m`)} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.fill} src={IMG(k)} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+      <img className={s.fill} src={IMG(k)} alt="" decoding="async" />
     </picture>
   );
 }
 
-function Stage({ scene, lit, week, city }: { scene: SceneId; lit: number; week: number; city: "kr" | "jp" }) {
-  const [seen, setSeen] = useState<Set<string>>(() => new Set(["base", "curtain"]));
-  const [film, setFilm] = useState<"wait" | "play" | "done">("wait");
+function Film() {
   const [tall, setTall] = useState<boolean | null>(null);
-  const idx = SCENES.indexOf(scene);
-  useEffect(() => {
-    setSeen((p) => { const n = new Set(p); [idx - 1, idx, idx + 1].forEach((i) => SCENES[i] && n.add(SET[SCENES[i]])); return n.size === p.size ? p : n; });
-  }, [idx]);
-  useEffect(() => {
-    setTall(window.matchMedia("(orientation: portrait)").matches);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setFilm("done");
-  }, []);
+  const [off, setOff] = useState(false);
   const vid = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    if (tall === null || film !== "wait") return;
+    const id = requestAnimationFrame(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setOff(true);
+      else setTall(window.matchMedia("(orientation: portrait)").matches);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+  useEffect(() => {
     const v = vid.current;
-    if (!v) return;
+    if (tall === null || !v) return;
     v.muted = true;
-    v.play().then(() => setFilm("play")).catch(() => setFilm("done"));
-    const t = setTimeout(() => setFilm((f) => (f === "wait" ? "done" : f)), 5000);
+    v.play().catch(() => setOff(true));
+    const t = setTimeout(() => { if (v.currentTime < 0.1) setOff(true); }, 5000);
     return () => clearTimeout(t);
-  }, [tall, film]);
-  const cur = SET[scene];
-  const lay = (k: string, el: ReactNode) => seen.has(k) && <div key={k} className={s.layer} data-on={cur === k ? "" : undefined}>{el}</div>;
+  }, [tall]);
+  /* The last second of film melts into the still, so there is no cut at the end. */
   return (
-    <div className={s.stage} aria-hidden="true">
-      {lay("base", <><Pic k="base" eager />
-        {film !== "done" && <div className={s.film} data-off={scene !== "hero" ? "" : undefined}><Pic k="curtain" eager />{tall !== null && <video ref={vid} className={s.fill} src={VID(tall ? "hero-m" : "hero")} muted playsInline preload="auto" onEnded={() => setFilm("done")} />}</div>}</>)}
-      {lay("ghost", <Pic k="ghost" />)}
-      {lay("cities", <><Pic k="cities" /><div className={s.cityDim} data-c={city} /></>)}
-      {lay("six", <SixSet lit={lit} />)}
-      {lay("rig", <><Pic k="rig" /><Beams week={week} /><Beams week={week} tall /></>)}
-      {lay("loadin", <Pic k="loadin" />)}
-      {lay("desk", <Pic k="desk" />)}
-      {lay("arena", <Pic k="arena" />)}
-      {lay("curtain", <Pic k="curtain" />)}
-      <div className={s.house} />
+    <div className={s.film} data-off={off ? "" : undefined}>
+      <Pic k="curtain" />
+      {tall !== null && <video ref={vid} className={s.fill} src={VID(tall ? "hero-m" : "hero")} muted playsInline preload="auto" onTimeUpdate={(e) => { if (e.currentTarget.currentTime > 5) setOff(true); }} onEnded={() => setOff(true)} />}
     </div>
   );
+}
+
+function Stage({ lit, week, city }: { lit: number; week: number; city: "kr" | "jp" }) {
+  /* The opening set loads first; the rest follow once the page is up, so nothing decodes mid-scroll. */
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    const go = () => setAll(true);
+    if (document.readyState === "complete") { const t = setTimeout(go, 200); return () => clearTimeout(t); }
+    window.addEventListener("load", go, { once: true });
+    const t = setTimeout(go, 3500);
+    return () => { window.removeEventListener("load", go); clearTimeout(t); };
+  }, []);
+  const set: Record<SceneId, ReactNode> = {
+    hero: <><Pic k="base" /><Film /></>,
+    reply: <Pic k="ghost" />,
+    cities: <><Pic k="cities" /><div className={s.cityDim} data-c={city} /></>,
+    six: <SixSet lit={lit} />,
+    cues: <><Pic k="rig" /><Beams week={week} kind="wide" /><Beams week={week} kind="tall" /></>,
+    loadin: <Pic k="loadin" />, desk: <Pic k="desk" />, next: <Pic k="arena" />, us: <Pic k="base" />, close: <Pic k="curtain" />,
+  };
+  return (
+    <div className={s.stage} aria-hidden="true">
+      {SCENES.map((id, i) => <div key={id} data-layer={id} className={s.layer}>{(all || i < 2) && set[id]}<div className={s.shade} data-k={id} /></div>)}
+      <div data-house className={s.house} />
+    </div>
+  );
+}
+
+/* ---------- motion: everything below is a pure function of scroll position ---------- */
+
+const HOLD: Partial<Record<SceneId, number>> = { hero: 1.5, cities: 1.8, six: 1.8, cues: 1.8 };
+/* How dark a set gets while its text is read. Interactive sets stay lit so you can see what you change. */
+const READ: Partial<Record<SceneId, number>> = { cities: 0.2, six: 0.12, cues: 0.12, next: 0.45, close: 0.7 };
+const DIM: Partial<Record<SceneId, number>> = { us: 0.66 };
+const ease = (x: number) => { const t = x < 0 ? 0 : x > 1 ? 1 : x; return t * t * (3 - 2 * t); };
+
+function useTheatre(root: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const q = <T extends HTMLElement>(x: string) => el.querySelector<T>(x)!;
+    const secs = SCENES.map((id) => document.getElementById(id)!);
+    const inner = secs.map((x) => x.firstElementChild as HTMLElement);
+    const layers = SCENES.map((id) => q(`[data-layer="${id}"]`));
+    const house = q("[data-house]"), bar = q("[data-bar]"), probe = q("[data-probe]");
+    el.dataset.live = "";
+    let v = 1, max = 1, now = -1, tops: number[] = [], hs: number[] = [];
+    const last = SCENES.length - 1;
+    const put = (n: HTMLElement, o: number) => { const t = o < 0.002 ? "0" : o > 0.998 ? "1" : o.toFixed(3); if (n.style.opacity !== t) n.style.opacity = t; };
+
+    const draw = () => {
+      const y = window.scrollY;
+      const mix = SCENES.map((_, i) => (i ? ease((y - (tops[i] - 1.1 * v)) / (1.05 * v)) : 1));
+      let full = 0;
+      mix.forEach((m, i) => { if (m >= 1) full = i; });
+      let dim = 0, cur = 0;
+      SCENES.forEach((id, i) => {
+        const inn = i ? ease((y - (tops[i] - 0.56 * v)) / (0.54 * v)) : 1;
+        const out = i < last ? 1 - ease((y - (tops[i + 1] - 1.16 * v)) / (0.56 * v)) : 1;
+        put(inner[i], inn * out);
+        const pe = inn * out > 0.35 ? "" : "none";
+        if (inner[i].style.pointerEvents !== pe) inner[i].style.pointerEvents = pe;
+        /* Next layer is kept warm just before it is needed; covered layers are dropped. */
+        const vis = i >= full && i <= full + 2 ? "visible" : "hidden";
+        if (layers[i].style.visibility !== vis) layers[i].style.visibility = vis;
+        put(layers[i], mix[i]);
+        const base = DIM[id] ?? 0, over = hs[i] - v;
+        const d = over > 0.12 * v ? base + ((READ[id] ?? 0.86) - base) * ease((y - tops[i] - 0.04 * v) / Math.min(0.6 * v, Math.max(over, 0.25 * v))) : base;
+        dim += (d - dim) * mix[i];
+        if (y > tops[i] - 0.45 * v) cur = i;
+      });
+      put(house, dim);
+      bar.style.transform = `scaleX(${Math.min(1, y / max)})`;
+      if (cur !== now) { now = cur; window.dispatchEvent(new CustomEvent("scene", { detail: SCENES[cur] })); }
+    };
+
+    const measure = () => {
+      v = probe.offsetHeight;
+      hs = inner.map((n) => n.offsetHeight);
+      secs.forEach((x, i) => { x.style.height = `${hs[i] + (i < last ? (HOLD[SCENES[i]] ?? 1.45) * v : 0)}px`; inner[i].style.top = `${Math.min(0, v - hs[i])}px`; });
+      tops = secs.map((x) => x.getBoundingClientRect().top + window.scrollY);
+      max = Math.max(1, document.documentElement.scrollHeight - v);
+      draw();
+    };
+    measure();
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && document.getElementById(id)) window.scrollTo(0, tops[SCENES.indexOf(id as SceneId)] ?? 0);
+
+    const ro = new ResizeObserver(measure);
+    inner.forEach((n) => ro.observe(n));
+    ro.observe(probe);
+    let raf = 0;
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    /* Wheel steps are smoothed on desktop. Touch keeps its own native momentum. */
+    let lenis: Lenis | null = null, loop = 0;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true });
+      const tick = (t: number) => { lenis!.raf(t); loop = requestAnimationFrame(tick); };
+      loop = requestAnimationFrame(tick);
+    }
+    const lock = (e: Event) => { if ((e as CustomEvent).detail) lenis?.stop(); else lenis?.start(); };
+    window.addEventListener("menu", lock);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(loop); lenis?.destroy(); window.removeEventListener("scroll", onScroll); window.removeEventListener("menu", lock); };
+  }, [root]);
+}
+
+function Scene({ id, className = "", children }: { id: SceneId; className?: string; children: ReactNode }) {
+  return <section id={id} className={s.scene}><div className={`${s.inner} ${className}`}>{children}</div></section>;
 }
 
 /* ---------- page ---------- */
 
 export default function SowoDebut({ c }: { c: Copy }) {
-  const [scene, setScene] = useState<SceneId>("hero");
   const [lit, setLit] = useState(3);
   const [week, setWeek] = useState(DEBUT_WEEK);
   const [city, setCity] = useState<"kr" | "jp">("kr");
   const [mix, setMix] = useState<Mix>(PRESETS[1].mix);
   const [kr, setKr] = useState(KR_DEFAULT);
   const root = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    let raf = 0;
-    const run = () => {
-      raf = 0;
-      const vh = window.innerHeight, h = document.documentElement;
-      let now: SceneId = "hero", top = 0;
-      for (const id of SCENES) { const r = document.getElementById(id)?.getBoundingClientRect(); if (r && r.top < vh * 0.5) { now = id; top = r.top; } }
-      setScene(now);
-      /* The set is bright as a scene opens, then dims so the detail below it reads clearly. */
-      const past = Math.max(0, Math.min(1, (-top - vh * 0.06) / (vh * 0.4)));
-      root.current?.style.setProperty("--house", String(past * 0.72));
-      if (bar.current) bar.current.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - vh)})`;
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
-    run();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
-  }, []);
-
+  useTheatre(root);
   return (
-    <div className={s.page} lang={c.locale} ref={root} data-scene={scene}>
-      <Stage scene={scene} lit={lit} week={week} city={city} />
-      <Nav c={c} scene={scene} bar={bar} />
+    <div className={s.page} lang={c.locale} ref={root}>
+      <i data-probe className={s.probe} aria-hidden="true" />
+      <Stage lit={lit} week={week} city={city} />
+      <Nav c={c} />
       <main>
         <Hero c={c} />
         <Reply c={c} />
@@ -160,12 +229,17 @@ export default function SowoDebut({ c }: { c: Copy }) {
         <Us c={c} />
         <Close c={c} />
       </main>
-      <Foot c={c} />
     </div>
   );
 }
 
-function Nav({ c, scene, bar }: { c: Copy; scene: SceneId; bar: React.RefObject<HTMLSpanElement | null> }) {
+function Nav({ c }: { c: Copy }) {
+  const [scene, setScene] = useState<SceneId>("hero");
+  useEffect(() => {
+    const on = (e: Event) => setScene((e as CustomEvent<SceneId>).detail);
+    window.addEventListener("scene", on);
+    return () => window.removeEventListener("scene", on);
+  }, []);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const shut = useRef<HTMLButtonElement>(null);
@@ -173,10 +247,11 @@ function Nav({ c, scene, bar }: { c: Copy; scene: SceneId; bar: React.RefObject<
     if (!open) return;
     const back = btn.current;
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("menu", { detail: true }));
     shut.current?.focus();
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", k);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", k); back?.focus(); };
+    return () => { document.body.style.overflow = ""; window.dispatchEvent(new CustomEvent("menu", { detail: false })); window.removeEventListener("keydown", k); back?.focus(); };
   }, [open]);
   return (
     <>
@@ -192,11 +267,11 @@ function Nav({ c, scene, bar }: { c: Copy; scene: SceneId; bar: React.RefObject<
         </button>
         <a href={c.altHref} className={s.lang}>{c.altLabel}</a>
         <a href="#close" className={s.talk}>{c.talk}</a>
-        <span className={s.bar} ref={bar} />
+        <span className={s.bar} data-bar />
       </nav>
       {open && (
         <div className={s.menu} role="dialog" aria-modal="true" aria-label={c.menu} onClick={() => setOpen(false)}>
-          <div className={s.menuIn} onClick={(e) => e.stopPropagation()}>
+          <div className={s.menuIn} data-lenis-prevent onClick={(e) => e.stopPropagation()}>
             <button ref={shut} className={s.x} onClick={() => setOpen(false)} aria-label={c.closeLabel}>×</button>
             {SCENES.map((id) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)} data-on={id === scene ? "" : undefined}>{c.scenes[id]}</a>)}
           </div>
@@ -208,7 +283,7 @@ function Nav({ c, scene, bar }: { c: Copy; scene: SceneId; bar: React.RefObject<
 
 function Hero({ c }: { c: Copy }) {
   return (
-    <section id="hero" className={`${s.scene} ${s.hero}`}>
+    <Scene id="hero" className={s.hero}>
       <div className={s.heroIn}>
         <p className={s.ey}>{c.hero.ey}</p>
         <h1><span>{c.hero.h[0]}</span><span>{c.hero.h[1]}</span></h1>
@@ -217,27 +292,27 @@ function Hero({ c }: { c: Copy }) {
           <dl>{c.hero.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </div>
       </div>
-    </section>
+    </Scene>
   );
 }
 
 function Reply({ c }: { c: Copy }) {
   const r = c.reply;
   return (
-    <section id="reply" className={`${s.scene} ${s.reply}`}>
+    <Scene id="reply" className={s.reply}>
       <header><h2>{r.h}</h2><p className={s.lead}>{r.lead}</p></header>
       <div className={s.swap}>
         <div className={s.swapHead} aria-hidden="true"><span>{r.cols[0]}</span><span>{r.cols[1]}</span></div>
         {r.rows.map(([a, b]) => <div key={a} className={s.swapRow}><p>{a}</p><p>{b}</p></div>)}
       </div>
-    </section>
+    </Scene>
   );
 }
 
 function Cities({ c, city, setCity }: { c: Copy; city: "kr" | "jp"; setCity: (v: "kr" | "jp") => void }) {
   const cur = c.cities.list.find((x) => x.id === city)!;
   return (
-    <section id="cities" className={`${s.scene} ${s.set}`}>
+    <Scene id="cities" className={s.set}>
       <header className={s.mid}><h2>{c.cities.h}</h2><p className={s.lead}>{c.cities.lead}</p></header>
       <div className={s.gap} />
       <div className={s.cityPick} role="group" aria-label={c.cities.pick}>
@@ -251,14 +326,14 @@ function Cities({ c, city, setCity }: { c: Copy; city: "kr" | "jp"; setCity: (v:
           <div><dt>{cur.labels[3]}</dt><dd>{cur.show}</dd></div>
         </dl>
       </div>
-    </section>
+    </Scene>
   );
 }
 
 function Six({ c, lit, setLit }: { c: Copy; lit: number; setLit: (n: number) => void }) {
   const m = c.six.m[lit];
   return (
-    <section id="six" className={`${s.scene} ${s.set}`}>
+    <Scene id="six" className={s.set}>
       <header className={s.mid}><h2>{c.six.h}</h2><p className={s.lead}>{c.six.lead}</p></header>
       {/* Desktop: the lights themselves are the buttons. */}
       <div className={`${s.gap} ${s.gapSix}`}>
@@ -272,7 +347,7 @@ function Six({ c, lit, setLit }: { c: Copy; lit: number; setLit: (n: number) => 
           <div><h4>{c.six.mkK}</h4><p className={s.mk}>{m.mk}</p></div>
         </div>
       </div>
-    </section>
+    </Scene>
   );
 }
 
@@ -280,7 +355,7 @@ function Cues({ c, week, setWeek, total }: { c: Copy; week: number; setWeek: (n:
   const w = c.cues.w[week];
   const lab = c.locale === "ko" ? `${week + 1}${c.cues.week}` : `${c.cues.week} ${week + 1}`;
   return (
-    <section id="cues" className={`${s.scene} ${s.set}`}>
+    <Scene id="cues" className={s.set}>
       <div className={s.gapCue} />
       <header className={`${s.mid} ${s.cueHead}`}><h2>{c.cues.h}</h2><p className={s.lead}>{c.cues.lead}</p></header>
       <div className={`${s.panel} ${s.cuePanel}`}>
@@ -298,7 +373,7 @@ function Cues({ c, week, setWeek, total }: { c: Copy; week: number; setWeek: (n:
           <div><h4>{c.cues.we}</h4><p>{w.we}</p>{w.note && <p className={s.note}><b>{c.cues.note}</b>{w.note}</p>}</div>
         </div>
       </div>
-    </section>
+    </Scene>
   );
 }
 
@@ -326,7 +401,7 @@ function Ad({ a, reel }: { a: Copy["loadin"]["ads"][number]; reel?: string }) {
 function LoadIn({ c }: { c: Copy }) {
   const l = c.loadin;
   return (
-    <section id="loadin" className={`${s.scene} ${s.loadin}`}>
+    <Scene id="loadin" className={s.loadin}>
       <header className={s.left}><h2>{l.h}</h2><p className={s.lead}>{l.lead}</p></header>
       <div className={s.adsHead}><h3>{l.adsK}</h3><p>{l.adsNote}</p></div>
       <div className={s.ads}>{l.ads.map((a, i) => <Ad key={a.id} a={a} reel={i < 2 ? "ko" : "ja"} />)}</div>
@@ -335,7 +410,7 @@ function LoadIn({ c }: { c: Copy }) {
         <div className={s.does}><h3>{l.doK}</h3>{l.does.map(([k, v]) => <p key={k}><b>{k}</b>{v}</p>)}</div>
       </div>
       <p className={s.big}>{l.one}</p>
-    </section>
+    </Scene>
   );
 }
 
@@ -350,7 +425,7 @@ function Desk({ c, mix, setMix, kr, setKr }: { c: Copy; mix: Mix; setMix: (m: Mi
     return `mailto:hello@crowdcontroldigital.com?subject=${encodeURIComponent(c.mail.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
   };
   return (
-    <section id="desk" className={`${s.scene} ${s.desk}`}>
+    <Scene id="desk" className={s.desk}>
       <header className={s.mid}><h2>{d.h}</h2><p className={s.lead}>{d.lead}</p></header>
       <div className={s.gapDesk} />
       <div className={s.console}>
@@ -397,25 +472,25 @@ function Desk({ c, mix, setMix, kr, setKr }: { c: Copy; mix: Mix; setMix: (m: Mi
       <p className={s.honest}>{d.honest}</p>
       <div className={s.rules}><h3>{d.rulesK}</h3><div>{d.rules.map(([k, v]) => <p key={k}><b>{k}</b>{v}</p>)}</div></div>
       <p className={s.fine}>{d.how}</p>
-    </section>
+    </Scene>
   );
 }
 
 function Next({ c }: { c: Copy }) {
   return (
-    <section id="next" className={`${s.scene} ${s.set} ${s.next}`}>
+    <Scene id="next" className={`${s.set} ${s.next}`}>
       <header className={s.left}><h2>{c.next.h}</h2><p className={s.lead}>{c.next.lead}</p></header>
       <div className={s.gap} />
       <div className={s.qs}>{c.next.q.map(([k, v]) => <div key={k}><h3>{k}</h3><p>{v}</p></div>)}</div>
       <p className={s.date}>{c.next.date}</p>
-    </section>
+    </Scene>
   );
 }
 
 function Us({ c }: { c: Copy }) {
   const u = c.us;
   return (
-    <section id="us" className={`${s.scene} ${s.us}`}>
+    <Scene id="us" className={s.us}>
       <h2>{u.h}</h2>
       <div className={s.duo}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -426,17 +501,20 @@ function Us({ c }: { c: Copy }) {
       <h3>{u.servicesK}</h3>
       <ul className={s.svc}>{u.services.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}</ul>
       {([[u.musicK, u.music, true], [u.liveK, u.live, false], [u.brandsK, u.brands, false]] as [string, string[], boolean][]).map(([k, l, big]) => <div key={k} className={s.names2} data-big={big ? "" : undefined}><h3>{k}</h3><p>{l.map((n) => <span key={n}>{n}</span>)}</p></div>)}
-    </section>
+    </Scene>
   );
 }
 
 function Close({ c }: { c: Copy }) {
   return (
-    <section id="close" className={`${s.scene} ${s.close}`}>
+    <Scene id="close" className={s.close}>
+      <div className={s.call}>
       <h2>{c.close.h}</h2><p>{c.close.body}</p>
       <a className={s.cta} href={`mailto:hello@crowdcontroldigital.com?subject=${encodeURIComponent(c.hero.ey)}`}>{c.close.cta}</a>
       <a className={s.addr} href="mailto:hello@crowdcontroldigital.com">hello@crowdcontroldigital.com</a>
-    </section>
+      </div>
+      <Foot c={c} />
+    </Scene>
   );
 }
 
