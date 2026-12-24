@@ -319,11 +319,11 @@ export const CONTENT = {
   },
 
   team: {
-    intro: "Luc, Melissa and Zac get two people who know the record, and a team of editors and designers behind them.",
+    intro: "Ed is the day-to-day contact. Kiersten and Geoff lead strategy, with a team of editors and designers behind them.",
     people: [
-      { n: "Kiersten Nagata", r: "Day-to-day lead", b: "Runs the calendar, approvals, posting and community. The person Luc texts." },
-      { n: "Ed Yi", r: "Day-to-day lead", b: "Works alongside Kiersten on content, edits and coordination with your ads team and tour." },
-      { n: "Geoff Shames", r: "Strategy and creative direction", b: "Sets the direction with Luc and Melissa, and shapes the plan for each release." },
+      { n: "Ed Yi", r: "Day-to-day lead", b: "Runs the calendar, posting, approvals and replies, and keeps your ads team and tour in the loop. The person Luc texts." },
+      { n: "Kiersten Nagata", r: "Strategy", b: "Shapes the plan for each release with Geoff, and reads what is working so the next month gets better." },
+      { n: "Geoff Shames", r: "Strategy and creative direction", b: "Sets the direction with Luc and Melissa, from the January shoots through the album and tour." },
     ],
     flow: [
       { h: "Planning", b: "One calendar a month in advance. Zac and Melissa see it first, Luc sees what needs him." },
